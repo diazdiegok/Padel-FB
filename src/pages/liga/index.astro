@@ -3,22 +3,15 @@ import Layout from "../../layouts/Layout.astro";
 import BackNav from "../../components/BackNav.astro";
 import { page } from "../../lib/paths";
 import { site } from "../../data/site";
-import fixtureJson from "../../data/fixture.json";
-import resultsJson from "../../data/results.json";
 import playoffJson from "../../data/playoff.json";
-import { nextScheduleWeek } from "../../lib/horarios.js";
 import { normalizePlayoffs } from "../../lib/playoff.js";
 
 const playoffOn = normalizePlayoffs(playoffJson).some((p) => p.categories.length);
-const scheduleWeek = nextScheduleWeek(
-  [...(Array.isArray(fixtureJson) ? fixtureJson : []), ...(Array.isArray(resultsJson) ? resultsJson : [])],
-  site.currentSeason
-);
 const links = [
   { href: "inscribir-pareja/", title: "Inscripciones de parejas", text: "Contactos, categoría y disponibilidad de la temporada." },
   {
     href: "modificar-horarios/",
-    title: `Modificación horarios · ${scheduleWeek}`,
+    title: "Modificación horarios",
     text: "Si una semana no pueden en el horario de inscripción, lo cambian con la clave. Si no, queda igual.",
   },
   { href: "fixture/", title: "Fixture", text: "Partidos semanales de la temporada." },

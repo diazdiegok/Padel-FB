@@ -20,14 +20,14 @@ const FROM_HOURS = HOURS.slice(0, -3);
 const TO_HOURS = HOURS.slice(3);
 ---
 <Layout
-  title={`Modificación horarios · ${scheduleWeek} | Padel FB`}
-  description={`Cambiá el horario de tu pareja solo para ${scheduleWeek}. Si no lo cambiás, queda el de la inscripción.`}
+  title="Modificación horarios | Padel FB"
+  description="Cambiá el horario de tu pareja para la próxima fecha. Si no lo cambiás, queda el de la inscripción."
 >
   <div class="wrap">
     <header class="page-hero">
       <BackNav crumbs={[{ label: "Liga", href: "liga/" }]} />
-      <p class="kicker" id="hz-kicker">Modificación horarios · {scheduleWeek}</p>
-      <h1 id="hz-title">Horarios de {scheduleWeek}</h1>
+      <p class="kicker" id="hz-kicker">Modificación horarios</p>
+      <h1 id="hz-title">Horarios de la próxima fecha</h1>
       <p>
         Si esta semana no pueden jugar en el horario con el que se inscribieron, cámbienlo acá.
         Si no cargan nada, se mantiene ese horario.
@@ -58,7 +58,7 @@ const TO_HOURS = HOURS.slice(3);
     <form class="form form-fecha" id="hz-edit" hidden novalidate>
       <p class="kicker" id="hz-pair"></p>
       <fieldset class="form-set">
-        <legend id="hz-legend">Días de {scheduleWeek}</legend>
+        <legend id="hz-legend">Días que pueden jugar</legend>
         <div class="day-list">
           {DAYS.map((d) => (
             <div class="day-row">
@@ -107,17 +107,7 @@ const TO_HOURS = HOURS.slice(3);
 
     function paintWeek(next) {
       const label = String(next || "").trim();
-      if (!label) return;
-      week = label;
-      const kicker = document.querySelector("#hz-kicker");
-      const title = document.querySelector("#hz-title");
-      const legend = document.querySelector("#hz-legend");
-      const save = document.querySelector("#hz-save");
-      if (kicker) kicker.textContent = `Modificación horarios · ${label}`;
-      if (title) title.textContent = `Horarios de ${label}`;
-      if (legend) legend.textContent = `Días de ${label}`;
-      if (save) save.textContent = `Guardar horario de ${label}`;
-      document.title = `Modificación horarios · ${label} | Padel FB`;
+      if (label) week = label;
     }
 
     function row(day) {
@@ -204,7 +194,7 @@ const TO_HOURS = HOURS.slice(3);
         const note = document.querySelector("#hz-note");
         if (note) {
           note.textContent = data.changed
-            ? `Ya tenían un horario cargado para ${week}. Si lo guardan igual al de la inscripción, se borra la modificación.`
+            ? "Ya tenían un horario cargado para esta fecha. Si lo guardan igual al de la inscripción, se borra la modificación."
             : "Están viendo el horario de la inscripción. Si lo dejan igual y guardan, no queda ninguna modificación.";
         }
         gate.hidden = true;
@@ -249,8 +239,8 @@ const TO_HOURS = HOURS.slice(3);
         setMsg(
           msg,
           data.changed
-            ? `Listo. Para ${week} queda este horario. El de la inscripción no se toca.`
-            : `No hubo cambio: para ${week} sigue el horario de la inscripción.`,
+            ? "Listo. Para esta fecha queda este horario. El de la inscripción no se toca."
+            : "No hubo cambio: para esta fecha sigue el horario de la inscripción.",
           "ok"
         );
       } catch (err) {
