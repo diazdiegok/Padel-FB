@@ -12,6 +12,7 @@ import {
   normalizeScheduleCode,
   scheduleCodeFromBytes,
 } from "../../src/lib/horarios.js";
+import { weekNumber } from "../../src/lib/liga.js";
 import {
   MAX_PAIR_MATCHES,
   PENDING_AWAY,
@@ -1035,6 +1036,7 @@ async function adminSchedule(env) {
       p1: pair.p1,
       p2: pair.p2,
       code,
+      baseDays: daysSnapshot(pair.days),
       changes,
     });
   }
@@ -1055,14 +1057,7 @@ async function lookupSchedule(env, raw) {
   return schedulePairView(pair, changeBook[pair.id], week);
 }
 
-async function saveSchedule(env, raw) {
-  if (!env.AUTH_KV) throw new Error("Ahora no se pueden modificar horarios. Avisá a la organización.");
-  const { week } = await scheduleTarget(env);
-  const pair = await pairByScheduleCode(env, raw?.code);
-  if (!pair) throw new Error("Esa clave no corresponde a ninguna pareja. Pedile la clave a la organización.");
-  const days = cleanDays(raw?.days);
-  const dayError = validateDays(days);
-  if (dayError) throw new Error(dayError);
+async function writeScheduleChange(env, pair, week, days) {
   const changeBook = await readChangeBook(env);
   const next = { ...(changeBook[pair.id] || {}) };
   if (daysEqual(pair.days, days)) delete next[week];
@@ -1072,6 +1067,32 @@ async function saveSchedule(env, raw) {
   await env.AUTH_KV.put(SCHEDULE_CHANGES, JSON.stringify(changeBook));
   const saved = changedWeeks(pair.days, next);
   return { ok: true, week, changed: Boolean(saved[week]) };
+}
+
+async function saveSchedule(env, raw) {
+  if (!env.AUTH_KV) throw new Error("Ahora no se pueden modificar horarios. Avisá a la organización.");
+  const { week } = await scheduleTarget(env);
+  const pair = await pairByScheduleCode(env, raw?.code);
+  if (!pair) throw new Error("Esa clave no corresponde a ninguna pareja. Pedile la clave a la organización.");
+  const days = cleanDays(raw?.days);
+  const dayError = validateDays(days);
+  if (dayError) throw new Error(dayError);
+  return writeScheduleChange(env, pair, week, days);
+}
+
+async function adminSaveSchedule(env, raw) {
+  if (!env.AUTH_KV) throw new Error("Falta configurar el guardado de los horarios.");
+  const week = String(raw?.week || "").trim();
+  if (!weekNumber(week)) throw new Error("Esa fecha no es válida.");
+  const { json } = await readPairs(env);
+  const pair = (json || []).find((p) => p.id === raw?.id && !isAbandonedPair(p) && p.p1 && p.p2);
+  if (!pair) throw new Error("No encontré esa pareja.");
+  const days = cleanDays(raw?.days);
+  if (!daysEqual(pair.days, days)) {
+    const dayError = validateDays(days);
+    if (dayError) throw new Error(dayError);
+  }
+  return writeScheduleChange(env, pair, week, days);
 }
 
 const STATS_TTL = 60 * 60 * 24 * 45;
@@ -3627,6 +3648,11 @@ export default {
       if (url.pathname === "/horarios" && request.method === "GET") {
         if (!(await validSession(request, env))) return response(request, env, { message: "Sesión vencida." }, 401);
         return response(request, env, await adminSchedule(env));
+      }
+
+      if (url.pathname === "/horarios" && request.method === "POST") {
+        if (!(await validSession(request, env))) return response(request, env, { message: "Sesión vencida." }, 401);
+        return response(request, env, await adminSaveSchedule(env, await request.json().catch(() => ({}))));
       }
 
       if (url.pathname === "/pairs/contacts") {

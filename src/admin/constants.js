@@ -80,7 +80,7 @@ export const SECTIONS = {
   horarios: {
     group: "Liga",
     title: "Modificación horarios",
-    help: "Clave de cada pareja y, si cambiaron, el horario de esa fecha. Si no cambiaron, no hay modificación: queda el de la inscripción.",
+    help: "Elegí la fecha y ves el horario que va a usar el fixture. Si lo cambiaron, queda marcado. Podés corregirlo desde acá. Las fechas anteriores siguen en cada tarjeta.",
   },
   sedes: { group: "Liga", title: "Sedes", help: "Complejos de la liga y la academia. Marcá dónde se muestra cada uno." },
   acadinsc: { group: "Academia", title: "Inscripciones", help: "Quienes se anotaron a las clases desde la web. El teléfono solo se ve acá." },
