@@ -186,6 +186,8 @@ export function cleanMatch(m, defaults = {}, currentSeason = "T4") {
   // recoveredIn también en cruces ya cubiertos (Duplicados / publicar recupero).
   if (m.recoveredIn) extra.recoveredIn = String(m.recoveredIn).trim();
   if (m.dupHold) extra.dupHold = true;
+  if (m.dupReleased) extra.dupReleased = true;
+  if (m.notPlaying) extra.notPlaying = true;
   return {
     ...extra,
     week: String(m.week || defaults.week || "").trim(),
@@ -439,9 +441,9 @@ export function courtSlotObjectsFromText(text) {
   if (!looksHeader) {
     throw new Error("Falta la fila de títulos: Complejo, Cancha, Dia, Horario.");
   }
-  return lines.slice(1).map((line) => {
+  return lines.slice(1).map((line, index) => {
     const cols = splitLine(line, sep);
-    const obj = {};
+    const obj = { _sheetRow: index + 2 };
     header.forEach((h, i) => {
       obj[h] = cols[i] || "";
     });

@@ -17,6 +17,8 @@ import {
   pairsSharePlayableWindow,
   parkAvailabilityViolations,
   parkBareMatchesAsPending,
+  courtReadSummary,
+  explainCourtRows,
   parseCourtSlot,
   parseCourtSlotRows,
   parseCourtWindow,
@@ -1369,6 +1371,51 @@ assert.ok(filled.matches.every((m) => m.time !== "15:00 - 16:30"));
     0,
     "Martes ocupado no aparece"
   );
+}
+
+// Fecha 3: el Sheet muestra 129 filas (encabezado + 128 canchas) o 129 canchas si una
+// fila tenía un horario de menos de 1:30. Esa fila se descartaba en silencio.
+{
+  const rows = [];
+  for (let i = 0; i < 128; i++) {
+    rows.push({
+      Complejo: "Open",
+      Cancha: String((i % 8) + 1),
+      Dia: "Lunes",
+      Horario: "16:30 - 18:00",
+      _sheetRow: i + 2,
+    });
+  }
+  rows.push({
+    Complejo: "Open",
+    Cancha: "9",
+    Dia: "Martes",
+    Horario: "18:00 - 19:00",
+    _sheetRow: 130,
+  });
+  const before = rows.filter((row) => {
+    const win = parseCourtWindow(row.Horario);
+    return win && win.to - win.from >= 90;
+  });
+  assert.equal(before.length, 128, "sin el arreglo, el rango de 60' no cuenta y quedan 128 de 129");
+  const report = explainCourtRows(rows);
+  assert.equal(report.dataRows, 129);
+  assert.equal(report.slots.length, 129, "la fila corta entra como un turno de 1:30");
+  assert.equal(report.skipped.length, 0);
+  const short = report.slots[128];
+  assert.equal(short.court, "9");
+  assert.equal(short.time, "18:00 - 19:30");
+  assert.equal(short.capacity, 1);
+  const summary = courtReadSummary({ dataRows: 128, usable: 128 });
+  assert.match(summary, /128 canchas/);
+  assert.match(summary, /129 filas/);
+  assert.match(summary, /fila 1 es el encabezado/);
+  const merged = explainCourtRows([
+    { Complejo: "Open", Cancha: "1", Dia: "Lunes", Horario: "16:30 - 18:00", _sheetRow: 2 },
+    { Complejo: "Open", Cancha: "", Dia: "Lunes", Horario: "18:00 - 19:30", _sheetRow: 3 },
+  ]);
+  assert.equal(merged.slots.length, 2, "cancha vacía heredada de la fila de arriba (celda combinada)");
+  assert.equal(merged.slots[1].court, "1");
 }
 
 console.log("slots ok");

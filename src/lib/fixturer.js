@@ -56,6 +56,51 @@ export function isRecoverLater(m) {
   return !!(m && isPendingMatch(m) && m.recoverLater);
 }
 
+/** La pareja no juega esa fecha (queda en «No juegan» y recupera en la siguiente). */
+export function isNotPlaying(m) {
+  return !!(m && m.notPlaying);
+}
+
+/** «Nombre / Nombre» o «Nombre / Nombre (2)» si debe más de una fecha. */
+export function recoverDebtLabel(name, count) {
+  const label = String(name || "").trim();
+  const n = Number(count) || 0;
+  return n > 1 ? `${label} (${n})` : label;
+}
+
+/**
+ * Una tarjeta por pareja. Si debe dos fechas, no se lista dos veces: el nombre lleva (2).
+ * `rows` puede ser partidos o `{ m, i }`.
+ */
+export function groupRecoverRows(rows = []) {
+  const map = new Map();
+  for (const row of rows || []) {
+    const m = row?.m || row;
+    if (!m || !String(m.home || "").trim()) continue;
+    const key = `${String(m.temp || "").toUpperCase()}|${m.cat || ""}|${fold(m.home)}`;
+    if (!map.has(key)) map.set(key, []);
+    const bucket = map.get(key);
+    const from = String(m.recoverFrom || m.week || "").trim();
+    const sameDebt = bucket.some((prev) => {
+      const other = prev?.m || prev;
+      return String(other.recoverFrom || other.week || "").trim() === from;
+    });
+    if (sameDebt) continue;
+    bucket.push(row);
+  }
+  return [...map.values()].map((bucket) => {
+    const m = bucket[0]?.m || bucket[0];
+    const count = bucket.length;
+    return {
+      rows: bucket,
+      count,
+      home: m.home,
+      cat: m.cat || "",
+      label: recoverDebtLabel(m.home, count),
+    };
+  });
+}
+
 /** Pendiente traído a otra fecha para cubrir el partido que debe. */
 export function isMakeupPending(m) {
   return !!(m && isPendingMatch(m) && m.recoverFrom && !m.recoverLater);
@@ -150,6 +195,28 @@ function isWeekMatch(m) {
   return isRealPairMatch(m) && !m.recoverFrom;
 }
 
+/**
+ * Esa fecha ya está cubierta para la pareja: tiene PJ (score o W.O. ganado)
+ * o un partido fixtureado todavía sin resultado. Un W.O. perdido no cubre:
+ * el ausente no suma PJ y esa fecha sigue debiendo recuperarse,
+ * salvo que además tenga otro partido armado en la misma fecha.
+ */
+function weekCoveredForPair(pool, name, week, season) {
+  const target = String(week || "").trim();
+  if (!target || !name) return false;
+  return (pool || []).some((m) => {
+    if (!sameSeason(m, season) || (m.week || "") !== target) return false;
+    if (!isRealPairMatch(m) || isPendingMatch(m) || m.dupHold) return false;
+    if (!involvesPair(m, name)) return false;
+    const result = String(m.appliedResult || m.result || "").trim();
+    if (!result) return true;
+    const wo = parseWalkover(result);
+    if (!wo) return true;
+    const home = pairsMatch(m.home, name);
+    return wo.homeWin ? home : !home;
+  });
+}
+
 function recoverySettled(pool, name, from, season) {
   return pool.some(
     (m) =>
@@ -186,7 +253,8 @@ export function normalizeRecoveryWeeks(matches = []) {
   }
   const makeups = list.filter(isMakeupPending);
   const next = list.filter((m) => {
-    if (!isPendingMatch(m) || m.recoverFrom || m.recoverLater) return true;
+    // «No juegan» convive con el recupero de esa misma fecha: no es un pendiente duplicado.
+    if (!isPendingMatch(m) || m.recoverFrom || m.recoverLater || m.notPlaying) return true;
     const dup = makeups.some(
       (k) =>
         (k.week || "") === (m.week || "") &&
@@ -320,6 +388,7 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
             isPendingMatch(m) &&
             !m.recoverFrom &&
             !m.recoverLater &&
+            !m.notPlaying &&
             pairsMatch(m.home, person.name)
         );
         const remembered = catRows.find((m) => (m.week || "") === from && isPendingMatch(m) && pairsMatch(m.home, person.name));
@@ -359,6 +428,53 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
         });
         added += 1;
       }
+    }
+  }
+
+  // «No juegan Fecha N» recupera en la siguiente aunque esa fecha todavía no tenga otros partidos.
+  for (const m of list) {
+    if (!sameSeason(m, season) || !isNotPlaying(m)) continue;
+    const from = String(m.week || "").trim();
+    if (weekNumber(from) <= 0 || weekNumber(from) >= here) continue;
+    if (recoverySettled(list, m.home, from, season)) continue;
+    list.push({
+      pending: true,
+      recoverFrom: from,
+      recoveredIn: week,
+      week: from,
+      day: "",
+      date: "",
+      temp: season,
+      cat: m.cat || "",
+      time: "",
+      venue: "",
+      court: "",
+      home: m.home,
+      away: PENDING_AWAY,
+      result: "",
+      appliedResult: "",
+      reason: `No jugó ${from}. Recupera esa fecha.`,
+      ...(m.days && typeof m.days === "object" ? { days: m.days } : {}),
+    });
+    added += 1;
+  }
+
+  // Lo que quedó sin jugar en una fecha anterior se ve en esta, no se queda atrás.
+  // Pendientes de Fecha 2 y recuperan de Fecha 2 pasan a Recuperan de Fecha 3.
+  for (const m of list) {
+    if (!sameSeason(m, season) || !isMakeupPending(m)) continue;
+    const debtWeek = String(m.recoverFrom || m.week || "").trim();
+    // La fecha ya tiene PJ o partido armado: no se arrastra como otra recuperación.
+    if (weekCoveredForPair(list, m.home, debtWeek, season)) continue;
+    const shown = weekNumber(m.recoveredIn || "");
+    if (shown > 0 && shown < here) {
+      m.recoveredIn = week;
+      added += 1;
+      continue;
+    }
+    if (!shown && weekNumber(m.week) > 0 && weekNumber(m.week) < here) {
+      m.recoveredIn = week;
+      added += 1;
     }
   }
   return { matches: list, added, waiting };

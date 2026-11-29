@@ -113,7 +113,7 @@ function isMakeup(m) {
 }
 
 function pendingSlotKey(row) {
-  const kind = isMakeup(row) ? `makeup:${row.recoverFrom || ""}` : "normal";
+  const kind = row?.notPlaying ? "sitout" : isMakeup(row) ? `makeup:${row.recoverFrom || ""}` : "normal";
   return `${pairKey(row.home, row.temp)}|${row.week || ""}|${kind}`;
 }
 
@@ -122,6 +122,7 @@ function playsInWeek(matches, name, week, temp) {
     if ((m.week || "") !== week) return false;
     if (String(m.temp || "").toUpperCase() !== String(temp || "").toUpperCase()) return false;
     if (isPendingMatch(m)) {
+      if (m.notPlaying) return pairsMatch(m.home, name);
       if (isMakeup(m)) return false;
       return pairsMatch(m.home, name);
     }
@@ -192,6 +193,8 @@ export function syncFixtureWithPairs({ matches = [], pairs = [], temp = "", live
     if (source?.recoverLater) row.recoverLater = true;
     if (source?.recoverFrom) row.recoverFrom = String(source.recoverFrom);
     if (source?.recoveredIn) row.recoveredIn = String(source.recoveredIn);
+    if (source?.notPlaying) row.notPlaying = true;
+    if (source?.dupReleased) row.dupReleased = true;
     return row;
   }
 

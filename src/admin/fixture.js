@@ -20,8 +20,10 @@ import {
   coverCandidates,
   draftAwarePools,
   fileOwedRecoveries,
+  groupRecoverRows,
   importRecoveryDebts,
   isMakeupPending,
+  isNotPlaying,
   normalizeRecoveryWeeks,
   isPendingMatch,
   isPlaceholderPair,
@@ -57,7 +59,9 @@ import {
 import {
   applyVenuePlan,
   attachPairDaysFromPairs,
+  courtReadSummary,
   driveCourtOptions,
+  explainCourtRows,
   findCourtConflicts,
   freeCourtDriveRows,
   isCourtTaken,
@@ -122,6 +126,9 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   let slotsFileName = "";
   /** Cupos/días por complejo. Apagado = Armar usa todos los horarios del Drive. */
   let advancedMode = false;
+  /** Desplegable «Parejas que no jugarán». */
+  let sitoutOpen = false;
+  let sitoutQuery = "";
   /** Índice de pendiente → pareja elegida en «Cubrir con» (aún sin confirmar cancha). */
   const coverDraft = new Map();
   /** «+ Partido»: categoría → pareja 1 → pareja 2 → turno del Drive. null = cerrado. */
@@ -191,17 +198,9 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     return draftAwarePools(ctx.results || [], ctx.fixturePublished || [], ctx.fixture || [], ctx.siteData.currentSeason || "");
   }
 
-  /** Una tarjeta por pareja en Recuperan (si hay W.O. y otra deuda, prioriza el W.O.). */
-  function dedupeRecoverList(rows) {
-    const map = new Map();
-    const score = (m) => (m?.woKey || /W\.?\s*O/i.test(m?.reason || "") ? 2 : 1);
-    for (const row of rows) {
-      const m = row?.m || row;
-      const key = `${seasonOf(m)}|${fold(m.home)}`;
-      const prev = map.get(key);
-      if (!prev || score(m) > score(prev.m || prev)) map.set(key, row);
-    }
-    return [...map.values()];
+  /** Una tarjeta por pareja. Si debe dos fechas, el nombre lleva (2) y no se repite. */
+  function groupedRecover(rows) {
+    return groupRecoverRows(rows);
   }
 
   function weekStats(temp, week) {
@@ -209,8 +208,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     const live = seasonRows.filter((m) => (m.week || "") === week);
     const arch = (ctx.results || []).filter((m) => seasonOf(m) === temp && (m.week || "") === week);
     const games = (live.length ? live : arch).filter((m) => !isPending(m) && !m.dupHold && isRealPairMatch(m));
-    const pending = live.filter((m) => isPending(m) && !isMakeupPending(m)).length;
-    const recovering = dedupeRecoverList(
+    const pending = live.filter((m) => isPending(m) && !isMakeupPending(m) && !isNotPlaying(m)).length;
+    const recovering = groupedRecover(
       seasonRows.filter(
         (m) => isMakeupPending(m) && ((m.recoveredIn || "") === week || (!m.recoveredIn && (m.week || "") === week))
       )
@@ -632,7 +631,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   function renderWarnings(games) {
     const box = $("fx-warnings");
     if (!box) return { rematch: new Set(), conflict: new Set() };
-    const list = games.map(({ m, i }) => ({ m, i, weeks: previousMeetings(m) })).filter((x) => x.weeks.length);
     const weekMatches = games.map(({ m }) => m);
     const conflicts = findCourtConflicts(weekMatches);
     const conflictIdx = new Set();
@@ -655,19 +653,9 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           })
           .join("")}</ul>`);
     }
-    if (list.length) {
-      parts.push(`<h3>Revisar · ${list.length} cruce${list.length === 1 ? "" : "s"} repetido${list.length === 1 ? "" : "s"}</h3>
-        <p class="admin-help">Estas parejas ya se enfrentaron en esta temporada. El fixtureador lo evita cuando hay otra opción; si está bien así, podés publicar igual.</p>
-        <ul>${list
-          .map(
-            ({ m, weeks }) =>
-              `<li><strong>${escAttr(m.home)}</strong> vs <strong>${escAttr(m.away)}</strong> <span>${escAttr(m.cat)} · ya jugaron en ${escAttr(weeks.join(", "))}</span></li>`
-          )
-          .join("")}</ul>`);
-    }
     box.hidden = !parts.length;
     box.innerHTML = parts.join("");
-    return { rematch: new Set(list.map((x) => x.i)), conflict: conflictIdx };
+    return { rematch: new Set(), conflict: conflictIdx };
   }
 
   function weekRows(pred) {
@@ -704,62 +692,89 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     }
   }
 
-  function pendingCards(rows, { makeup = false } = {}) {
-    const cats = [...new Set(rows.map(({ m }) => m.cat || "Sin categoría"))];
+  function coverActions(i, m, { makeup = false, cat = "" } = {}) {
     const pools = matchPools();
+    const covers = coverCandidates({ match: m, pairs: ctx.pairs || [], pools, temp: filterTemp });
+    const draft = coverDraft.get(i) || "";
+    const quit = makeup
+      ? `<button class="btn btn-ghost" type="button" data-fx-recover-del="${i}">Quitar</button>`
+      : `<button class="btn btn-ghost" type="button" data-fx-del="${i}">Quitar</button>`;
+    return `<div class="fx-pending-actions">
+      <select data-fx-cover="${i}" aria-label="Cubrir con">
+        <option value="">1. Cubrir con…</option>
+        ${
+          covers.length
+            ? covers
+                .map(
+                  (c) =>
+                    `<option value="${escAttr(c.label)}"${draft === c.label ? " selected" : ""}>${escAttr(c.label)} (${c.pj} PJ)</option>`
+                )
+                .join("")
+            : `<option value="" disabled>No hay parejas disponibles en ${escAttr(cat || m.cat || "")}</option>`
+        }
+      </select>
+      ${
+        draft
+          ? `<span class="fx-court-fallback">${coverSlotSelect(i, m, draft)}</span>`
+          : `<select disabled aria-label="Elegir día, complejo y cancha"><option>2. Primero elegí con quién cubrir</option></select>`
+      }
+      ${quit}
+    </div>`;
+  }
+
+  function pendingCards(rows, { makeup = false, naked = false } = {}) {
+    const cats = [...new Set(rows.map(({ m }) => m.cat || "Sin categoría"))];
     return cats
       .map((cat) => {
         const group = rows.filter(({ m }) => (m.cat || "Sin categoría") === cat);
-        return `<div class="fx-pending-cat">
-          <h4>${escAttr(cat)}</h4>
-          ${group
-            .map(({ m, i }) => {
-              const covers = coverCandidates({
-                match: m,
-                pairs: ctx.pairs || [],
-                pools,
-                temp: filterTemp,
-              });
-              const draft = coverDraft.get(i) || "";
+        const cards = group
+            .map(({ m, i, label }) => {
               const pendingDays = daysOfPair(m.home, m.cat) || m.homeDays || m.days;
               const daysTxt = availHint(pendingDays);
               const from = m.recoverFrom || m.week || "";
               const phones = phonesOfPending(m);
               const wa = waIconsHtml(phones, { p1: phones.p1, p2: phones.p2 });
-              const quit = makeup
-                ? `<button class="btn btn-ghost" type="button" data-fx-recover-del="${i}">Quitar</button>`
-                : `<button class="btn btn-ghost" type="button" data-fx-del="${i}">Quitar</button>`;
+              const title = label || m.home;
               return `<article class="fx-pending-card" data-i="${i}">
-                <strong class="fx-wa-head"><span>${escAttr(m.home)}</span>${wa}</strong>
+                <strong class="fx-wa-head"><span>${escAttr(title)}</span>${wa}</strong>
                 ${makeup && from ? `<p class="admin-help" style="margin:4px 0 0">Le falta 1 partido en ${escAttr(from)}. Ese partido cuenta en ${escAttr(from)}, no suma otro en esta fecha.</p>` : ""}
                 ${daysTxt ? `<p class="admin-help" style="margin:4px 0 0">Puede: ${escAttr(daysTxt)}</p>` : ""}
-                <div class="fx-pending-actions">
-                  <select data-fx-cover="${i}" aria-label="Cubrir con">
-                    <option value="">1. Cubrir con…</option>
-                    ${
-                      covers.length
-                        ? covers
-                            .map(
-                              (c) =>
-                                `<option value="${escAttr(c.label)}"${draft === c.label ? " selected" : ""}>${escAttr(c.label)} (${c.pj} PJ)</option>`
-                            )
-                            .join("")
-                        : `<option value="" disabled>No hay parejas disponibles en ${escAttr(cat)}</option>`
-                    }
-                  </select>
-                  ${
-                    draft
-                      ? `<span class="fx-court-fallback">${coverSlotSelect(i, m, draft)}</span>`
-                      : `<select disabled aria-label="Elegir día, complejo y cancha"><option>2. Primero elegí con quién cubrir</option></select>`
-                  }
-                  ${quit}
-                </div>
+                ${coverActions(i, m, { makeup, cat })}
               </article>`;
             })
-            .join("")}
+            .join("");
+        if (naked) return cards;
+        return `<div class="fx-pending-cat">
+          <h4>${escAttr(cat)}</h4>
+          ${cards}
         </div>`;
       })
       .join("");
+  }
+
+  function recoverGroupCard(group) {
+    const { rows, count, label, home, cat } = group;
+    if (count <= 1) return pendingCards(rows, { makeup: true, naked: true });
+    const dates = rows
+      .map(({ m }) => m.recoverFrom || m.week || "")
+      .filter(Boolean);
+    const phones = phonesOfPairLabel(home, cat);
+    const wa = waIconsHtml(phones, { p1: phones.p1, p2: phones.p2 });
+    const daysTxt = availHint(daysOfPair(home, cat) || rows[0]?.m?.days);
+    return `<article class="fx-pending-card">
+      <strong class="fx-wa-head"><span>${escAttr(label)}</span>${wa}</strong>
+      <p class="admin-help" style="margin:4px 0 0">Le faltan ${count} partidos: ${escAttr(dates.join(" y "))}. Cada uno cuenta en su fecha, no suma otro en esta.</p>
+      ${daysTxt ? `<p class="admin-help" style="margin:4px 0 0">Puede: ${escAttr(daysTxt)}</p>` : ""}
+      ${rows
+        .map(({ m, i }) => {
+          const from = m.recoverFrom || m.week || "";
+          return `<div class="fx-recover-debt">
+            <p class="admin-help" style="margin:8px 0 0">Recupera ${escAttr(from)}</p>
+            ${coverActions(i, m, { makeup: true, cat })}
+          </div>`;
+        })
+        .join("")}
+    </article>`;
   }
 
   function facedBefore(m, history = null) {
@@ -769,11 +784,28 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
 
   /** Si el cruce ya se jugó, queda en Duplicados (igual que al armar fixture). */
   function holdIfRematch(match) {
+    if (!match || match.dupReleased) return [];
     const weeks = facedBefore(match);
     if (!weeks.length) return [];
     match.dupHold = true;
     foldOpen.add("dup");
     return weeks;
+  }
+
+  /** Un cruce repetido que quedó en la grilla pasa a Duplicados. No vuelve si ya se autorizó. */
+  function parkVisibleRematches() {
+    if (!filterTemp || !filterWeek || !isLiveWeek(filterTemp, filterWeek)) return;
+    let moved = 0;
+    for (const m of ctx.fixture || []) {
+      if (seasonOf(m) !== filterTemp || (m.week || "") !== filterWeek) continue;
+      if (!isRealPairMatch(m) || isPending(m) || m.dupHold || m.dupReleased) continue;
+      if (!facedBefore(m).length) continue;
+      m.dupHold = true;
+      moved += 1;
+    }
+    if (!moved) return;
+    foldOpen.add("dup");
+    shell.markDirty("fixture");
   }
 
   function duplicateRows() {
@@ -805,7 +837,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   function renderPending() {
     const box = $("fx-pending");
     if (!box) return;
-    const pending = weekRows((m) => isPending(m) && !isMakeupPending(m));
+    const pending = weekRows((m) => isPending(m) && !isMakeupPending(m) && !isNotPlaying(m));
     for (const key of [...coverDraft.keys()]) {
       if (!pending.some(({ i }) => i === key) && !recoverRows().some(({ i }) => i === key)) {
         coverDraft.delete(key);
@@ -840,28 +872,215 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   }
 
   function recoverRows() {
-    const rows = ctx.fixture
+    return ctx.fixture
       .map((m, i) => ({ m, i }))
       .filter(({ m }) => {
-        if (seasonOf(m) !== filterTemp || !isMakeupPending(m)) return false;
+        if (seasonOf(m) !== filterTemp || !isMakeupPending(m) || isNotPlaying(m)) return false;
         if ((m.recoveredIn || "") === filterWeek) return true;
         return !m.recoveredIn && (m.week || "") === filterWeek;
       });
-    return dedupeRecoverList(rows);
   }
 
   function renderRecover() {
     const box = $("fx-recover-box");
     if (!box) return;
-    const rows = recoverRows();
+    const groups = groupedRecover(recoverRows());
+    const cats = [...new Set(groups.map((g) => g.cat || "Sin categoría"))];
+    const body = groups.length
+      ? cats
+          .map((cat) => {
+            const list = groups.filter((g) => (g.cat || "Sin categoría") === cat);
+            return `<div class="fx-pending-cat">
+              <h4>${escAttr(cat)}</h4>
+              ${list.map((g) => recoverGroupCard(g)).join("")}
+            </div>`;
+          })
+          .join("")
+      : `<p class="admin-help">Nadie recupera en esta fecha.</p>`;
     foldBox(box, {
       key: "recover",
       title: "Recuperan fecha",
       tone: "is-recover",
-      count: rows.length,
-      help: "Tienen un partido menos. El partido queda en la fecha que les falta: no suma otro en esta.",
-      body: rows.length ? pendingCards(rows, { makeup: true }) : `<p class="admin-help">Nadie recupera en esta fecha.</p>`,
+      count: groups.length,
+      help: "Vienen de pendientes y de recuperan de la fecha anterior. Si deben más de una, el nombre lleva (2) y no se repite.",
+      body,
     });
+  }
+
+  function sitOutRows() {
+    return ctx.fixture
+      .map((m, i) => ({ m, i }))
+      .filter(({ m }) => seasonOf(m) === filterTemp && (m.week || "") === filterWeek && isNotPlaying(m));
+  }
+
+  function renderSitOut() {
+    const box = $("fx-sitout-box");
+    if (!box) return;
+    const rows = sitOutRows();
+    const cats = [...new Set(rows.map(({ m }) => m.cat || "Sin categoría"))];
+    const body = rows.length
+      ? cats
+          .map((cat) => {
+            const group = rows.filter(({ m }) => (m.cat || "Sin categoría") === cat);
+            return `<div class="fx-pending-cat">
+              <h4>${escAttr(cat)}</h4>
+              ${group
+                .map(({ m, i }) => {
+                  const phones = phonesOfPending(m);
+                  const wa = waIconsHtml(phones, { p1: phones.p1, p2: phones.p2 });
+                  return `<article class="fx-pending-card" data-i="${i}">
+                    <strong class="fx-wa-head"><span>${escAttr(m.home)}</span>${wa}</strong>
+                    <p class="admin-help" style="margin:4px 0 0">No juega ${escAttr(filterWeek)}. En la fecha siguiente pasa a Recuperan.</p>
+                    <div class="fx-pending-actions">
+                      <button class="btn btn-ghost" type="button" data-fx-sitout-del="${i}">Quitar</button>
+                    </div>
+                  </article>`;
+                })
+                .join("")}
+            </div>`;
+          })
+          .join("")
+      : `<p class="admin-help">Nadie marcado. Con el botón de arriba elegís las parejas que no juegan esta fecha.</p>`;
+    foldBox(box, {
+      key: "sitout",
+      title: `No juegan ${filterWeek || ""}`.trim(),
+      tone: "is-out",
+      count: rows.length,
+      help: "Estas parejas no se fixturean en esta fecha. En la siguiente aparecen en Recuperan.",
+      body,
+    });
+  }
+
+  function seasonPairOptions() {
+    const sitting = new Set(sitOutRows().map(({ m }) => fold(m.home)));
+    const out = [];
+    const seen = new Set();
+    for (const p of ctx.pairs || []) {
+      if (isAbandonedPair(p) || !p?.p1 || !p?.p2 || !p?.cat) continue;
+      if (String(p.temp || "").toUpperCase() !== String(filterTemp || "").toUpperCase()) continue;
+      const label = pairLabel(p);
+      const key = fold(label);
+      if (!key || seen.has(key) || sitting.has(key)) continue;
+      seen.add(key);
+      out.push({ label, cat: p.cat });
+    }
+    out.sort((a, b) => a.label.localeCompare(b.label, "es") || a.cat.localeCompare(b.cat, "es"));
+    return out;
+  }
+
+  function renderSitOutPanel() {
+    const panel = $("fx-sitout-panel");
+    if (!panel) return;
+    if (!sitoutOpen || !filterWeek || !isLiveWeek(filterTemp, filterWeek)) {
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+    const q = fold(sitoutQuery);
+    const options = seasonPairOptions().filter((p) => !q || fold(`${p.label} ${p.cat}`).includes(q));
+    panel.hidden = false;
+    panel.innerHTML = `<div class="fx-sitout-panel" role="group" aria-label="Elegir parejas que no juegan ${escAttr(filterWeek)}">
+      <input class="admin-search" data-fx-sitout-search type="search" placeholder="Buscar pareja…" autocomplete="off" value="${escAttr(sitoutQuery)}" />
+      <ul class="fx-sitout-list">
+        ${
+          options.length
+            ? options
+                .map(
+                  (p) =>
+                    `<li><button type="button" data-fx-sitout-add="${escAttr(p.label)}" data-fx-sitout-cat="${escAttr(p.cat)}">${escAttr(p.label)} <span>${escAttr(p.cat)}</span></button></li>`
+                )
+                .join("")
+            : `<li class="admin-help">No hay parejas para agregar.</li>`
+        }
+      </ul>
+    </div>`;
+    const input = panel.querySelector("[data-fx-sitout-search]");
+    if (input) {
+      input.focus();
+      const len = input.value.length;
+      input.setSelectionRange(len, len);
+    }
+  }
+
+  function markNotPlaying(label, cat) {
+    const name = String(label || "").trim();
+    if (!name || !filterWeek || !filterTemp) return;
+    const entry = (ctx.pairs || []).find(
+      (p) =>
+        String(p.temp || "").toUpperCase() === String(filterTemp).toUpperCase() &&
+        (!cat || p.cat === cat) &&
+        pairsMatch(pairLabel(p), name)
+    );
+    const home = entry ? pairLabel(entry) : name;
+    const useCat = entry?.cat || cat || "";
+    const next = [];
+    let kept = false;
+    for (const m of ctx.fixture || []) {
+      if (seasonOf(m) !== filterTemp || (m.week || "") !== filterWeek) {
+        next.push(m);
+        continue;
+      }
+      if (isNotPlaying(m) && pairsMatch(m.home, home)) {
+        kept = true;
+        next.push(m);
+        continue;
+      }
+      if (isRealPairMatch(m) && !isPending(m) && (pairsMatch(m.home, home) || pairsMatch(m.away, home))) {
+        const rival = pairsMatch(m.home, home) ? m.away : m.home;
+        if (rival && !isPlaceholderPair(rival)) {
+          next.push(
+            cleanMatch(
+              {
+                ...m,
+                home: rival,
+                away: PENDING_AWAY,
+                pending: true,
+                day: "",
+                time: "",
+                venue: "",
+                court: "",
+                result: "",
+                dupHold: false,
+                reason: "El rival no juega esta fecha.",
+              },
+              {},
+              filterTemp
+            )
+          );
+        }
+        continue;
+      }
+      if (isPending(m) && !isMakeupPending(m) && !isNotPlaying(m) && pairsMatch(m.home, home)) {
+        next.push({ ...m, notPlaying: true, reason: "No juega esta fecha." });
+        kept = true;
+        continue;
+      }
+      next.push(m);
+    }
+    if (!kept) {
+      next.push(
+        cleanMatch(
+          {
+            week: filterWeek,
+            temp: filterTemp,
+            cat: useCat,
+            home,
+            away: PENDING_AWAY,
+            pending: true,
+            notPlaying: true,
+            reason: "No juega esta fecha.",
+            days: entry?.days,
+          },
+          {},
+          filterTemp
+        )
+      );
+    }
+    ctx.fixture = next;
+    foldOpen.add("sitout");
+    shell.markDirty("fixture");
+    render();
+    toast(`${home} no juega ${filterWeek}`, "ok");
   }
 
   function renderDuplicates() {
@@ -1378,6 +1597,12 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     const bar = $("fx-publish")?.closest(".admin-sticky-bar");
     const dl = $("fx-download-wrap");
     if (driveBtn) driveBtn.hidden = !live;
+    const sitBtn = $("fx-sitout");
+    if (sitBtn) {
+      sitBtn.hidden = !live;
+      sitBtn.textContent = `Parejas que no jugarán ${filterWeek}`;
+      sitBtn.setAttribute("aria-expanded", sitoutOpen ? "true" : "false");
+    }
     // + Partido solo cuando ya hay partidos (retoque manual)
     const hasGames =
       live &&
@@ -1421,6 +1646,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       $("fx-warnings").hidden = true;
       $("fx-pending").hidden = true;
       if ($("fx-recover-box")) $("fx-recover-box").hidden = true;
+      if ($("fx-sitout-box")) $("fx-sitout-box").hidden = true;
+      if ($("fx-sitout-panel")) $("fx-sitout-panel").hidden = true;
       if ($("fx-dup-box")) $("fx-dup-box").hidden = true;
       const filtered = filterGridMatches(arch);
       renderGridFilters(arch, filtered);
@@ -1444,14 +1671,18 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       return;
     }
 
+    parkVisibleRematches();
     syncRecoveries();
     renderPending();
     renderRecover();
+    renderSitOut();
+    renderSitOutPanel();
     renderDuplicates();
     ensureContactsLoaded().then((fresh) => {
       if (!fresh) return;
       renderPending();
       renderRecover();
+      renderSitOut();
       renderDuplicates();
     });
     const games = ctx.fixture
@@ -1702,7 +1933,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   /** Próxima fecha a armar: si ya existe Fecha N, la nueva es N+1. */
   function nextBuildWeek(season) {
     const all = seasonMatches(season);
-    const max = all.reduce((n, m) => Math.max(n, weekNumber(m.week)), 0);
+    // «No juegan» no adelanta la fecha: si no, Armar salta a la siguiente.
+    const max = all.reduce((n, m) => (isNotPlaying(m) ? n : Math.max(n, weekNumber(m.week))), 0);
     return `Fecha ${max ? max + 1 : 1}`;
   }
 
@@ -1858,7 +2090,14 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const season = filterTemp || ctx.siteData.currentSeason || "T4";
       const temp = season;
       const week = nextBuildWeek(season);
-      const entries = pairEntries(season);
+      const sittingOut = (ctx.fixture || []).filter(
+        (m) => seasonOf(m) === season && (m.week || "") === week && isNotPlaying(m)
+      );
+      const entries = pairEntries(season).map((e) => {
+        const label = pairLabel({ p1: e.p1, p2: e.p2 });
+        if (!sittingOut.some((m) => pairsMatch(m.home, label))) return e;
+        return { ...e, bye: true, days: {}, recover: false };
+      });
       const playable = entries.filter((e) => !e.bye);
       if (!playable.length) {
         setMsg($("fx-msg"), "No hay parejas inscriptas con disponibilidad válida para armar el fixture.", "err");
@@ -2033,7 +2272,14 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         const exactRaw = pairPendingsWithExactCourts(trialParked.matches, plannedSlots, exactOpts);
         // Red de seguridad: ningún partido con rival queda sin cancha.
         const trialExact = { ...exactRaw, matches: parkBareMatchesAsPending(exactRaw.matches).matches };
-        const trialFinal = [...trialHeld, ...trialExact.matches];
+        const reheld = [];
+        const replain = [];
+        for (const m of trialExact.matches) {
+          if (!m.dupReleased && isRealPairMatch(m) && !isPending(m) && facedBefore(m, history).length) {
+            reheld.push({ ...m, dupHold: true });
+          } else replain.push(m);
+        }
+        const trialFinal = [...trialHeld, ...reheld, ...replain];
         const withCourt = trialFinal.filter(
           (m) => isRealPairMatch(m) && !isPending(m) && !m.dupHold && String(m.venue || "").trim()
         ).length;
@@ -2048,8 +2294,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
             assigned: trialAssigned,
             releasedCourts: trialReleased,
             parkedBare: trialParked,
-            exactPaired: trialExact,
-            held: trialHeld,
+            exactPaired: { ...trialExact, matches: replain },
+            held: [...trialHeld, ...reheld],
           };
         }
       }
@@ -2110,7 +2356,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         (m) => seasonOf(m) === season && (m.week || "") !== week
       );
       built.sort(compareByDayTime);
-      ctx.fixture = [...keepOtherWeeks, ...built];
+      ctx.fixture = [...keepOtherWeeks, ...built, ...sittingOut];
       filterTemp = season;
       filterWeek = week;
       clearGridFilters();
@@ -2253,7 +2499,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       }
     });
 
-    function applyLoadedSlots(slots, label, { gaps = [] } = {}) {
+    function applyLoadedSlots(slots, label, opts = {}) {
+      const gaps = opts.gaps || [];
       loadedSlots = slots;
       slotsFileName = label || "";
       // No fuerza Complejos avanzados: por defecto Armar usa todos los horarios.
@@ -2269,10 +2516,15 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         taken.length && sheetCap !== free
           ? `${free} libres de ${sheetCap} (${taken.length} ya en cancha)`
           : `${sheetCap} partido${sheetCap === 1 ? "" : "s"} posibles`;
+      const readTxt = courtReadSummary({
+        dataRows: opts.dataRows ?? slots.length,
+        usable: slots.length,
+        skipped: opts.skipped || [],
+      });
       setMsg(
         $("fx-msg"),
-        `${label || "Canchas"} listo: ${usedTxt} en ${summary.length} complejo${summary.length === 1 ? "" : "s"}.${gapTxt} Podés Armar fixture (todos los horarios) o abrir Complejos avanzados.`,
-        gaps.length ? "err" : "ok"
+        `${label || "Canchas"} listo: ${readTxt} ${usedTxt} en ${summary.length} complejo${summary.length === 1 ? "" : "s"}.${gapTxt} Podés Armar fixture (todos los horarios) o abrir Complejos avanzados.`,
+        gaps.length || (opts.skipped || []).length ? "err" : "ok"
       );
       toast(gaps.length ? "Canchas OK · faltan horarios en el Sheet" : "Canchas cargadas", gaps.length ? "err" : "ok");
     }
@@ -2297,9 +2549,16 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           `/fixture/courts?week=${encodeURIComponent(week)}&sheetId=${encodeURIComponent(sheetId)}`
         );
         const objects = courtSlotObjectsFromText(data.csv || "");
+        const report = explainCourtRows(objects);
+        if (!report.slots.length) {
+          throw new Error("No encontré canchas. Columnas: Complejo, Cancha, Dia, Horario.");
+        }
         const gaps = missingCourtHorarios(objects);
-        const slots = parseCourtSlotObjects(objects);
-        applyLoadedSlots(slots, `Drive · ${week}`, { gaps });
+        applyLoadedSlots(report.slots, `Drive · ${week}`, {
+          gaps,
+          skipped: report.skipped,
+          dataRows: report.dataRows,
+        });
       } catch (err) {
         setMsg($("fx-msg"), err.message || "No se pudo leer el Google Sheet.", "err");
         toast(err.message || "Error al leer Drive", "err");
@@ -2432,6 +2691,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           (m.week || "") === filterWeek &&
           isPending(m) &&
           !isMakeupPending(m) &&
+          !isNotPlaying(m) &&
           !m.dupHold
       );
       return pendingDriveRows(
@@ -2685,6 +2945,35 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         const len = again.value.length;
         again.setSelectionRange(len, len);
       }
+    });
+
+    $("fx-sitout")?.addEventListener("click", () => {
+      if (!filterTemp || !filterWeek) return;
+      sitoutOpen = !sitoutOpen;
+      if (!sitoutOpen) sitoutQuery = "";
+      render();
+    });
+    $("fx-sitout-panel")?.addEventListener("input", (e) => {
+      const input = e.target.closest("[data-fx-sitout-search]");
+      if (!input) return;
+      sitoutQuery = input.value;
+      renderSitOutPanel();
+    });
+    $("fx-sitout-panel")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-fx-sitout-add]");
+      if (!btn) return;
+      markNotPlaying(btn.dataset.fxSitoutAdd, btn.dataset.fxSitoutCat || "");
+    });
+    $("fx-sitout-box")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-fx-sitout-del]");
+      if (!btn) return;
+      const i = Number(btn.dataset.fxSitoutDel);
+      const match = ctx.fixture[i];
+      if (!match || !isNotPlaying(match)) return;
+      ctx.fixture.splice(i, 1);
+      shell.markDirty("fixture");
+      render();
+      toast(`${match.home} puede volver a jugar ${filterWeek}`, "ok");
     });
 
     $("fx-add")?.addEventListener("click", () => {
@@ -3024,6 +3313,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const match = ctx.fixture[Number(btn.dataset.fxDupOk)];
       if (!match) return;
       delete match.dupHold;
+      match.dupReleased = true;
       shell.markDirty("fixture");
       render();
       toast("Cruce autorizado · quedó en el fixture", "ok");

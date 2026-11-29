@@ -2882,6 +2882,55 @@ body.is-admin .chk input[type="checkbox"] {
   color: #d28bff;
 }
 
+.fx-fold.is-out {
+  border-color: #ff8fb8;
+}
+
+.fx-fold.is-out .fx-fold-head {
+  color: #ff8fb8;
+}
+
+.fx-sitout-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #ff8fb8;
+  border-radius: 12px;
+  background: rgba(255, 143, 184, 0.08);
+  display: grid;
+  gap: 8px;
+}
+
+.fx-sitout-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.fx-sitout-list button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.fx-sitout-list button:hover {
+  background: rgba(255, 143, 184, 0.16);
+}
+
+.fx-sitout-list button span {
+  color: var(--muted);
+  margin-left: 8px;
+  font-size: 12px;
+}
+
 .fx-pending {
   margin: 0 0 18px;
   padding: 16px;
