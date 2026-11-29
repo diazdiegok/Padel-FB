@@ -1198,56 +1198,6 @@
   },
   {
     "pending": true,
-    "reason": "Quedó libre al rearmar rivales por cancha.",
-    "avail": "Lunes 19:00 - 22:00 · Viernes 19:00 - 22:00",
-    "days": {
-      "Lunes": "19:00 - 22:00",
-      "Viernes": "19:00 - 22:00"
-    },
-    "homeDays": {
-      "Lunes": "19:00 - 22:00",
-      "Viernes": "19:00 - 22:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Stefania Benedetich / Florencia Benedetich",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 19:00 - 21:00 · Viernes 19:00 - 21:00",
-    "days": {
-      "Lunes": "19:00 - 21:00",
-      "Viernes": "19:00 - 21:00"
-    },
-    "homeDays": {
-      "Lunes": "19:00 - 21:00",
-      "Viernes": "19:00 - 21:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Marien Robledo / Valeria Joubert",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "No juega esta fecha.",
     "avail": "Lunes 18:00 - 00:00 · Martes 18:00 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 18:00 - 00:00 · Viernes 18:00 - 00:00 · Sábado 18:00 - 00:00",
     "days": {
