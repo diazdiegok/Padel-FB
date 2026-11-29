@@ -21,6 +21,13 @@ export function isPendingMatch(m) {
   return !!m.pending || isPlaceholderPair(m.away);
 }
 
+/** Lo que ve el admin: partidos publicados más el archivo de pendientes. */
+export function adminFixtureRows(published = [], pending = []) {
+  const live = (Array.isArray(published) ? published : []).filter((m) => m && !isPendingMatch(m));
+  const extra = (Array.isArray(pending) ? pending : []).filter((m) => m);
+  return [...live, ...extra];
+}
+
 export function isRealPairMatch(m) {
   return Boolean(m && String(m.home || "").trim() && !isPlaceholderPair(m.home) && !isPlaceholderPair(m.away));
 }

@@ -16,6 +16,7 @@ import { weekNumber } from "../../src/lib/liga.js";
 import {
   MAX_PAIR_MATCHES,
   PENDING_AWAY,
+  adminFixtureRows,
   countPairMatches,
   isPendingMatch,
 } from "../../src/lib/fixturer.js";
@@ -31,6 +32,7 @@ const DISP_PATH = "src/data/disponibilidad.json";
 const PAIRS_PATH = "src/data/parejas.json";
 const PAIRS_CONFIG_PATH = "src/data/inscripcion-parejas.json";
 const FIXTURE_PATH = "src/data/fixture.json";
+const FIXTURE_PENDING_PATH = "src/data/fixture-pending.json";
 const RESULTS_PATH = "src/data/results.json";
 const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 const CATS = ["A Masculina", "B Masculina", "C Masculina", "A Femenino", "B Femenino", "C Femenino"];
@@ -40,6 +42,7 @@ const LIVE_SHA_CACHE = "https://padel-fb-api.cache/admin-live-sha";
 const LIVE_FILES = [
   ["ranking", RANK_PATH],
   ["fixture", FIXTURE_PATH],
+  ["fixturePending", FIXTURE_PENDING_PATH],
   ["site", "src/data/site.json"],
   ["disp", DISP_PATH],
   ["results", RESULTS_PATH],
@@ -534,7 +537,7 @@ async function readMainSha(env) {
 }
 
 async function liveSnapshot(env, sha) {
-  const cacheUrl = `https://padel-fb-api.cache/admin-live/${sha}`;
+  const cacheUrl = `https://padel-fb-api.cache/admin-live/v2/${sha}`;
   const hit = await caches.default.match(cacheUrl);
   if (hit) return hit.json();
   const prefix = `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}`;
@@ -568,6 +571,8 @@ async function liveSnapshot(env, sha) {
       })
     );
   }
+  files.fixture = adminFixtureRows(files.fixture, files.fixturePending);
+  delete files.fixturePending;
   const payload = { sha, files };
   await caches.default.put(
     cacheUrl,
