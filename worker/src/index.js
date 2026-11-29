@@ -1,7 +1,17 @@
 import { mergeDriveFixtureRows, parseDriveSheetValues } from "../../src/lib/drive-sheet.js";
 import { addPairsToRanking, findPairIndex, pairsMatch } from "../../src/lib/scoring.js";
 import { closeStatus, deadlinePassed, validDeadline } from "../../src/lib/cierre.js";
-import { buildMail, cleanDays, pairLabel, validateDays, validateMail } from "../../src/lib/disponibilidad.js";
+import { buildMail, cleanDays, isAbandonedPair, pairLabel, validateDays, validateMail } from "../../src/lib/disponibilidad.js";
+import {
+  changedWeeks,
+  daysEqual,
+  daysSnapshot,
+  effectiveDays,
+  isScheduleCode,
+  nextScheduleWeek,
+  normalizeScheduleCode,
+  scheduleCodeFromBytes,
+} from "../../src/lib/horarios.js";
 import {
   MAX_PAIR_MATCHES,
   PENDING_AWAY,
@@ -14,7 +24,7 @@ const PASS_SALT = "liga-fb-admin-v1";
 // Cloudflare Workers: Web Crypto PBKDF2 topea en 100_000 iteraciones.
 const PBKDF2_ITERS = 100_000;
 const SESSION_SECONDS = 3 * 86400;
-const FORM_DAY_MAX = { pairs: 8, form: 12 };
+const FORM_DAY_MAX = { pairs: 8, form: 12, horarios: 40 };
 const RANK_PATH = "src/data/ranking.json";
 const DISP_PATH = "src/data/disponibilidad.json";
 const PAIRS_PATH = "src/data/parejas.json";
@@ -696,6 +706,7 @@ async function registerPair(env, raw) {
     if (saved) {
       await caches.default.delete(PAIRS_CACHE);
       await env.AUTH_KV.put(`contact:${pair.id}`, "", { metadata: contact });
+      await ensureScheduleCode(env, pair.id);
       await savePayment(env, pair.id, { receiptMime, receiptData });
       await meterBump(env, { writes: 2 });
       return { ok: true, pair: { id: pair.id, p1: pair.p1, p2: pair.p2, cat: pair.cat } };
@@ -913,6 +924,154 @@ async function saveContacts(env, raw) {
     }
   }
   return { ok: true };
+}
+
+async function currentSeasonCode(env) {
+  const { json } = await readData(env, "src/data/site.json", {});
+  const temp = String(json?.currentSeason || "T5").trim().toUpperCase();
+  return /^T\d{1,3}$/.test(temp) ? temp : "T5";
+}
+
+async function scheduleTarget(env) {
+  const temp = await currentSeasonCode(env);
+  const [fixture, results] = await Promise.all([
+    readData(env, FIXTURE_PATH, []),
+    readData(env, RESULTS_PATH, []),
+  ]);
+  const matches = [
+    ...(Array.isArray(fixture.json) ? fixture.json : []),
+    ...(Array.isArray(results.json) ? results.json : []),
+  ];
+  return { temp, week: nextScheduleWeek(matches, temp) };
+}
+
+const SCHEDULE_KEYS = "horarios:keys";
+const SCHEDULE_CHANGES = "horarios:changes";
+
+async function readKeyBook(env) {
+  const raw = await env.AUTH_KV.get(SCHEDULE_KEYS, "json");
+  return raw && typeof raw === "object" ? raw : {};
+}
+
+async function readChangeBook(env) {
+  const raw = await env.AUTH_KV.get(SCHEDULE_CHANGES, "json");
+  return raw && typeof raw === "object" ? raw : {};
+}
+
+function freshScheduleCode(used) {
+  for (let n = 0; n < 8; n++) {
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    const code = scheduleCodeFromBytes(bytes);
+    if (!used.has(code)) return code;
+  }
+  return "";
+}
+
+/** Una sola escritura para todas las parejas que todavía no tienen clave. */
+async function ensureScheduleCodes(env, pairIds) {
+  const book = await readKeyBook(env);
+  const used = new Set(Object.values(book).map((code) => normalizeScheduleCode(code)).filter(isScheduleCode));
+  let dirty = false;
+  for (const id of pairIds) {
+    if (!id) continue;
+    const current = normalizeScheduleCode(book[id]);
+    if (isScheduleCode(current)) {
+      book[id] = current;
+      continue;
+    }
+    const code = freshScheduleCode(used);
+    if (!code) throw new Error("No pude generar una clave. Probá de nuevo.");
+    book[id] = code;
+    used.add(code);
+    dirty = true;
+  }
+  if (dirty) await env.AUTH_KV.put(SCHEDULE_KEYS, JSON.stringify(book));
+  return book;
+}
+
+async function ensureScheduleCode(env, pairId) {
+  const book = await ensureScheduleCodes(env, [pairId]);
+  return book[pairId] || "";
+}
+
+async function pairByScheduleCode(env, rawCode) {
+  const code = normalizeScheduleCode(rawCode);
+  if (!isScheduleCode(code)) return null;
+  const book = await readKeyBook(env);
+  const pairId = Object.keys(book).find((id) => normalizeScheduleCode(book[id]) === code);
+  if (!pairId) return null;
+  const { json } = await readPairs(env);
+  const pair = (json || []).find((p) => p.id === pairId && !isAbandonedPair(p));
+  return pair || null;
+}
+
+function schedulePairView(pair, changes, week) {
+  const base = daysSnapshot(pair.days);
+  const real = changedWeeks(base, changes);
+  return {
+    week,
+    pair: { p1: pair.p1, p2: pair.p2, cat: pair.cat },
+    baseDays: base,
+    days: effectiveDays(base, real, week),
+    changed: Boolean(real[week]),
+  };
+}
+
+async function adminSchedule(env) {
+  if (!env.AUTH_KV) throw new Error("Falta configurar el guardado de las claves.");
+  const { temp, week } = await scheduleTarget(env);
+  const { json } = await readPairs(env);
+  const pairs = (json || []).filter((p) => String(p.temp || "").toUpperCase() === temp && !isAbandonedPair(p) && p.p1 && p.p2);
+  const known = await ensureScheduleCodes(env, pairs.map((p) => p.id));
+  const changeBook = await readChangeBook(env);
+  const rows = [];
+  for (const pair of pairs) {
+    const code = known[pair.id];
+    const changes = changedWeeks(pair.days, changeBook[pair.id]);
+    rows.push({
+      id: pair.id,
+      cat: pair.cat,
+      p1: pair.p1,
+      p2: pair.p2,
+      code,
+      changes,
+    });
+  }
+  rows.sort(
+    (a, b) =>
+      String(a.cat || "").localeCompare(String(b.cat || ""), "es") ||
+      `${a.p1} ${a.p2}`.localeCompare(`${b.p1} ${b.p2}`, "es")
+  );
+  return { week, temp, pairs: rows };
+}
+
+async function lookupSchedule(env, raw) {
+  if (!env.AUTH_KV) throw new Error("Ahora no se pueden modificar horarios. Avisá a la organización.");
+  const { week } = await scheduleTarget(env);
+  const pair = await pairByScheduleCode(env, raw?.code);
+  if (!pair) throw new Error("Esa clave no corresponde a ninguna pareja. Pedile la clave a la organización.");
+  const changeBook = await readChangeBook(env);
+  return schedulePairView(pair, changeBook[pair.id], week);
+}
+
+async function saveSchedule(env, raw) {
+  if (!env.AUTH_KV) throw new Error("Ahora no se pueden modificar horarios. Avisá a la organización.");
+  const { week } = await scheduleTarget(env);
+  const pair = await pairByScheduleCode(env, raw?.code);
+  if (!pair) throw new Error("Esa clave no corresponde a ninguna pareja. Pedile la clave a la organización.");
+  const days = cleanDays(raw?.days);
+  const dayError = validateDays(days);
+  if (dayError) throw new Error(dayError);
+  const changeBook = await readChangeBook(env);
+  const next = { ...(changeBook[pair.id] || {}) };
+  if (daysEqual(pair.days, days)) delete next[week];
+  else next[week] = daysSnapshot(days);
+  if (Object.keys(next).length) changeBook[pair.id] = next;
+  else delete changeBook[pair.id];
+  await env.AUTH_KV.put(SCHEDULE_CHANGES, JSON.stringify(changeBook));
+  const saved = changedWeeks(pair.days, next);
+  return { ok: true, week, changed: Boolean(saved[week]) };
 }
 
 const STATS_TTL = 60 * 60 * 24 * 45;
@@ -3434,6 +3593,40 @@ export default {
 
       if (url.pathname === "/pairs/status" && request.method === "GET") {
         return response(request, env, await registrationState(env));
+      }
+
+      if (url.pathname === "/horarios/week" && request.method === "GET") {
+        const target = await scheduleTarget(env);
+        return response(request, env, target);
+      }
+
+      if (url.pathname === "/horarios/ver" && request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        if (body.website) return response(request, env, { ok: true });
+        if (!(await allowed(env.FORM_LIMITER, request, "horarios"))) {
+          return response(request, env, { message: "Muchos intentos seguidos. Esperá un minuto y probá de nuevo." }, 429);
+        }
+        if (!(await formDayOk(env, request, "horarios"))) {
+          return response(request, env, { message: "Llegaste al límite de intentos de hoy. Probá mañana." }, 429);
+        }
+        return response(request, env, await lookupSchedule(env, body));
+      }
+
+      if (url.pathname === "/horarios/guardar" && request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        if (body.website) return response(request, env, { ok: true });
+        if (!(await allowed(env.FORM_LIMITER, request, "horarios"))) {
+          return response(request, env, { message: "Muchos intentos seguidos. Esperá un minuto y probá de nuevo." }, 429);
+        }
+        if (!(await formDayOk(env, request, "horarios"))) {
+          return response(request, env, { message: "Llegaste al límite de intentos de hoy. Probá mañana." }, 429);
+        }
+        return response(request, env, await saveSchedule(env, body));
+      }
+
+      if (url.pathname === "/horarios" && request.method === "GET") {
+        if (!(await validSession(request, env))) return response(request, env, { message: "Sesión vencida." }, 401);
+        return response(request, env, await adminSchedule(env));
       }
 
       if (url.pathname === "/pairs/contacts") {

@@ -11,6 +11,7 @@ import {
   sortMatchesForExport,
 } from "./csv.js";
 import { DAYS, compareCats, isAbandonedPair, pairLabel, validateDays } from "../lib/disponibilidad.js";
+import { effectiveDays } from "../lib/horarios.js";
 import {
   MAX_PAIR_MATCHES,
   PENDING_AWAY,
@@ -341,7 +342,12 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     return !String(m?.venue || "").trim() || !String(m?.court || "").trim();
   }
 
-  function daysOfPair(label, cat) {
+  function pairsWithChanges() {
+    const changes = ctx.scheduleChanges || {};
+    return (ctx.pairs || []).map((p) => (changes[p.id] ? { ...p, dayChanges: changes[p.id] } : p));
+  }
+
+  function daysOfPair(label, cat, week = filterWeek) {
     const season = String(filterTemp || "").toUpperCase();
     const found = (ctx.pairs || []).find((p) => {
       if (isAbandonedPair(p)) return false;
@@ -349,8 +355,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       if (cat && p.cat && p.cat !== cat) return false;
       return pairsMatch(pairLabel(p), label);
     });
-    const days = found?.days;
-    if (!days || typeof days !== "object" || !Object.keys(days).length) return undefined;
+    const days = effectiveDays(found?.days, found ? ctx.scheduleChanges?.[found.id] : null, week);
+    if (!Object.keys(days).length) return undefined;
     return days;
   }
 
@@ -368,8 +374,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     return driveCourtOptions(
       {
         ...match,
-        homeDays: match.homeDays || daysOfPair(match.home, match.cat),
-        awayDays: match.awayDays || daysOfPair(match.away, match.cat),
+        homeDays: match.homeDays || daysOfPair(match.home, match.cat, match.week),
+        awayDays: match.awayDays || daysOfPair(match.away, match.cat, match.week),
       },
       loadedSlots,
       taken
@@ -405,8 +411,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       return { opts: [], nearOpts: [], estimateOpts: [], homeDays: null, coverDays: null, bothPending: false, shareWindow: false };
     }
     // Inscripciones primero (no reusar days viejos del partido).
-    const homeDays = daysOfPair(match.home, match.cat) || match.homeDays || match.days;
-    const coverDays = daysOfPair(cover, match.cat) || undefined;
+    const homeDays = daysOfPair(match.home, match.cat, match.week) || match.homeDays || match.days;
+    const coverDays = daysOfPair(cover, match.cat, match.week) || undefined;
     const bothPending = coverIsAlsoPending(cover, match);
     const shareWindow = !!(homeDays && coverDays && pairsSharePlayableWindow(homeDays, coverDays));
     if (!homeDays) {
@@ -729,7 +735,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         const group = rows.filter(({ m }) => (m.cat || "Sin categoría") === cat);
         const cards = group
             .map(({ m, i, label }) => {
-              const pendingDays = daysOfPair(m.home, m.cat) || m.homeDays || m.days;
+              const pendingDays = daysOfPair(m.home, m.cat, m.week) || m.homeDays || m.days;
               const daysTxt = availHint(pendingDays);
               const from = m.recoverFrom || m.week || "";
               const phones = phonesOfPending(m);
@@ -760,7 +766,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       .filter(Boolean);
     const phones = phonesOfPairLabel(home, cat);
     const wa = waIconsHtml(phones, { p1: phones.p1, p2: phones.p2 });
-    const daysTxt = availHint(daysOfPair(home, cat) || rows[0]?.m?.days);
+    const daysTxt = availHint(daysOfPair(home, cat, rows[0]?.m?.week) || rows[0]?.m?.days);
     return `<article class="fx-pending-card">
       <strong class="fx-wa-head"><span>${escAttr(label)}</span>${wa}</strong>
       <p class="admin-help" style="margin:4px 0 0">Le faltan ${count} partidos: ${escAttr(dates.join(" y "))}. Cada uno cuenta en su fecha, no suma otro en esta.</p>
@@ -1477,8 +1483,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       // Mismo desplegable que «Cubrir con»: exactos, cercanos, estimables y cancha vacía.
       slotSel = coverSlotSelect(-1, m, m.away, { attr: 'data-fx-new="slot"', selected: d.slot, step: "4. " });
       canAdd = !!d.slot && !!newSlotOption(d.slot);
-      const homeDays = daysOfPair(m.home, m.cat);
-      const awayDays = daysOfPair(m.away, m.cat);
+      const homeDays = daysOfPair(m.home, m.cat, m.week);
+      const awayDays = daysOfPair(m.away, m.cat, m.week);
       if (homeDays && awayDays) hint = `Disponibilidad: ${availHint(homeDays)} — ${availHint(awayDays)}`;
       const weeks = facedBefore(m);
       if (weeks.length) hint = `Ya se enfrentaron en ${weeks.join(", ")}: va a quedar en Duplicados.${hint ? ` ${hint}` : ""}`;
@@ -1938,7 +1944,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     return `Fecha ${max ? max + 1 : 1}`;
   }
 
-  function pairEntries(season) {
+  function pairEntries(season, week = filterWeek) {
     const pools = matchPools();
     return (ctx.pairs || [])
       .filter(
@@ -1950,7 +1956,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           !isAbandonedPair(p)
       )
       .map((p) => {
-        const days = p.days && typeof p.days === "object" ? p.days : {};
+        const days = effectiveDays(p.days, ctx.scheduleChanges?.[p.id], week);
         const valid = !validateDays(days);
         const label = pairLabel(p);
         const pj = countPairMatches(label, p.cat, season, pools);
@@ -2093,7 +2099,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const sittingOut = (ctx.fixture || []).filter(
         (m) => seasonOf(m) === season && (m.week || "") === week && isNotPlaying(m)
       );
-      const entries = pairEntries(season).map((e) => {
+      await ctx.loadSchedule?.();
+      const entries = pairEntries(season, week).map((e) => {
         const label = pairLabel({ p1: e.p1, p2: e.p2 });
         if (!sittingOut.some((m) => pairsMatch(m.home, label))) return e;
         return { ...e, bye: true, days: {}, recover: false };
@@ -2185,7 +2192,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
               days: m.days && typeof m.days === "object" ? m.days : undefined,
             };
           }),
-          ctx.pairs || []
+          pairsWithChanges()
         );
 
       // Semillas baratas (assign) → afinar solo las mejores (rematch + exactos).
@@ -2314,7 +2321,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const held = best.held || [];
       await tickBuildProgress(70, "Revisando duplicados y pendientes…");
       // Exactos ya se probaron en el loop; cercanos / estimables / cancha vacía quedan a mano.
-      const parkedBad = parkAvailabilityViolations(attachPairDaysFromPairs(exactPaired.matches, ctx.pairs || []));
+      const parkedBad = parkAvailabilityViolations(attachPairDaysFromPairs(exactPaired.matches, pairsWithChanges()));
       let built = parkedBad.matches.map((m) => {
         if (isPending(m)) {
           const days = m.days || m.homeDays;
@@ -2696,7 +2703,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       );
       return pendingDriveRows(
         list,
-        (m) => availHint(daysOfPair(m.home, m.cat) || m.homeDays || m.days),
+        (m) => availHint(daysOfPair(m.home, m.cat, m.week) || m.homeDays || m.days),
         phonesOfPending
       );
     }
@@ -2706,7 +2713,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const list = recoverRows().map(({ m }) => m);
       return recoverDriveRows(
         list,
-        (m) => availHint(daysOfPair(m.home, m.cat) || m.homeDays || m.days),
+        (m) => availHint(daysOfPair(m.home, m.cat, m.week) || m.homeDays || m.days),
         phonesOfPending
       );
     }
@@ -3075,7 +3082,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           return;
         }
         if (isRealPairMatch(match) && match.day && match.time) {
-          const withDays = attachPairDaysFromPairs([match], ctx.pairs || [])[0];
+          const withDays = attachPairDaysFromPairs([match], pairsWithChanges())[0];
           if (matchViolatesAvailability(withDays)) {
             match[k] = prev;
             e.target.value = prev || "";
@@ -3383,6 +3390,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     });
 
     $("fx-publish")?.addEventListener("click", async () => {
+      await ctx.loadSchedule?.();
       const gate = api.usePublishToken();
       if (!gate.ok) {
         toast(gate.message, "err");
@@ -3400,7 +3408,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const audited = parkAvailabilityViolations(
         attachPairDaysFromPairs(
           (ctx.fixture || []).filter((m) => !m.dupHold),
-          ctx.pairs || []
+          pairsWithChanges()
         )
       );
       if (audited.parked) {

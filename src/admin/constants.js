@@ -77,6 +77,11 @@ export const SECTIONS = {
     title: "Inscripciones de parejas",
     help: "Usa la temporada del sistema (la misma que Temporadas). Acá ves textos, contactos y disponibilidad; con eso se arma el fixture.",
   },
+  horarios: {
+    group: "Liga",
+    title: "Modificación horarios",
+    help: "Clave de cada pareja y, si cambiaron, el horario de esa fecha. Si no cambiaron, no hay modificación: queda el de la inscripción.",
+  },
   sedes: { group: "Liga", title: "Sedes", help: "Complejos de la liga y la academia. Marcá dónde se muestra cada uno." },
   acadinsc: { group: "Academia", title: "Inscripciones", help: "Quienes se anotaron a las clases desde la web. El teléfono solo se ve acá." },
   academia: { group: "Academia", title: "Adultos", help: "Profes, programas y textos de las clases de adultos." },

@@ -6,6 +6,7 @@ import { createAuth } from "./auth.js";
 import { ASCENSOS_PATH, HIDDEN_CATS, PLAYOFF_PATH, RANK_PATH, SITE_PATH } from "./constants.js";
 import { createCms } from "./cms.js";
 import { createFixture } from "./fixture.js";
+import { createHorarios } from "./horarios.js";
 import { createParejas } from "./parejas.js";
 import { createPlayoff } from "./playoff.js";
 import { isPendingMatch } from "../lib/fixturer.js";
@@ -68,6 +69,7 @@ export function bootAdmin({
   let playoff;
   let ascensos;
   let parejas;
+  let horarios;
   let acadinsc;
   let visitas;
   let consumos;
@@ -84,6 +86,7 @@ export function bootAdmin({
       if (id === "resultados") results?.reload();
       if (id === "playoff") playoff?.reload();
       if (id === "parejas") parejas?.reload();
+      if (id === "horarios") horarios?.reload();
       if (id === "temporadas") seasons?.reload();
       if (id === "acadinsc") acadinsc?.reload();
       if (id === "visitas") visitas?.reload();
@@ -171,6 +174,7 @@ export function bootAdmin({
   acadinsc = createAcademiaInscripciones(ctx, api);
   visitas = createVisitas(ctx, api);
   consumos = createConsumos(ctx, api);
+  horarios = createHorarios(ctx, api);
   parejas = createParejas(ctx, api, shell, {
     onRankingChanged() {
       ranking.refresh();
@@ -249,6 +253,7 @@ export function bootAdmin({
   playoff.bind();
   ascensos.bind();
   parejas.bind();
+  horarios.bind();
   acadinsc.bind();
   visitas.bind();
   consumos.bind();
