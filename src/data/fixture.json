@@ -1696,5 +1696,20 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "week": "Fecha 3",
+    "day": "Miércoles",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "17:00 - 18:30",
+    "venue": "Americas Padel",
+    "court": "Cancha 2",
+    "home": "Sebastian Diaz / Pablo Zarate",
+    "away": "Francisco Benedetich / Facundo Llover",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]

@@ -2,53 +2,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 18:00 - 00:00 · Martes 18:00 - 00:00 · Miércoles 13:00 - 00:00 · Jueves 13:00 - 00:00 · Viernes 13:00 - 00:00",
-    "days": {
-      "Lunes": "18:00 - 00:00",
-      "Martes": "18:00 - 00:00",
-      "Miércoles": "13:00 - 00:00",
-      "Jueves": "13:00 - 00:00",
-      "Viernes": "13:00 - 00:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Sebastian Diaz / Pablo Zarate",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 18:30 - 21:00 · Miércoles 18:30 - 21:00 · Jueves 17:00 - 21:00 · Viernes 17:00 - 20:00",
-    "days": {
-      "Lunes": "18:30 - 21:00",
-      "Miércoles": "18:30 - 21:00",
-      "Jueves": "17:00 - 21:00",
-      "Viernes": "17:00 - 20:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Francisco Benedetich / Facundo Llover",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 14:00 - 00:00",
     "days": {
       "Martes": "14:00 - 00:00"
