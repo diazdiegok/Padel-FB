@@ -536,7 +536,7 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   const matches = [
     played("Fecha 1", soloPend, "Rival A / Uno"),
     played("Fecha 1", "Rival B / Dos", "Rival E / Cinco"),
-    played("Fecha 2", soloRec, "Rival C / Tres"),
+    { ...played("Fecha 2", soloRec, "Rival C / Tres"), result: "6/4 6/3" },
     played("Fecha 2", "Rival D / Cuatro", "Rival F / Seis"),
     pending("Fecha 2", soloPend),
     pending("Fecha 2", doble),
@@ -593,6 +593,59 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   assert.equal(debt[0].recoverFrom, "Fecha 3");
   assert.equal(debt[0].recoveredIn, "Fecha 4");
   assert.equal(next.matches.filter((m) => m.notPlaying && m.week === "Fecha 3").length, 1);
+}
+
+// Fecha 2 ya fixtureada: el recupero que se iba a jugar ahí no se suma otra vez.
+// El W.O. sí pasa a la fecha siguiente, una sola vez.
+{
+  const home = "Soraya Campostrini Labour / Catalina Otamendi";
+  const matches = [
+    {
+      week: "Fecha 2",
+      temp: "T5",
+      cat: "C Femenino",
+      home,
+      away: "Milagros Solaro / Ana Paula Croce",
+      result: "W.O. 2",
+    },
+    {
+      week: "Fecha 2",
+      temp: "T5",
+      cat: "C Femenino",
+      home: "Jorgelina Garbarino / Laura Ramírez Kunzi",
+      away: home,
+      result: "",
+    },
+    {
+      pending: true,
+      recoverFrom: "Fecha 1",
+      recoveredIn: "Fecha 2",
+      week: "Fecha 1",
+      temp: "T5",
+      cat: "C Femenino",
+      home,
+      away: PENDING_AWAY,
+    },
+    {
+      pending: true,
+      recoverFrom: "Fecha 2",
+      week: "Fecha 2",
+      temp: "T5",
+      cat: "C Femenino",
+      home,
+      away: PENDING_AWAY,
+      reason: "No se presentó (W.O.).",
+    },
+  ];
+  const out = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 3", history: matches, pairs: [] });
+  const shown = out.matches.filter((m) => isMakeupPending(m) && m.recoveredIn === "Fecha 3" && m.home === home);
+  assert.equal(shown.length, 1);
+  assert.equal(shown[0].recoverFrom, "Fecha 2");
+  const stayed = out.matches.find((m) => m.home === home && m.recoverFrom === "Fecha 1");
+  assert.equal(stayed.recoveredIn, "Fecha 2");
+  const groups = groupRecoverRows(shown.map((m, i) => ({ m, i })));
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].label, home);
 }
 
 console.log("ok");

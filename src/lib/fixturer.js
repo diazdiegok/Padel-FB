@@ -195,6 +195,18 @@ function isWeekMatch(m) {
   return isRealPairMatch(m) && !m.recoverFrom;
 }
 
+/** Partido armado y todavía sin resultado en esa fecha. Un W.O. o un score no frenan el recupero. */
+function pairHasFixtureMatch(pool, name, week, season) {
+  const target = String(week || "").trim();
+  if (!target || !name) return false;
+  return (pool || []).some((m) => {
+    if (!sameSeason(m, season) || (m.week || "") !== target) return false;
+    if (!isRealPairMatch(m) || isPendingMatch(m) || m.dupHold) return false;
+    if (!involvesPair(m, name)) return false;
+    return !String(m.result || "").trim();
+  });
+}
+
 function recoverySettled(pool, name, from, season) {
   return pool.some(
     (m) =>
@@ -443,6 +455,8 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
     if (!sameSeason(m, season) || !isMakeupPending(m)) continue;
     const shown = weekNumber(m.recoveredIn || "");
     if (shown > 0 && shown < here) {
+      // Ya está fixtureada en la fecha donde recuperaba: ese partido es la deuda, no se suma otra.
+      if (pairHasFixtureMatch(list, m.home, m.recoveredIn, season)) continue;
       m.recoveredIn = week;
       added += 1;
       continue;
