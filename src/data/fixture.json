@@ -1711,5 +1711,20 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "week": "Fecha 3",
+    "day": "Jueves",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "17:00 - 18:30",
+    "venue": "Americas Padel",
+    "court": "Cancha 1",
+    "home": "Cynthia Atum / Cynthia Hereñu",
+    "away": "Lucia Rausch / Luciana Marconi",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]

@@ -43,30 +43,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 17:30 - 21:00 · Martes 17:30 - 21:00 · Miércoles 18:00 - 21:00 · Jueves 17:30 - 21:00 · Viernes 18:00 - 21:00",
-    "days": {
-      "Lunes": "17:30 - 21:00",
-      "Martes": "17:30 - 21:00",
-      "Miércoles": "18:00 - 21:00",
-      "Jueves": "17:30 - 21:00",
-      "Viernes": "18:00 - 21:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Cynthia Atum / Cynthia Hereñu",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 18:00 - 22:30 · Martes 18:00 - 22:30 · Miércoles 18:00 - 22:30 · Jueves 18:00 - 22:30",
     "days": {
       "Lunes": "18:00 - 22:30",
@@ -106,28 +82,6 @@
     "venue": "",
     "court": "",
     "home": "Nahuel Mayor / Exequiel Lyardet",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Jueves 18:00 - 20:00 · Viernes 20:00 - 22:30 · Sábado 09:00 - 13:00",
-    "days": {
-      "Jueves": "18:00 - 20:00",
-      "Viernes": "20:00 - 22:30",
-      "Sábado": "09:00 - 13:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Lucia Rausch / Luciana Marconi",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
