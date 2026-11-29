@@ -175,7 +175,7 @@ export function createHorarios(ctx, api) {
         const base = row.baseDays || {};
         const changed = changedOn(row, target);
         const used = onUsers ? base : row.changes?.[selected] || {};
-        const editing = openId === row.id;
+        const editing = !onUsers && openId === row.id;
         const editor = editing
           ? `<div class="hz-edit" data-hz-editor="${esc(row.id)}">
               <p class="admin-help">Si lo dejás igual a la inscripción y guardás, ${esc(target)} no queda como modificación.</p>
@@ -187,14 +187,13 @@ export function createHorarios(ctx, api) {
               </div>
             </div>`
           : "";
-        const schedule = onUsers
-          ? ""
-          : `<p class="hz-line changed">${esc(dayLine(used))}</p>`;
-        const actions = editing
-          ? ""
-          : `<div class="hz-actions">
+        const schedule = onUsers ? "" : `<p class="hz-line changed">${esc(dayLine(used))}</p>`;
+        const actions =
+          onUsers || editing
+            ? ""
+            : `<div class="hz-actions">
               <button class="btn btn-ghost" type="button" data-hz-edit="${esc(row.id)}">Modificar ${esc(target)}</button>
-              ${!onUsers && changed ? `<button class="btn btn-ghost" type="button" data-hz-revert="${esc(row.id)}">Volver a la inscripción</button>` : ""}
+              ${changed ? `<button class="btn btn-ghost" type="button" data-hz-revert="${esc(row.id)}">Volver a la inscripción</button>` : ""}
             </div>`;
         const key = onUsers
           ? `<div class="hz-key">
