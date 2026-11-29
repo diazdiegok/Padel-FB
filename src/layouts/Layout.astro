@@ -1,9 +1,6 @@
 ---
 import "../styles/global.css";
 import { site } from "../data/site";
-import fixtureJson from "../data/fixture.json";
-import resultsJson from "../data/results.json";
-import { nextScheduleWeek } from "../lib/horarios.js";
 import { asset, page } from "../lib/paths";
 
 interface Props {
@@ -35,10 +32,6 @@ const inLiga =
   path.includes("/liga/");
 const inAcademia = path.includes("/academia");
 const inTorneos = path.includes("/torneos");
-const scheduleWeek = nextScheduleWeek(
-  [...(Array.isArray(fixtureJson) ? fixtureJson : []), ...(Array.isArray(resultsJson) ? resultsJson : [])],
-  site.currentSeason
-);
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -112,7 +105,7 @@ const scheduleWeek = nextScheduleWeek(
                 <div class="nav-drop-inner">
                   <a href={page("liga/")} aria-current={path.replace(/\/$/, "").endsWith("/liga") ? "page" : undefined}>Resumen</a>
                   <a href={page("inscribir-pareja/")} aria-current={path.includes("/inscribir-pareja") ? "page" : undefined}>Inscripciones de parejas</a>
-                  <a href={page("modificar-horarios/")} aria-current={path.includes("/modificar-horarios") ? "page" : undefined}>Modificación horarios · {scheduleWeek}</a>
+                  <a href={page("modificar-horarios/")} aria-current={path.includes("/modificar-horarios") ? "page" : undefined}>Modificación horarios</a>
                   <a href={page("fixture/")} aria-current={path.includes("/fixture") ? "page" : undefined}>Fixture</a>
                   <a href={page("resultados/")} aria-current={path.includes("/resultados") ? "page" : undefined}>Resultados</a>
                   <a href={page("ranking/")} aria-current={path.includes("/ranking") ? "page" : undefined}>Ranking</a>
