@@ -195,15 +195,25 @@ function isWeekMatch(m) {
   return isRealPairMatch(m) && !m.recoverFrom;
 }
 
-/** Partido armado y todavía sin resultado en esa fecha. Un W.O. o un score no frenan el recupero. */
-function pairHasFixtureMatch(pool, name, week, season) {
+/**
+ * Esa fecha ya está cubierta para la pareja: tiene PJ (score o W.O. ganado)
+ * o un partido fixtureado todavía sin resultado. Un W.O. perdido no cubre:
+ * el ausente no suma PJ y esa fecha sigue debiendo recuperarse,
+ * salvo que además tenga otro partido armado en la misma fecha.
+ */
+function weekCoveredForPair(pool, name, week, season) {
   const target = String(week || "").trim();
   if (!target || !name) return false;
   return (pool || []).some((m) => {
     if (!sameSeason(m, season) || (m.week || "") !== target) return false;
     if (!isRealPairMatch(m) || isPendingMatch(m) || m.dupHold) return false;
     if (!involvesPair(m, name)) return false;
-    return !String(m.result || "").trim();
+    const result = String(m.appliedResult || m.result || "").trim();
+    if (!result) return true;
+    const wo = parseWalkover(result);
+    if (!wo) return true;
+    const home = pairsMatch(m.home, name);
+    return wo.homeWin ? home : !home;
   });
 }
 
@@ -453,10 +463,11 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
   // Pendientes de Fecha 2 y recuperan de Fecha 2 pasan a Recuperan de Fecha 3.
   for (const m of list) {
     if (!sameSeason(m, season) || !isMakeupPending(m)) continue;
+    const debtWeek = String(m.recoverFrom || m.week || "").trim();
+    // La fecha ya tiene PJ o partido armado: no se arrastra como otra recuperación.
+    if (weekCoveredForPair(list, m.home, debtWeek, season)) continue;
     const shown = weekNumber(m.recoveredIn || "");
     if (shown > 0 && shown < here) {
-      // Ya está fixtureada en la fecha donde recuperaba: ese partido es la deuda, no se suma otra.
-      if (pairHasFixtureMatch(list, m.home, m.recoveredIn, season)) continue;
       m.recoveredIn = week;
       added += 1;
       continue;

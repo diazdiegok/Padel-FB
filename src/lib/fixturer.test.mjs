@@ -595,16 +595,18 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   assert.equal(next.matches.filter((m) => m.notPlaying && m.week === "Fecha 3").length, 1);
 }
 
-// Fecha 2 ya fixtureada: el recupero que se iba a jugar ahí no se suma otra vez.
-// El W.O. sí pasa a la fecha siguiente, una sola vez.
+// PJ fecha a fecha. Un partido armado sin resultado cubre ESA fecha.
+// Soraya: PJ 0, Fecha 2 fixtureada y un W.O. en la misma fecha → debe solo Fecha 1.
+// Jorgelina: PJ 0 y el mismo partido armado → también debe Fecha 1, y pasa a Fecha 3.
 {
-  const home = "Soraya Campostrini Labour / Catalina Otamendi";
+  const soraya = "Soraya Campostrini Labour / Catalina Otamendi";
+  const jorgelina = "Jorgelina Garbarino / Laura Ramírez Kunzi";
   const matches = [
     {
       week: "Fecha 2",
       temp: "T5",
       cat: "C Femenino",
-      home,
+      home: soraya,
       away: "Milagros Solaro / Ana Paula Croce",
       result: "W.O. 2",
     },
@@ -612,8 +614,8 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
       week: "Fecha 2",
       temp: "T5",
       cat: "C Femenino",
-      home: "Jorgelina Garbarino / Laura Ramírez Kunzi",
-      away: home,
+      home: jorgelina,
+      away: soraya,
       result: "",
     },
     {
@@ -623,7 +625,17 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
       week: "Fecha 1",
       temp: "T5",
       cat: "C Femenino",
-      home,
+      home: soraya,
+      away: PENDING_AWAY,
+    },
+    {
+      pending: true,
+      recoverFrom: "Fecha 1",
+      recoveredIn: "Fecha 2",
+      week: "Fecha 1",
+      temp: "T5",
+      cat: "C Femenino",
+      home: jorgelina,
       away: PENDING_AWAY,
     },
     {
@@ -632,20 +644,22 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
       week: "Fecha 2",
       temp: "T5",
       cat: "C Femenino",
-      home,
+      home: soraya,
       away: PENDING_AWAY,
       reason: "No se presentó (W.O.).",
     },
   ];
   const out = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 3", history: matches, pairs: [] });
-  const shown = out.matches.filter((m) => isMakeupPending(m) && m.recoveredIn === "Fecha 3" && m.home === home);
-  assert.equal(shown.length, 1);
-  assert.equal(shown[0].recoverFrom, "Fecha 2");
-  const stayed = out.matches.find((m) => m.home === home && m.recoverFrom === "Fecha 1");
-  assert.equal(stayed.recoveredIn, "Fecha 2");
-  const groups = groupRecoverRows(shown.map((m, i) => ({ m, i })));
-  assert.equal(groups.length, 1);
-  assert.equal(groups[0].label, home);
+  const shownOf = (name) =>
+    out.matches.filter((m) => isMakeupPending(m) && m.recoveredIn === "Fecha 3" && m.home === name);
+  const sorayaShown = shownOf(soraya);
+  assert.equal(sorayaShown.length, 1);
+  assert.equal(sorayaShown[0].recoverFrom, "Fecha 1");
+  const jorgelinaShown = shownOf(jorgelina);
+  assert.equal(jorgelinaShown.length, 1);
+  assert.equal(jorgelinaShown[0].recoverFrom, "Fecha 1");
+  const groups = groupRecoverRows(sorayaShown.map((m, i) => ({ m, i })));
+  assert.equal(groups[0].label, soraya);
 }
 
 console.log("ok");
