@@ -106,7 +106,7 @@ export function mergeDriveFixtureRows(existingRows = [], incomingRows = []) {
 function driveContactRows(matches, { includeRecover = false } = {}, puedeOf = () => "", phonesOf = () => ({})) {
   return (matches || [])
     .filter((m) => {
-      if (!isPendingMatch(m)) return false;
+      if (!isPendingMatch(m) || m.notPlaying) return false;
       const owed = String(m?.recoverFrom || "").trim();
       return includeRecover ? !!owed : !owed;
     })

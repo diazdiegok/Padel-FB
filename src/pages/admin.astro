@@ -263,6 +263,17 @@ import "../styles/admin.css";
                   <button
                     class="btn btn-ghost"
                     type="button"
+                    id="fx-sitout"
+                    hidden
+                    aria-expanded="false"
+                    aria-controls="fx-sitout-panel"
+                    title="Parejas que no juegan esta fecha. En la siguiente pasan a Recuperan"
+                  >
+                    Parejas que no jugarán
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
                     id="fx-dupes"
                     title="Revisa si dos partidos de esta fecha usan la misma cancha en un horario que se pisa"
                   >
@@ -296,6 +307,7 @@ import "../styles/admin.css";
                   <i id="fx-build-progress-fill"></i>
                 </div>
               </div>
+              <div id="fx-sitout-panel" hidden></div>
               <p class="admin-help" id="fx-slots-status" hidden></p>
               <div class="fx-advanced" id="fx-advanced" hidden>
                 <div class="fx-advanced-head">
@@ -313,6 +325,7 @@ import "../styles/admin.css";
             <div id="fx-new" hidden></div>
             <div id="fx-pending" hidden></div>
             <div id="fx-recover-box" hidden></div>
+            <div id="fx-sitout-box" hidden></div>
             <div id="fx-dup-box" hidden></div>
             <div class="res-filters" id="fx-filters" hidden></div>
             <p class="fx-grid-count" id="fx-grid-count" hidden></p>

@@ -11,7 +11,10 @@ import {
   coverCandidates,
   draftAwarePools,
   fileOwedRecoveries,
+  groupRecoverRows,
   importRecoveryDebts,
+  isMakeupPending,
+  isNotPlaying,
   isPendingMatch,
   isRealPairMatch,
 } from "./fixturer.js";
@@ -504,6 +507,92 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
     0,
     "abandonadas no recuperan ni quedan en pendientes"
   );
+}
+
+// Fecha 2: pendientes + recuperan pasan todos a Recuperan de Fecha 3.
+// Si la pareja debe dos fechas, una sola tarjeta y el nombre lleva (2).
+{
+  const cat = "C Femenino";
+  const played = (week, home, away) => ({
+    week,
+    temp: "T5",
+    cat,
+    home,
+    away,
+    day: "Lunes",
+    time: "19:00 - 20:30",
+  });
+  const pending = (week, home) => ({
+    week,
+    temp: "T5",
+    cat,
+    home,
+    away: PENDING_AWAY,
+    pending: true,
+  });
+  const doble = "Doble Una / Doble Dos";
+  const soloPend = "Solo Pendiente / Pareja";
+  const soloRec = "Solo Recupera / Pareja";
+  const matches = [
+    played("Fecha 1", soloPend, "Rival A / Uno"),
+    played("Fecha 1", "Rival B / Dos", "Rival E / Cinco"),
+    played("Fecha 2", soloRec, "Rival C / Tres"),
+    played("Fecha 2", "Rival D / Cuatro", "Rival F / Seis"),
+    pending("Fecha 2", soloPend),
+    pending("Fecha 2", doble),
+    {
+      ...pending("Fecha 1", doble),
+      recoverFrom: "Fecha 1",
+      recoveredIn: "Fecha 2",
+      reason: "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    },
+    {
+      ...pending("Fecha 1", soloRec),
+      recoverFrom: "Fecha 1",
+      recoveredIn: "Fecha 2",
+    },
+    {
+      ...pending("Fecha 2", "No Juega / Pareja"),
+      notPlaying: true,
+      reason: "No juega esta fecha.",
+    },
+  ];
+  const out = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 3", history: matches });
+  const shown = out.matches.filter(
+    (m) => m.pending && m.recoverFrom && m.recoveredIn === "Fecha 3" && !m.notPlaying
+  );
+  const names = shown.map((m) => m.home);
+  assert.ok(names.includes(soloPend), "el pendiente de Fecha 2 recupera en Fecha 3");
+  assert.ok(names.includes(soloRec), "quien ya recuperaba en Fecha 2 sigue en Fecha 3");
+  assert.equal(shown.filter((m) => m.home === doble).length, 2, "dos deudas, no se pierden");
+  assert.ok(out.matches.some((m) => m.notPlaying && m.home === "No Juega / Pareja" && m.week === "Fecha 2"));
+  assert.ok(shown.some((m) => m.home === "No Juega / Pareja" && m.recoverFrom === "Fecha 2"));
+  const groups = groupRecoverRows(shown.map((m, i) => ({ m, i })));
+  const card = groups.find((g) => g.home === doble);
+  assert.equal(card.label, `${doble} (2)`);
+  assert.equal(groups.filter((g) => g.home === doble).length, 1, "no se duplica en la lista");
+  assert.equal(groups.find((g) => g.home === soloPend).label, soloPend);
+  assert.equal(isNotPlaying(out.matches.find((m) => m.home === "No Juega / Pareja" && m.notPlaying)), true);
+}
+
+{
+  const solo = [
+    {
+      notPlaying: true,
+      pending: true,
+      week: "Fecha 3",
+      temp: "T5",
+      cat: "B Femenino",
+      home: "Sola Fuera / Sin Partido",
+      away: PENDING_AWAY,
+    },
+  ];
+  const next = importRecoveryDebts(solo, { temp: "T5", week: "Fecha 4", history: solo, pairs: [] });
+  const debt = next.matches.filter((m) => isMakeupPending(m) && m.home === "Sola Fuera / Sin Partido");
+  assert.equal(debt.length, 1);
+  assert.equal(debt[0].recoverFrom, "Fecha 3");
+  assert.equal(debt[0].recoveredIn, "Fecha 4");
+  assert.equal(next.matches.filter((m) => m.notPlaying && m.week === "Fecha 3").length, 1);
 }
 
 console.log("ok");

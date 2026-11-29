@@ -175,7 +175,10 @@ export function matchStartsInWindow(from, to, { single = false } = {}) {
 export function parseCourtSlot(raw = {}) {
   const map = {};
   if (raw && typeof raw === "object" && !Array.isArray(raw)) {
-    for (const [k, v] of Object.entries(raw)) map[foldHeader(k)] = v;
+    for (const [k, v] of Object.entries(raw)) {
+      if (String(k).startsWith("_")) continue;
+      map[foldHeader(k)] = v;
+    }
   }
   let day = normalizeDay(pick(map, ["dia", "day", "dias", "jornada"]));
   let timeRaw = String(pick(map, ["horario", "hora", "time", "horario cancha", "turno"]) || "")
@@ -193,9 +196,15 @@ export function parseCourtSlot(raw = {}) {
   if (!venue && !court && !day && !timeRaw) return null;
   if (!venue || !court || !day || !timeRaw) return null;
 
-  const win = parseCourtWindow(timeRaw);
+  let win = parseCourtWindow(timeRaw);
   if (!win || !(win.to > win.from)) return null;
-  if (windowCapacity(win.from, win.to) < 1 && win.to - win.from < MATCH_MINUTES) return null;
+  // Un rango más corto que un partido (p. ej. "18:00 - 19:00") se leía como null
+  // y tampoco entraba en el aviso de "sin horario", porque el texto sí parseaba.
+  // Es una fila del Sheet: cuenta como un turno de 1:30 desde el inicio, igual que "18:00".
+  if (win.to - win.from < MATCH_MINUTES) {
+    win = { from: win.from, to: win.from + MATCH_MINUTES, single: true };
+  }
+  if (windowCapacity(win.from, win.to) < 1) return null;
 
   return {
     day,
@@ -209,16 +218,125 @@ export function parseCourtSlot(raw = {}) {
   };
 }
 
-export function parseCourtSlotRows(rows = []) {
+const COURT_NAME_FIELDS = {
+  venue: ["complejo", "venue", "sede", "club"],
+  court: ["cancha", "court", "pista"],
+  day: ["dia", "day", "dias", "jornada"],
+  time: ["horario", "hora", "time", "horario cancha", "turno"],
+};
+
+function courtFieldKey(row, names) {
+  if (!row || typeof row !== "object") return "";
+  const wanted = new Set(names);
+  for (const key of Object.keys(row)) {
+    if (String(key).startsWith("_")) continue;
+    if (wanted.has(foldHeader(key))) return key;
+  }
+  return "";
+}
+
+function courtFieldValue(row, names) {
+  const key = courtFieldKey(row, names);
+  return key ? String(row[key] ?? "").trim() : "";
+}
+
+function courtRowIsBlank(row) {
+  if (!row || typeof row !== "object") return true;
+  return !Object.entries(row).some(([key, value]) => !String(key).startsWith("_") && String(value ?? "").trim());
+}
+
+/**
+ * Celda combinada en el Sheet: la cancha (o el complejo / el día) solo viene en la fila de arriba.
+ * El CSV y la API dejan vacías las de abajo. Si hay horario, se hereda para no perder esa fila.
+ */
+export function fillMergedCourtFields(rows = []) {
+  const prev = { venue: "", court: "", day: "" };
+  return (rows || []).map((raw) => {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+    const row = { ...raw };
+    const time = courtFieldValue(row, COURT_NAME_FIELDS.time);
+    const venueKey = courtFieldKey(row, COURT_NAME_FIELDS.venue);
+    const courtKey = courtFieldKey(row, COURT_NAME_FIELDS.court);
+    const dayKey = courtFieldKey(row, COURT_NAME_FIELDS.day);
+    if (time) {
+      if (venueKey && !String(row[venueKey] ?? "").trim() && prev.venue) row[venueKey] = prev.venue;
+      if (courtKey && !String(row[courtKey] ?? "").trim() && prev.court) row[courtKey] = prev.court;
+      if (dayKey && !String(row[dayKey] ?? "").trim() && prev.day) row[dayKey] = prev.day;
+    }
+    const venue = courtFieldValue(row, COURT_NAME_FIELDS.venue);
+    const court = courtFieldValue(row, COURT_NAME_FIELDS.court);
+    const day = courtFieldValue(row, COURT_NAME_FIELDS.day);
+    if (venue) prev.venue = venue;
+    if (court) prev.court = court;
+    if (day) prev.day = day;
+    return row;
+  });
+}
+
+function courtSkipReason(row) {
+  const venue = courtFieldValue(row, COURT_NAME_FIELDS.venue);
+  const court = courtFieldValue(row, COURT_NAME_FIELDS.court);
+  const day = courtFieldValue(row, COURT_NAME_FIELDS.day);
+  const time = courtFieldValue(row, COURT_NAME_FIELDS.time);
+  if (!venue) return "falta complejo";
+  if (!court) return "falta cancha";
+  if (!day) return "falta día";
+  if (!time || !parseCourtWindow(time)) return "falta horario o no se puede leer";
+  return "no se pudo leer";
+}
+
+/**
+ * Filas del Sheet → turnos, más las que siguen sin poder usarse.
+ * `dataRows` no cuenta el encabezado ni las filas totalmente vacías.
+ */
+export function explainCourtRows(rows = []) {
+  const source = Array.isArray(rows) ? rows : [];
+  const dataRows = source.filter((row) => !courtRowIsBlank(row)).length;
+  const filled = fillMergedCourtFields(source);
   const slots = [];
-  for (const row of rows) {
+  const skipped = [];
+  filled.forEach((row, index) => {
+    if (courtRowIsBlank(row)) return;
     const parsed = parseCourtSlot(row);
     if (parsed) {
-      if (Array.isArray(parsed)) slots.push(...parsed);
-      else slots.push(parsed);
+      slots.push(parsed);
+      return;
     }
-  }
-  return slots;
+    const sheetRow = Number(row?._sheetRow) || index + 2;
+    skipped.push({
+      sheetRow,
+      venue: courtFieldValue(row, COURT_NAME_FIELDS.venue),
+      court: courtFieldValue(row, COURT_NAME_FIELDS.court),
+      day: courtFieldValue(row, COURT_NAME_FIELDS.day),
+      time: courtFieldValue(row, COURT_NAME_FIELDS.time),
+      reason: courtSkipReason(row),
+    });
+  });
+  return { slots, skipped, dataRows };
+}
+
+export function parseCourtSlotRows(rows = []) {
+  return explainCourtRows(rows).slots;
+}
+
+/**
+ * Texto del aviso al leer Drive.
+ * La fila 1 del Sheet es el encabezado: 128 canchas ocupan las filas 2 a 129.
+ */
+export function courtReadSummary({ dataRows = 0, usable = 0, skipped = [] } = {}) {
+  const rows = Number(dataRows) || 0;
+  const n = Number(usable) || 0;
+  const noun = `${n} cancha${n === 1 ? "" : "s"}`;
+  const last = rows + 1;
+  const headerNote = rows
+    ? `En el Sheet hay ${last} filas: la fila 1 es el encabezado (Complejo, Cancha, Dia, Horario) y no es una cancha; las canchas son las filas 2 a ${last}.`
+    : "";
+  if (!skipped.length) return headerNote ? `${noun}. ${headerNote}` : noun;
+  const bits = skipped.map((s) => {
+    const where = [s.venue, s.court ? `cancha ${s.court}` : "", s.day, s.time].filter(Boolean).join(" · ");
+    return `fila ${s.sheetRow}${where ? ` (${where})` : ""}: ${s.reason}`;
+  });
+  return `${noun} de ${rows} filas de datos. No entra ${bits.join("; ")}. ${headerNote}`.trim();
 }
 
 /**
