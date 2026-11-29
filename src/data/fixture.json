@@ -1667,5 +1667,19 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "week": "Fecha 3",
+    "day": "Martes",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "21:00 - 22:30",
+    "venue": "La manzana Padel",
+    "court": "Cancha 1",
+    "home": "Stefania Werner / Carla Sangoy",
+    "away": "Milagros Solaro / Ana Paula Croce",
+    "result": "",
+    "appliedResult": ""
   }
 ]

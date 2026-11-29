@@ -114,30 +114,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 19:00 - 22:30 · Martes 19:00 - 22:30 · Miércoles 19:00 - 22:30 · Jueves 20:00 - 22:30 · Viernes 20:00 - 22:30",
-    "days": {
-      "Lunes": "19:00 - 22:30",
-      "Martes": "19:00 - 22:30",
-      "Miércoles": "19:00 - 22:30",
-      "Jueves": "20:00 - 22:30",
-      "Viernes": "20:00 - 22:30"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Stefania Werner / Carla Sangoy",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 18:00 - 22:30 · Martes 18:00 - 22:30 · Miércoles 18:00 - 22:30 · Jueves 18:00 - 22:30",
     "days": {
       "Lunes": "18:00 - 22:30",
@@ -1157,35 +1133,6 @@
     "venue": "",
     "court": "",
     "home": "Florencia Gabriela Esquivel / Natalia Ivana Frickel",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 19:30 - 22:30 · Martes 19:30 - 22:30 · Miércoles 19:00 - 20:30 · Sábado 14:00 - 18:00",
-    "days": {
-      "Lunes": "19:30 - 22:30",
-      "Martes": "19:30 - 22:30",
-      "Miércoles": "19:00 - 20:30",
-      "Sábado": "14:00 - 18:00"
-    },
-    "homeDays": {
-      "Lunes": "19:30 - 22:30",
-      "Martes": "19:30 - 22:30",
-      "Miércoles": "19:00 - 20:30",
-      "Sábado": "14:00 - 18:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Milagros Solaro / Ana Paula Croce",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
