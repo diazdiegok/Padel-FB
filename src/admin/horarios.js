@@ -1,5 +1,4 @@
 import { DAYS } from "../lib/disponibilidad.js";
-import { nextScheduleWeek } from "../lib/horarios.js";
 import { weekNumber } from "../lib/liga.js";
 import { $, escAttr as esc, setMsg, toast } from "./ui.js";
 
@@ -15,21 +14,9 @@ export function createHorarios(ctx, api) {
   let term = "";
   let onlyChanged = false;
 
-  function publishedWeek() {
-    return nextScheduleWeek(
-      [...(ctx.fixturePublished || []), ...(ctx.results || [])],
-      ctx.siteData?.currentSeason || ""
-    );
-  }
-
   function paintNav() {
-    const label = week || publishedWeek();
     const nav = document.querySelector('[data-nav="horarios"]');
-    if (nav) nav.textContent = label ? `Modificación horarios · ${label}` : "Modificación horarios";
-    if (ctx.currentSection === "horarios") {
-      const title = $("admin-page-title");
-      if (title && week) title.textContent = `Modificación horarios · ${week}`;
-    }
+    if (nav) nav.textContent = "Modificación horarios";
   }
 
   async function load() {
@@ -67,8 +54,6 @@ export function createHorarios(ctx, api) {
   function render() {
     const list = $("hz-list");
     if (!list) return;
-    const head = $("hz-week");
-    if (head) head.textContent = week || "—";
     const changedN = rows.filter((r) => Object.keys(r.changes || {}).length).length;
     const count = $("hz-count");
     if (count) count.textContent = `${rows.length} parejas · ${changedN} cambiaron`;
@@ -112,10 +97,7 @@ export function createHorarios(ctx, api) {
   }
 
   function bind() {
-    if (!week) week = publishedWeek();
     paintNav();
-    const head = $("hz-week");
-    if (head && week) head.textContent = week;
     $("hz-search")?.addEventListener("input", (e) => {
       term = e.target.value || "";
       render();
