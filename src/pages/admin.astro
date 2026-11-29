@@ -540,11 +540,12 @@ import "../styles/admin.css";
               <span class="tag" id="hz-count"></span>
               <button class="btn btn-ghost" type="button" id="hz-reload">Actualizar</button>
             </div>
-            <p class="admin-help">Cada pareja tiene una clave. Se la pasás por WhatsApp: con esa clave cambian el horario solo de la próxima fecha. Si no cambian, sigue el horario de la inscripción y acá no aparece ninguna modificación. Al armar esa fecha, el fixture usa el horario nuevo si lo cargaron.</p>
+            <p class="admin-help">Elegí la fecha. En cada pareja ves el horario de la inscripción y el que va a usar el fixture esa fecha. Si lo cambiaron, queda en verde. Modificar lo corrige desde acá, sin la clave. Las otras fechas que ya cambiaron siguen abajo en la tarjeta.</p>
           </div>
+          <div class="pills" id="hz-weeks"></div>
           <div class="hz-tools">
             <input class="admin-search" id="hz-search" type="search" placeholder="Buscar pareja o clave…" autocomplete="off" />
-            <label class="chk"><input id="hz-only" type="checkbox" /> Solo las que cambiaron</label>
+            <label class="chk"><input id="hz-only" type="checkbox" /> Solo las que cambiaron esta fecha</label>
           </div>
           <p class="admin-msg" id="hz-msg"></p>
           <div id="hz-list" class="hz-list"></div>
