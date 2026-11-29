@@ -72,9 +72,8 @@ function readDays(root) {
 export function createHorarios(ctx, api) {
   let rows = [];
   let week = "";
-  let selected = "";
+  let selected = "usuarios";
   let term = "";
-  let onlyChanged = false;
   let openId = "";
 
   function paintNav() {
@@ -90,7 +89,11 @@ export function createHorarios(ctx, api) {
         if (weekNumber(name)) set.add(name);
       }
     }
-    return [...set].sort((a, b) => weekNumber(b) - weekNumber(a));
+    return [...set].sort((a, b) => weekNumber(a) - weekNumber(b));
+  }
+
+  function editWeek() {
+    return selected === "usuarios" ? week : selected;
   }
 
   function changedOn(row, name) {
@@ -101,8 +104,8 @@ export function createHorarios(ctx, api) {
     const data = await api.worker("/horarios");
     week = String(data.week || "");
     rows = Array.isArray(data.pairs) ? data.pairs : [];
-    const names = weekList();
-    if (!selected || !names.includes(selected)) selected = week || names[0] || "";
+    const names = ["usuarios", ...weekList()];
+    if (!names.includes(selected)) selected = "usuarios";
     const map = {};
     for (const row of rows) {
       if (row?.id && row.changes && Object.keys(row.changes).length) map[row.id] = row.changes;
@@ -123,102 +126,92 @@ export function createHorarios(ctx, api) {
 
   function visible() {
     const q = term.trim().toLowerCase();
-    return rows
-      .filter((row) => {
-        if (onlyChanged && !changedOn(row, selected)) return false;
-        if (!q) return true;
-        return `${row.p1} ${row.p2} ${row.cat} ${row.code}`.toLowerCase().includes(q);
-      })
-      .sort((a, b) => Number(changedOn(b, selected)) - Number(changedOn(a, selected)));
+    return rows.filter((row) => {
+      if (selected !== "usuarios" && !changedOn(row, selected)) return false;
+      if (!q) return true;
+      return `${row.p1} ${row.p2} ${row.cat} ${row.code}`.toLowerCase().includes(q);
+    });
   }
 
   function renderWeeks() {
     const box = $("hz-weeks");
     if (!box) return;
-    const names = weekList();
-    box.innerHTML = names
+    const users = `<button class="pill${selected === "usuarios" ? " on" : ""}" type="button" data-hz-week="usuarios">Usuarios</button>`;
+    const fechas = weekList()
       .map((name) => {
         const n = rows.filter((row) => changedOn(row, name)).length;
-        const label = name === week ? `${name} · próxima` : name;
-        return `<button class="pill${name === selected ? " on" : ""}" type="button" data-hz-week="${esc(name)}">${esc(label)} <small>${n}</small></button>`;
+        return `<button class="pill${name === selected ? " on" : ""}" type="button" data-hz-week="${esc(name)}">${esc(name)} (${n})</button>`;
       })
       .join("");
+    box.innerHTML = users + fechas;
   }
 
   function render() {
     renderWeeks();
     const list = $("hz-list");
     if (!list) return;
-    const changedN = rows.filter((row) => changedOn(row, selected)).length;
+    const onUsers = selected === "usuarios";
+    const target = editWeek();
+    const changedN = rows.filter((row) => changedOn(row, target)).length;
     const count = $("hz-count");
-    if (count) {
-      count.textContent = selected
-        ? `${changedN} cambiaron ${selected}`
-        : `${rows.length} parejas`;
-    }
+    if (count) count.textContent = onUsers ? `${rows.length} parejas` : "";
     const focus = $("hz-focus");
-    if (focus && selected) {
-      const next = selected === week ? " Es la próxima fecha, la que se puede modificar ahora." : "";
-      const nLabel = changedN === 1 ? "1 pareja cambió" : `${changedN} parejas cambiaron`;
-      focus.textContent = `Viendo ${selected}.${next} ${nLabel} el horario de ${selected}. Si no aparece en verde, esa fecha sigue con la inscripción.`;
+    if (focus) {
+      focus.textContent = onUsers
+        ? "Clave de cada pareja. Se la pasás por WhatsApp."
+        : changedN
+          ? `Parejas que cambiaron el horario de ${selected}.`
+          : `Nadie cambió el horario de ${selected}.`;
     }
     const shown = visible();
     if (!shown.length) {
       list.innerHTML = `<p class="admin-help">${
-        onlyChanged && selected ? `Nadie cambió el horario de ${esc(selected)}.` : "No hay parejas para mostrar."
+        onUsers ? "No hay parejas para mostrar." : `Nadie cambió el horario de ${esc(selected)}.`
       }</p>`;
       return;
     }
     list.innerHTML = shown
       .map((row) => {
         const base = row.baseDays || {};
-        const used = effectiveDays(base, row.changes, selected);
-        const changed = changedOn(row, selected);
-        const others = Object.entries(row.changes || {})
-          .filter(([name]) => name !== selected)
-          .sort((a, b) => weekNumber(b[0]) - weekNumber(a[0]));
-        const history = others.length
-          ? `<div class="hz-block">
-              <p class="hz-label">Otras fechas</p>
-              <ul class="hz-history">${others
-                .map(([name, days]) => `<li><strong>${esc(name)}.</strong> ${esc(dayLine(days))}</li>`)
-                .join("")}</ul>
-            </div>`
-          : "";
+        const changed = changedOn(row, target);
+        const used = onUsers ? base : row.changes?.[selected] || {};
         const editing = openId === row.id;
         const editor = editing
           ? `<div class="hz-edit" data-hz-editor="${esc(row.id)}">
-              <p class="admin-help">Si lo dejás igual a la inscripción y guardás, ${esc(selected)} no queda como modificación.</p>
-              ${editorHtml(used)}
+              <p class="admin-help">Si lo dejás igual a la inscripción y guardás, ${esc(target)} no queda como modificación.</p>
+              ${editorHtml(effectiveDays(base, row.changes, target))}
               <div class="hz-actions">
-                <button class="btn btn-lime" type="button" data-hz-save="${esc(row.id)}">Guardar ${esc(selected)}</button>
+                <button class="btn btn-lime" type="button" data-hz-save="${esc(row.id)}">Guardar ${esc(target)}</button>
                 ${changed ? `<button class="btn btn-ghost" type="button" data-hz-revert="${esc(row.id)}">Volver a la inscripción</button>` : ""}
                 <button class="btn btn-ghost" type="button" data-hz-cancel>Cancelar</button>
               </div>
             </div>`
+          : "";
+        const schedule = onUsers
+          ? ""
+          : `<p class="hz-line changed">${esc(dayLine(used))}</p>`;
+        const actions = editing
+          ? ""
           : `<div class="hz-actions">
-              <button class="btn btn-ghost" type="button" data-hz-edit="${esc(row.id)}">${changed ? "Modificar" : "Cargar otro horario"} ${esc(selected)}</button>
+              <button class="btn btn-ghost" type="button" data-hz-edit="${esc(row.id)}">Modificar ${esc(target)}</button>
+              ${!onUsers && changed ? `<button class="btn btn-ghost" type="button" data-hz-revert="${esc(row.id)}">Volver a la inscripción</button>` : ""}
             </div>`;
+        const key = onUsers
+          ? `<div class="hz-key">
+              <code>${esc(row.code || "")}</code>
+              <button class="btn btn-ghost" type="button" data-hz-copy="${esc(row.code || "")}">Copiar clave</button>
+            </div>`
+          : "";
         return `<article class="hz-card" data-hz-id="${esc(row.id)}">
           <div class="hz-top">
             <div>
               <p class="hz-cat">${esc(row.cat || "")}</p>
               <h3>${esc(row.p1)} / ${esc(row.p2)}</h3>
             </div>
-            <div class="hz-key">
-              <code>${esc(row.code || "")}</code>
-              <button class="btn btn-ghost" type="button" data-hz-copy="${esc(row.code || "")}">Copiar clave</button>
-            </div>
+            ${key}
           </div>
-          <div class="hz-block">
-            <p class="hz-label">Inscripción</p>
-            <p class="hz-line">${esc(dayLine(base))}</p>
-          </div>
-          <div class="hz-block">
-            <p class="hz-label">${changed ? `Cambió ${esc(selected)}` : `${esc(selected || "Fecha")} · sin cambio`}</p>
-            <p class="hz-line${changed ? " changed" : ""}">${esc(dayLine(used))}${changed ? "" : " · igual a la inscripción"}</p>
-          </div>
-          ${history}
+          ${schedule}
+          ${actions}
           ${editor}
         </article>`;
       })
@@ -237,7 +230,8 @@ export function createHorarios(ctx, api) {
 
   async function save(id, days, { revert = false } = {}) {
     const row = rows.find((item) => item.id === id);
-    if (!row || !selected) return;
+    const target = editWeek();
+    if (!row || !target) return;
     if (!revert) {
       const err = validateDays(days);
       if (err) {
@@ -247,21 +241,17 @@ export function createHorarios(ctx, api) {
     }
     const same = revert || daysEqual(row.baseDays, days);
     setMsg($("hz-msg"), "Guardando…", "");
-    await api.worker("/horarios", { id, week: selected, days: same ? row.baseDays || {} : days });
+    await api.worker("/horarios", { id, week: target, days: same ? row.baseDays || {} : days });
     openId = "";
     await load();
     setMsg($("hz-msg"), "", "");
-    toast(same ? `${selected} volvió a la inscripción` : `Horario de ${selected} guardado`, "ok");
+    toast(same ? `${target} volvió a la inscripción` : `Horario de ${target} guardado`, "ok");
   }
 
   function bind() {
     paintNav();
     $("hz-search")?.addEventListener("input", (e) => {
       term = e.target.value || "";
-      render();
-    });
-    $("hz-only")?.addEventListener("change", (e) => {
-      onlyChanged = !!e.target.checked;
       render();
     });
     $("hz-reload")?.addEventListener("click", async () => {
