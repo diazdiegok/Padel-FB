@@ -9,7 +9,7 @@ import { createFixture } from "./fixture.js";
 import { createHorarios } from "./horarios.js";
 import { createParejas } from "./parejas.js";
 import { createPlayoff } from "./playoff.js";
-import { isPendingMatch } from "../lib/fixturer.js";
+import { adminFixtureRows } from "../lib/fixturer.js";
 import { normalizePlayoffs } from "../lib/playoff.js";
 import { createRanking } from "./ranking.js";
 import { createResults } from "./results.js";
@@ -36,7 +36,7 @@ export function bootAdmin({
   const publishedLive = structuredClone(Array.isArray(fixtureJson) ? fixtureJson : []);
   const pendingOnly = structuredClone(Array.isArray(fixturePendingJson) ? fixturePendingJson : []);
   // En admin: partidos publicados + pendientes (estos últimos no van a la web).
-  const adminFixture = [...publishedLive.filter((m) => !isPendingMatch(m)), ...pendingOnly];
+  const adminFixture = adminFixtureRows(publishedLive, pendingOnly);
   const ctx = {
     rows: structuredClone(rankingJson.filter((p) => !HIDDEN_CATS.has(p.cat))),
     siteData: structuredClone(siteJson),

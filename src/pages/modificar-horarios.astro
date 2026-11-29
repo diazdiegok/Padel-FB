@@ -27,10 +27,10 @@ const TO_HOURS = HOURS.slice(3);
     <header class="page-hero">
       <BackNav crumbs={[{ label: "Liga", href: "liga/" }]} />
       <p class="kicker" id="hz-kicker">Modificación horarios</p>
-      <h1 id="hz-title">Horarios de la próxima fecha</h1>
-      <p>
+      <h1 id="hz-title">Horarios de la {scheduleWeek}</h1>
+      <p id="hz-lead">
         Si esta semana no pueden jugar en el horario con el que se inscribieron, cámbienlo acá.
-        Si no cargan nada, se mantiene ese horario.
+        Si no cargan nada, se mantiene ese horario. Esto es solo para la {scheduleWeek}.
       </p>
     </header>
 
@@ -47,7 +47,7 @@ const TO_HOURS = HOURS.slice(3);
           placeholder="Ej. K7MP2X9Q"
         />
       </label>
-      <p class="form-hint">La clave se la pasa la organización. Sirve solo para esta pareja y solo para esta fecha.</p>
+      <p class="form-hint" id="hz-scope">La clave se la pasa la organización. Sirve solo para esta pareja y solo para la {scheduleWeek}.</p>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" />
       <div class="insc-actions">
         <button class="btn btn-lime" type="submit" id="hz-enter">Entrar</button>
@@ -107,7 +107,18 @@ const TO_HOURS = HOURS.slice(3);
 
     function paintWeek(next) {
       const label = String(next || "").trim();
-      if (label) week = label;
+      if (!label) return;
+      week = label;
+      const title = document.querySelector("#hz-title");
+      if (title) title.textContent = `Horarios de la ${label}`;
+      const lead = document.querySelector("#hz-lead");
+      if (lead) {
+        lead.textContent = `Si esta semana no pueden jugar en el horario con el que se inscribieron, cámbienlo acá. Si no cargan nada, se mantiene ese horario. Esto es solo para la ${label}.`;
+      }
+      const scope = document.querySelector("#hz-scope");
+      if (scope) scope.textContent = `La clave se la pasa la organización. Sirve solo para esta pareja y solo para la ${label}.`;
+      const legend = document.querySelector("#hz-legend");
+      if (legend) legend.textContent = `Días que pueden jugar en la ${label}`;
     }
 
     function row(day) {

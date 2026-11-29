@@ -15,9 +15,18 @@ import {
   importRecoveryDebts,
   isMakeupPending,
   isNotPlaying,
+  adminFixtureRows,
   isPendingMatch,
   isRealPairMatch,
 } from "./fixturer.js";
+
+const published = [{ week: "Fecha 3", home: "A / B", away: "C / D" }];
+const pendingFile = [
+  { week: "Fecha 3", pending: true, home: "E / F", away: "Pendiente / Pendiente" },
+  { week: "Fecha 3", pending: true, notPlaying: true, home: "G / H", away: "Pendiente / Pendiente" },
+];
+assert.equal(adminFixtureRows(published, pendingFile).length, 3);
+assert.equal(adminFixtureRows([{ pending: true, home: "X / Y", away: "Pendiente / Pendiente" }], pendingFile).length, 2);
 
 assert.deepEqual(parseWindow("19:00 - 22:00"), [1140, 1320]);
 assert.deepEqual(parseWindow("19 a 22"), [1140, 1320]);

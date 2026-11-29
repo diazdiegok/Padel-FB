@@ -153,8 +153,14 @@ export function createHorarios(ctx, api) {
     const count = $("hz-count");
     if (count) {
       count.textContent = selected
-        ? `${rows.length} parejas · ${changedN} cambiaron ${selected}`
+        ? `${changedN} cambiaron ${selected}`
         : `${rows.length} parejas`;
+    }
+    const focus = $("hz-focus");
+    if (focus && selected) {
+      const next = selected === week ? " Es la próxima fecha, la que se puede modificar ahora." : "";
+      const nLabel = changedN === 1 ? "1 pareja cambió" : `${changedN} parejas cambiaron`;
+      focus.textContent = `Viendo ${selected}.${next} ${nLabel} el horario de ${selected}. Si no aparece en verde, esa fecha sigue con la inscripción.`;
     }
     const shown = visible();
     if (!shown.length) {
@@ -209,7 +215,7 @@ export function createHorarios(ctx, api) {
             <p class="hz-line">${esc(dayLine(base))}</p>
           </div>
           <div class="hz-block">
-            <p class="hz-label">${esc(selected || "Fecha")} · lo usa el fixture</p>
+            <p class="hz-label">${changed ? `Cambió ${esc(selected)}` : `${esc(selected || "Fecha")} · sin cambio`}</p>
             <p class="hz-line${changed ? " changed" : ""}">${esc(dayLine(used))}${changed ? "" : " · igual a la inscripción"}</p>
           </div>
           ${history}
