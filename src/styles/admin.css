@@ -4059,3 +4059,49 @@ body[data-admin-section="playoff"] .admin-content {
 .po-edit-panel .po-seed { text-align: center; font-weight: 700; padding-inline: 4px; }
 
 .pills .pill small { margin-left: 4px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+
+.hz-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+.hz-tools .admin-search { flex: 1; min-width: 220px; }
+.hz-list { display: grid; gap: 10px; }
+.hz-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(214, 255, 47, 0.28);
+  border-radius: 12px;
+  background: var(--bg-2);
+  display: grid;
+  gap: 8px;
+}
+.hz-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.hz-cat {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hz-card h3 { margin: 2px 0 0; font-size: 16px; }
+.hz-key { display: flex; gap: 8px; align-items: center; }
+.hz-key code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #0c100e;
+  border: 1px solid var(--line);
+}
+.hz-changes { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.hz-changes li { font-size: 14px; }

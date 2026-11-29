@@ -1,4 +1,5 @@
 import { DAYS, isAbandonedPair } from "./disponibilidad.js";
+import { effectiveDays } from "./horarios.js";
 import { isPendingMatch, isRealPairMatch, MATCH_MINUTES, PENDING_AWAY, slotLabel } from "./fixturer.js";
 import { pairsMatch } from "./scoring.js";
 
@@ -560,7 +561,7 @@ export function slotFitsPairAvailability(slot, match, { pending = false } = {}) 
  */
 export function attachPairDaysFromPairs(matches = [], pairs = []) {
   const list = Array.isArray(pairs) ? pairs : [];
-  function daysFor(name, cat, temp) {
+  function daysFor(name, cat, temp, week) {
     const label = String(name || "").trim();
     if (!label || isPlaceholderPairName(label)) return undefined;
     const season = String(temp || "").toUpperCase();
@@ -578,15 +579,16 @@ export function attachPairDaysFromPairs(matches = [], pairs = []) {
           String(p.temp || "").toUpperCase() === season &&
           pairsMatch(`${p.p1 || ""} / ${p.p2 || ""}`, label)
       );
-    const days = hit?.days;
-    if (!days || typeof days !== "object" || !Object.keys(days).length) return undefined;
+    const days = hit ? effectiveDays(hit.days, hit.dayChanges, week) : {};
+    if (!Object.keys(days).length) return undefined;
     return days;
   }
   return (matches || []).map((m) => {
     const temp = m.temp || "";
     const cat = m.cat || "";
-    const homeDays = daysFor(m.home, cat, temp) || (m.homeDays && typeof m.homeDays === "object" ? m.homeDays : undefined);
-    const awayDays = daysFor(m.away, cat, temp) || (m.awayDays && typeof m.awayDays === "object" ? m.awayDays : undefined);
+    const week = m.week || "";
+    const homeDays = daysFor(m.home, cat, temp, week) || (m.homeDays && typeof m.homeDays === "object" ? m.homeDays : undefined);
+    const awayDays = daysFor(m.away, cat, temp, week) || (m.awayDays && typeof m.awayDays === "object" ? m.awayDays : undefined);
     const pending = isPendingMatch(m);
     const days =
       pending && homeDays

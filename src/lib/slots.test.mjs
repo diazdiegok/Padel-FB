@@ -1418,4 +1418,29 @@ assert.ok(filled.matches.every((m) => m.time !== "15:00 - 16:30"));
   assert.equal(merged.slots[1].court, "1");
 }
 
+{
+  const base = { Lunes: "19:00 - 22:00", Jueves: "19:00 - 22:00" };
+  const moved = { Martes: "20:00 - 22:00" };
+  const pairs = [
+    {
+      temp: "T5",
+      cat: "B Masculina",
+      p1: "Juan Leban",
+      p2: "German Truffer",
+      days: base,
+      dayChanges: { "Fecha 4": moved },
+    },
+  ];
+  const fecha4 = attachPairDaysFromPairs(
+    [{ week: "Fecha 4", temp: "T5", cat: "B Masculina", home: "Juan Leban / German Truffer", away: "Pendiente", pending: true }],
+    pairs
+  )[0];
+  assert.deepEqual(fecha4.homeDays, moved);
+  const fecha3 = attachPairDaysFromPairs(
+    [{ week: "Fecha 3", temp: "T5", cat: "B Masculina", home: "Juan Leban / German Truffer", away: "Pendiente", pending: true }],
+    pairs
+  )[0];
+  assert.deepEqual(fecha3.homeDays, base);
+}
+
 console.log("slots ok");
