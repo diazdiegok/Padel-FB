@@ -1,14 +1,5 @@
-import { HIDDEN_CATS } from "./constants.js";
+import { HIDDEN_CATS, SITE_FIELDS } from "./constants.js";
 import { normalizePlayoffs } from "../lib/playoff.js";
-
-const SITE_FIELDS = {
-  sitio: ["whatsapp", "instagram", "city", "province", "ligaIntro", "showPlayoff", "sponsors", "sponsorsSpeed"],
-  temporadas: ["currentSeason", "seasons", "upcomingSeason", "seasonPhase", "seasonVenues", "scheduleOpen"],
-  academia: ["academia", "staff"],
-  infantiles: ["kids"],
-  sedes: ["venues", "moreVenues"],
-  torneos: ["torneos"],
-};
 
 const POLL_MS = 4000;
 // El refresco solo mira el repo. Listar KV queda para cuando se abre Parejas,

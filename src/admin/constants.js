@@ -98,3 +98,13 @@ export const SECTIONS = {
     help: "Cuotas separadas: Cloudflare (KV/API), Vercel (deploys) y GitHub (publish). Alertas antes de que se corte inscripción o el sitio.",
   },
 };
+
+/** Qué claves de site.json edita cada sección (live sync y borradores). */
+export const SITE_FIELDS = {
+  sitio: ["whatsapp", "instagram", "city", "province", "ligaIntro", "showPlayoff", "sponsors", "sponsorsSpeed"],
+  temporadas: ["currentSeason", "seasons", "upcomingSeason", "seasonPhase", "seasonVenues", "scheduleOpen"],
+  academia: ["academia", "staff"],
+  infantiles: ["kids"],
+  sedes: ["venues", "moreVenues"],
+  torneos: ["torneos"],
+};

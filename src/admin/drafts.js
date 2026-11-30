@@ -1,5 +1,7 @@
 /** Borradores locales del admin: sobreviven a F5 / Ctrl+F5 hasta publicar o cancelar. */
 
+import { SITE_FIELDS } from "./constants.js";
+
 const KEY = "padel-fb-admin-drafts-v1";
 
 function clone(value) {
@@ -40,10 +42,19 @@ function capture(ctx, id) {
     case "infantiles":
     case "sedes":
     case "torneos":
-      return { siteData: clone(ctx.siteData || {}) };
+      return { siteData: pickSite(ctx.siteData, id) };
     default:
       return null;
   }
+}
+
+/** Solo las claves de la sección: un borrador viejo de Inicio no pisa temporadas ni sedes. */
+function pickSite(site, id) {
+  const out = {};
+  for (const key of SITE_FIELDS[id] || []) {
+    if (site && key in site) out[key] = clone(site[key]);
+  }
+  return out;
 }
 
 function apply(ctx, id, data) {
@@ -93,7 +104,7 @@ function apply(ctx, id, data) {
     case "sedes":
     case "torneos":
       if (!data.siteData || typeof data.siteData !== "object") return false;
-      Object.assign(ctx.siteData, clone(data.siteData));
+      Object.assign(ctx.siteData, pickSite(data.siteData, id));
       return true;
     default:
       return false;
