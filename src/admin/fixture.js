@@ -21,7 +21,6 @@ import {
   coverCandidates,
   draftAwarePools,
   fileOwedRecoveries,
-  groupRecoverRows,
   importRecoveryDebts,
   isMakeupPending,
   isNotPlaying,
@@ -87,6 +86,23 @@ import {
 } from "../lib/slots.js";
 import { $, confirmModal, escAttr, noticeModal, setBusy, setMsg, toast } from "./ui.js";
 import { waIconsHtml } from "./whatsapp.js";
+import {
+  availHint,
+  clampCountsToNeed,
+  clearBuildProgress,
+  courtOptionText,
+  effectiveChosen,
+  gridPillSet,
+  groupedRecover,
+  needsCourt,
+  rawVenueCounts,
+  readVenuePlanFromDom,
+  renderWarnings,
+  selectField,
+  setBuildProgress,
+  tickBuildProgress,
+  venueCountCap,
+} from "./fixture-helpers.js";
 
 const isPending = (m) => isPendingMatch(m);
 
@@ -199,11 +215,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     return draftAwarePools(ctx.results || [], ctx.fixturePublished || [], ctx.fixture || [], ctx.siteData.currentSeason || "");
   }
 
-  /** Una tarjeta por pareja. Si debe dos fechas, el nombre lleva (2) y no se repite. */
-  function groupedRecover(rows) {
-    return groupRecoverRows(rows);
-  }
-
   function weekStats(temp, week) {
     const seasonRows = (ctx.fixture || []).filter((m) => seasonOf(m) === temp);
     const live = seasonRows.filter((m) => (m.week || "") === week);
@@ -264,22 +275,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       : `<strong>${escAttr(String(n))}</strong> partido${n === 1 ? "" : "s"} fixtureado${n === 1 ? "" : "s"} en ${escAttr(filterWeek)}`;
   }
 
-  function gridPillSet(label, items, current, attr, total) {
-    const allLabel = attr === "cat" ? "Todas" : "Todos";
-    return `<div class="res-filter">
-      <span>${label}</span>
-      <div class="pills">
-        <button class="pill${current === "" ? " on" : ""}" type="button" data-fx-grid-${attr}="">${allLabel} <small>${total}</small></button>
-        ${items
-          .map(
-            (item) =>
-              `<button class="pill${current === item.value ? " on" : ""}" type="button" data-fx-grid-${attr}="${escAttr(item.value)}">${escAttr(item.label || item.value)} <small>${item.n}</small></button>`
-          )
-          .join("")}
-      </div>
-    </div>`;
-  }
-
   function filterGridMatches(list) {
     const days = [...new Set(list.map((m) => m.day).filter(Boolean))].sort(
       (a, b) => DAYS.indexOf(a) - DAYS.indexOf(b) || String(a).localeCompare(String(b), "es")
@@ -338,10 +333,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     <input class="admin-search" data-fx-grid-search type="search" placeholder="Buscar pareja, jugador o complejo…" autocomplete="off" value="${escAttr(gridTerm)}" />`;
   }
 
-  function needsCourt(m) {
-    return !String(m?.venue || "").trim() || !String(m?.court || "").trim();
-  }
-
   function pairsWithChanges() {
     const changes = ctx.scheduleChanges || {};
     return (ctx.pairs || []).map((p) => (changes[p.id] ? { ...p, dayChanges: changes[p.id] } : p));
@@ -380,13 +371,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       loadedSlots,
       taken
     );
-  }
-
-  function availHint(days) {
-    if (!days || typeof days !== "object") return "";
-    return Object.entries(days)
-      .map(([d, h]) => `${d} ${h}`)
-      .join(" · ");
   }
 
   /** True si esa etiqueta también figura como pendiente en esta fecha. */
@@ -565,13 +549,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     </select>`;
   }
 
-  function courtOptionText(option) {
-    const court = String(option.court || "").trim();
-    const courtTxt = /^cancha\b/i.test(court) ? court : court ? `Cancha ${court}` : "";
-    const near = option?.near && option.nearLabel ? option.nearLabel : "";
-    return [option.day, option.time, option.venue, courtTxt, near].filter(Boolean).join(" · ");
-  }
-
   function courtFallbackSelect(i, match) {
     const label = "Elegir día, complejo y cancha";
     if (!loadedSlots.length) {
@@ -632,36 +609,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       .filter((p) => (pairsMatch(p.home, m.home) && pairsMatch(p.away, m.away)) || (pairsMatch(p.home, m.away) && pairsMatch(p.away, m.home)))
       .map((p) => p.week + (p.result ? ` (${p.result})` : ""));
     return [...new Set(weeks)].sort((a, b) => weekNumber(a) - weekNumber(b));
-  }
-
-  function renderWarnings(games) {
-    const box = $("fx-warnings");
-    if (!box) return { rematch: new Set(), conflict: new Set() };
-    const weekMatches = games.map(({ m }) => m);
-    const conflicts = findCourtConflicts(weekMatches);
-    const conflictIdx = new Set();
-    for (const g of conflicts) {
-      for (const m of g.matches) {
-        const hit = games.find((row) => row.m === m);
-        if (hit) conflictIdx.add(hit.i);
-      }
-    }
-    const parts = [];
-    if (conflicts.length) {
-      parts.push(`<h3>Cancha doble · ${conflicts.length} horario${conflicts.length === 1 ? "" : "s"}</h3>
-        <p class="admin-help">Hay más de un partido en la misma cancha, día y horario. Cambiá complejo/cancha o horario antes de publicar.</p>
-        <ul>${conflicts
-          .map((g) => {
-            const pairs = g.matches
-              .map((m) => `<strong>${escAttr(m.home)}</strong> vs <strong>${escAttr(m.away)}</strong>`)
-              .join(" · ");
-            return `<li><span>${escAttr(g.day)} ${escAttr(g.time)} · ${escAttr(g.venue)} · ${escAttr(g.court)}</span> — ${pairs}</li>`;
-          })
-          .join("")}</ul>`);
-    }
-    box.hidden = !parts.length;
-    box.innerHTML = parts.join("");
-    return { rematch: new Set(), conflict: conflictIdx };
   }
 
   function weekRows(pred) {
@@ -1135,17 +1082,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     });
   }
 
-  function readVenuePlanFromDom() {
-    const list = $("fx-advanced-list");
-    if (!list) return [];
-    return [...list.querySelectorAll("[data-fx-venue]")].map((row) => {
-      const venue = row.dataset.fxVenue || "";
-      const count = Number(row.querySelector("[data-fx-count]")?.value || 0);
-      const days = [...row.querySelectorAll("[data-fx-day]:checked")].map((el) => el.value);
-      return { venue, count, days };
-    });
-  }
-
   function playablePairCount() {
     const season = filterTemp || ctx.siteData.currentSeason || "T4";
     return pairEntries(season).filter((e) => !e.bye).length;
@@ -1170,51 +1106,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
 
   function courtSlotSummary() {
     return summarizeCourtSlots(loadedSlots, weekTakenCourts());
-  }
-
-  function effectiveChosen(plan, summary) {
-    const byVenue = new Map(summary.map((s) => [s.venue, s]));
-    let chosen = 0;
-    for (const p of plan) {
-      const row = byVenue.get(p.venue);
-      if (!row) continue;
-      const days = new Set(p.days || []);
-      const availOnDays = row.days.filter((d) => days.has(d.day)).reduce((n, d) => n + d.count, 0);
-      chosen += Math.max(0, Math.min(Number(p.count) || 0, availOnDays || row.total));
-    }
-    return chosen;
-  }
-
-  /** Suma de «Partidos a usar» ≤ need; cada complejo ≤ capacidad del Sheet. Orden = orden del summary. */
-  function clampCountsToNeed(counts, venues, need) {
-    const out = {};
-    let left = Math.max(0, Number(need) || 0);
-    for (const row of venues) {
-      const sheetCap = Math.max(0, Number(row.total) || 0);
-      const want = Math.max(0, Number(counts[row.venue]) || 0);
-      const next = Math.min(want, sheetCap, left);
-      out[row.venue] = next;
-      left -= next;
-    }
-    return out;
-  }
-
-  function rawVenueCounts(list) {
-    const raw = {};
-    for (const card of list.querySelectorAll("[data-fx-venue]")) {
-      const venue = card.dataset.fxVenue || "";
-      raw[venue] = Math.max(0, Math.floor(Number(card.querySelector("[data-fx-count]")?.value || 0)));
-    }
-    return raw;
-  }
-
-  function venueCountCap(venue, summary, need, counts) {
-    const row = summary.find((s) => s.venue === venue);
-    if (!row) return 0;
-    const sumOthers = summary
-      .filter((s) => s.venue !== venue)
-      .reduce((n, s) => n + Math.max(0, Number(counts[s.venue]) || 0), 0);
-    return Math.max(0, Math.min(Number(row.total) || 0, Math.max(0, need) - sumOthers));
   }
 
   /**
@@ -1582,15 +1473,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         : `Partido agregado · ${courtOptionText(opt)}`,
       "ok"
     );
-  }
-
-  function selectField(k, value, options, { allowEmpty = false, emptyLabel = "—" } = {}) {
-    const opts = [...options];
-    if (value && !opts.some((o) => String(o) === String(value))) opts.unshift(value);
-    return `<select data-k="${k}" aria-label="${escAttr(k)}">
-      ${allowEmpty ? `<option value="">${escAttr(emptyLabel)}</option>` : ""}
-      ${opts.map((o) => `<option value="${escAttr(o)}"${String(o) === String(value) ? " selected" : ""}>${escAttr(o)}</option>`).join("")}
-    </select>`;
   }
 
   function renderTable() {
@@ -1973,41 +1855,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           _capped: capped,
         };
       });
-  }
-
-  function setBuildProgress(pct, label) {
-    const wrap = $("fx-build-progress");
-    const fill = $("fx-build-progress-fill");
-    const pctEl = $("fx-build-progress-pct");
-    const labelEl = $("fx-build-progress-label");
-    const bar = wrap?.querySelector(".fx-build-progress-bar");
-    if (!wrap) return;
-    const n = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
-    wrap.hidden = false;
-    if (fill) fill.style.width = `${n}%`;
-    if (pctEl) pctEl.textContent = `${n}%`;
-    if (labelEl && label) labelEl.textContent = label;
-    if (bar) bar.setAttribute("aria-valuenow", String(n));
-  }
-
-  function clearBuildProgress() {
-    const wrap = $("fx-build-progress");
-    const fill = $("fx-build-progress-fill");
-    const pctEl = $("fx-build-progress-pct");
-    const labelEl = $("fx-build-progress-label");
-    const bar = wrap?.querySelector(".fx-build-progress-bar");
-    if (!wrap) return;
-    wrap.hidden = true;
-    if (fill) fill.style.width = "0%";
-    if (pctEl) pctEl.textContent = "0%";
-    if (labelEl) labelEl.textContent = "Armando fixture…";
-    if (bar) bar.setAttribute("aria-valuenow", "0");
-  }
-
-  async function tickBuildProgress(pct, label) {
-    setBuildProgress(pct, label);
-    // 16ms: alcanza a pintar la barra; setTimeout(0) a veces no refresca y parece trabado.
-    await new Promise((r) => setTimeout(r, 16));
   }
 
   async function buildFromFecha() {

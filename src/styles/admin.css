@@ -836,6 +836,43 @@ body.is-admin main > .wrap {
   border-bottom: 1px solid var(--line);
 }
 
+.admin-quota-warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 12px 22px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.12);
+  font-size: 0.9rem;
+}
+
+.admin-quota-warn[hidden] {
+  display: none;
+}
+
+.admin-quota-warn.is-critical {
+  border-color: rgba(239, 68, 68, 0.7);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.admin-quota-warn p {
+  margin: 0;
+}
+
+.admin-quota-warn-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-quota-warn-actions .btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
 .admin-topbar-left {
   display: flex;
   align-items: flex-start;

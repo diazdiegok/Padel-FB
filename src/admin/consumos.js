@@ -218,8 +218,47 @@ function renderBoard(data) {
   `;
 }
 
+const QUOTA_WARN_PCT = 70;
+const QUOTA_WATCH_MS = 15 * 60 * 1000;
+const QUOTA_HIDDEN_KEY = "padel-fb-quota-hidden";
+
+function highMeters(data) {
+  const providers = Array.isArray(data?.providers) && data.providers.length ? data.providers : [legacyAsCloudflare(data || {})];
+  const out = [];
+  for (const p of providers) {
+    const name = PROVIDER_META[p?.id]?.title || p?.name || "";
+    for (const m of Array.isArray(p?.meters) ? p.meters : []) {
+      const pct = Number(m?.usedPct);
+      if (Number.isFinite(pct) && pct >= QUOTA_WARN_PCT) out.push({ name, label: m.label || m.id || "", pct, renew: m.renewsAt || p?.renewsAt || "" });
+    }
+  }
+  return out.sort((a, b) => b.pct - a.pct);
+}
+
+/** Cartel arriba de todo cuando algún cupo pasa el 70%, sin tener que abrir Consumos. */
+function renderQuotaWarn(data) {
+  const box = $("admin-quota-warn");
+  if (!box) return;
+  const list = highMeters(data);
+  const sig = list.map((m) => `${m.name}:${m.label}:${Math.floor(m.pct / 10)}`).join("|");
+  if (!list.length || sessionStorage.getItem(QUOTA_HIDDEN_KEY) === sig) {
+    box.hidden = true;
+    return;
+  }
+  box.dataset.sig = sig;
+  box.classList.toggle("is-critical", list[0].pct >= 90);
+  const text = $("admin-quota-warn-text");
+  if (text) {
+    text.innerHTML = `<b>Cupo alto:</b> ${list
+      .map((m) => `${esc(m.name)} · ${esc(m.label)} <b>${esc(m.pct)}%</b>${m.renew ? ` (se renueva ${esc(m.renew)})` : ""}`)
+      .join(" — ")}`;
+  }
+  box.hidden = false;
+}
+
 export function createConsumos(ctx, api) {
   let last = null;
+  let lastAt = 0;
 
   async function hideHacerDeploy() {
     try {
@@ -237,6 +276,8 @@ export function createConsumos(ctx, api) {
     try {
       const data = await api.worker("/usage");
       last = data;
+      lastAt = Date.now();
+      renderQuotaWarn(data);
       const actionable = (data?.alerts || []).some(
         (a) => (a.level === "critical" || a.level === "warn") && !isWaitOnlyAlert(a)
       );
@@ -325,7 +366,21 @@ export function createConsumos(ctx, api) {
     }
   }
 
+  function watchQuota() {
+    setInterval(() => {
+      if (document.visibilityState !== "visible" || !ctx.token) return;
+      if (Date.now() - lastAt < QUOTA_WATCH_MS) return;
+      reload({ quiet: true }).catch(() => {});
+    }, 60 * 1000);
+  }
+
   function bind() {
+    $("admin-quota-warn-hide")?.addEventListener("click", () => {
+      const box = $("admin-quota-warn");
+      if (box?.dataset.sig) sessionStorage.setItem(QUOTA_HIDDEN_KEY, box.dataset.sig);
+      if (box) box.hidden = true;
+    });
+    watchQuota();
     $("consumos-reload")?.addEventListener("click", () => reload());
     $("consumos-storage-edit")?.addEventListener("click", () => editStorageGb());
     $("consumos-board")?.addEventListener("click", (ev) => {
