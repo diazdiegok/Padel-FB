@@ -1033,7 +1033,24 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         }
       }
       const config = readConfig();
+      if (ctx.dirty.has("fixture")) {
+        const ok = await confirmModal({
+          title: "Hay un borrador de Fixture",
+          body: "Publicar parejas parte del fixture ya publicado y descarta el borrador de Fixture de este navegador. Si lo querés conservar, publicá Fixture primero.",
+          confirmLabel: "Publicar parejas igual",
+          danger: true,
+        });
+        if (!ok) return;
+      }
+      const before = {
+        pairs: ctx.pairs,
+        fixture: structuredClone(ctx.fixture || []),
+        fixturePublished: structuredClone(ctx.fixturePublished || []),
+        fixtureDirty: ctx.dirty.has("fixture"),
+        siteData: structuredClone(ctx.siteData || {}),
+      };
       setBusy($("pairs-publish"), true, "Publicando…");
+      let published = false;
       try {
         const remote = await api.readRemoteJson(PAIRS_PATH, []);
         const fresh = (Array.isArray(remote) ? remote : []).filter((p) => !knownIds.has(p.id) && !deleted.has(p.id));
@@ -1124,6 +1141,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
               ? "Actualiza parejas y alinea fixture/pendientes."
               : "Actualiza parejas inscriptas desde el admin."
         );
+        published = true;
         // El admin a veces tiene ranking viejo del build; alineamos al JSON remoto publicado.
         ctx.rows = rankRows.filter((r) => r && !HIDDEN_CATS.has(r.cat));
         if (rankingChanged) onRankingChanged?.();
@@ -1164,7 +1182,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
             ? " Fixture/pendientes alineados."
             : "";
         const draftNote = hadLocalFixtureDraft
-          ? " Había un borrador de fixture en este navegador: no se publicó (así no se pisan cambios hechos desde el celu u otro dispositivo). Si lo necesitás, publicá desde Fixture."
+          ? " El borrador de Fixture de este navegador se descartó; quedó el fixture publicado."
           : "";
         setMsg(
           $("pairs-msg"),
@@ -1173,6 +1191,13 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         );
         toast(goLive ? "Inscripción cerrada · En juego" : "Parejas publicadas", "ok");
       } catch (err) {
+        if (!published) {
+          ctx.pairs = before.pairs;
+          ctx.fixture = before.fixture;
+          ctx.fixturePublished = before.fixturePublished;
+          ctx.siteData = before.siteData;
+          if (before.fixtureDirty) shell.markDirty("fixture");
+        }
         const m = api.publishError(err);
         setMsg($("pairs-msg"), m, "err");
         toast(m, "err");
