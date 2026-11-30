@@ -22,12 +22,20 @@ export function createPlayoff(ctx, api, shell) {
   let activeCat = "";
   let loaded = false;
   let editingPairs = false;
-  let editing = ctx.playoffs[0]?.temp || ctx.siteData.currentSeason || "T4";
+  let editing = "";
+
+  function stored() {
+    return ctx.playoffs.find((p) => p.temp === editing) || null;
+  }
 
   function data() {
-    let item = ctx.playoffs.find((p) => p.temp === editing);
+    return stored() || normalizePlayoff({ temp: editing, title: editing ? `Playoff ${seasonLabel(editing)}` : "" });
+  }
+
+  function ensure() {
+    let item = stored();
     if (!item) {
-      item = normalizePlayoff({ temp: editing, title: `Playoff ${seasonLabel(editing)}` });
+      item = data();
       ctx.playoffs.push(item);
     }
     return item;
@@ -65,19 +73,30 @@ export function createPlayoff(ctx, api, shell) {
     shell.markDirty("playoff");
   }
 
+  function seasonList() {
+    const armed = ctx.playoffs.map((p) => p.temp);
+    return listSeasons(ctx.siteData, [...ctx.rows.map((r) => r.temp), ...armed]).slice().reverse();
+  }
+
+  function poSummary(code) {
+    const item = ctx.playoffs.find((p) => p.temp === code);
+    const cats = item?.categories || [];
+    if (!cats.length) return "Sin cuadro";
+    const champs = cats.filter((c) => resolveCategory(c).champion).length;
+    const base = `${cats.length} categorí${cats.length === 1 ? "a" : "as"}`;
+    if (champs && champs === cats.length) return `${base} · finalizado`;
+    if (champs) return `${base} · ${champs} campeón${champs === 1 ? "" : "es"}`;
+    return base;
+  }
+
   function fillHeader() {
-    const seasons = listSeasons(ctx.siteData, ctx.rows.map((r) => r.temp));
-    const current = temp();
-    const armed = new Set(ctx.playoffs.filter((p) => p.categories.length).map((p) => p.temp));
-    $("po-temp").innerHTML = [...new Set([...seasons, ...armed, current])]
-      .map(
-        (t) =>
-          `<option value="${escAttr(t)}" ${t === current ? "selected" : ""}>${escAttr(seasonLabel(t))}</option>`
-      )
-      .join("");
-    $("po-title").value = data().title || "";
-    $("po-dates").value = data().dates || "";
-    $("po-note").value = data().note || "";
+    const item = data();
+    const title = $("po-title");
+    const dates = $("po-dates");
+    const note = $("po-note");
+    if (title) title.value = item.title || "";
+    if (dates) dates.value = item.dates || "";
+    if (note) note.value = item.note || "";
   }
 
   function fillCats() {
@@ -223,7 +242,49 @@ export function createPlayoff(ctx, api, shell) {
       </div>`;
   }
 
+  function renderHub() {
+    const root = $("po-boxes");
+    const detail = $("po-detail");
+    if (detail) detail.hidden = true;
+    const seasons = seasonList();
+    const current = String(ctx.siteData.currentSeason || "").toUpperCase();
+    if (!root) return;
+    root.className = "res-boxes hub-like";
+    root.innerHTML = seasons
+      .map((code) => {
+        const live = code === current;
+        return `<button class="res-box hub-season" type="button" data-po-open="${escAttr(code)}">
+          <span class="kicker">Temporada${live ? " · En juego" : ""}</span>
+          <strong>${escAttr(seasonLabel(code))}</strong>
+          <p>${escAttr(poSummary(code))}</p>
+        </button>`;
+      })
+      .join("");
+  }
+
   function render() {
+    const seasons = seasonList();
+    if (editing && !seasons.includes(editing)) editing = "";
+    if (!editing) {
+      renderHub();
+      return;
+    }
+    const root = $("po-boxes");
+    const detail = $("po-detail");
+    if (detail) detail.hidden = false;
+    const current = String(ctx.siteData.currentSeason || "").toUpperCase();
+    const live = editing === current;
+    if (root) {
+      root.className = "res-boxes stack";
+      root.innerHTML = `<article class="season-box open">
+        <div class="season-box-head">
+          <button class="season-back" type="button" data-po-back>← Temporadas</button>
+          <span class="kicker">Temporada${live ? " · En juego" : ""}</span>
+          <strong>${escAttr(seasonLabel(editing))}</strong>
+          <p>${escAttr(poSummary(editing))}</p>
+        </div>
+      </article>`;
+    }
     fillHeader();
     fillCats();
     fillLists();
@@ -287,9 +348,19 @@ export function createPlayoff(ctx, api, shell) {
   }
 
   function bind() {
-    $("po-temp")?.addEventListener("change", (e) => {
-      editing = e.target.value;
+    $("po-boxes")?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-po-back]")) {
+        editing = "";
+        activeCat = "";
+        editingPairs = false;
+        render();
+        return;
+      }
+      const open = e.target.closest("[data-po-open]");
+      if (!open) return;
+      editing = open.dataset.poOpen || "";
       activeCat = "";
+      editingPairs = false;
       render();
     });
     for (const [id, key] of [
@@ -298,7 +369,7 @@ export function createPlayoff(ctx, api, shell) {
       ["po-note", "note"],
     ]) {
       $(id)?.addEventListener("input", (e) => {
-        data()[key] = e.target.value;
+        ensure()[key] = e.target.value;
         markDirty();
       });
     }
@@ -330,8 +401,9 @@ export function createPlayoff(ctx, api, shell) {
       const cat = e.target.value;
       if (!cat) return;
       const base = normalizeCategory({ cat, pairs: 8 });
-      data().categories.push(seedCategory(base, rankingPairs(cat)));
-      data().categories.sort((a, b) => CATS.indexOf(a.cat) - CATS.indexOf(b.cat));
+      const item = ensure();
+      item.categories.push(seedCategory(base, rankingPairs(cat)));
+      item.categories.sort((a, b) => CATS.indexOf(a.cat) - CATS.indexOf(b.cat));
       activeCat = cat;
       markDirty();
       render();
@@ -387,7 +459,8 @@ export function createPlayoff(ctx, api, shell) {
         danger: true,
       });
       if (!ok) return;
-      data().categories = data().categories.filter((c) => c !== cat);
+      const item = ensure();
+      item.categories = item.categories.filter((c) => c !== cat);
       markDirty();
       render();
     });

@@ -386,13 +386,12 @@ import "../styles/admin.css";
         <section data-section="playoff" hidden>
           <div class="admin-callout">
             <strong>Cómo se carga</strong>
-            <span>Elegí la temporada y la categoría, revisá el cuadro (se arma con el ranking: 1 vs 8, 4 vs 5, 2 vs 7, 3 vs 6) y cargá día, horario y resultado: <b>6/4 6/2</b> o <b>6/4 3/6 10/8</b>. Para cambiar una pareja tocá <b>Editar</b>. Cada temporada publicada queda en el historial de la web; la T4 y las que vengan se siguen viendo. El playoff no suma puntos al ranking.</span>
+            <span>Entrá a la temporada, elegí la categoría y revisá el cuadro (se arma con el ranking: 1 vs 8, 4 vs 5, 2 vs 7, 3 vs 6). Cargá día, horario y resultado: <b>6/4 6/2</b> o <b>6/4 3/6 10/8</b>. Para cambiar una pareja tocá <b>Editar</b>. Cada temporada publicada queda en el historial de la web. El playoff no suma puntos al ranking.</span>
           </div>
+          <div id="po-boxes"></div>
+          <div id="po-detail" hidden>
           <div class="admin-panel">
             <div class="admin-toolbar">
-              <label class="admin-week">Temporada
-                <select id="po-temp"></select>
-              </label>
               <label class="admin-week">Título
                 <input id="po-title" placeholder="Playoff Temporada 4" />
               </label>
@@ -426,12 +425,13 @@ import "../styles/admin.css";
             <button class="pill po-tool" type="button" id="po-arm">Armar desde ranking</button>
             <button class="pill po-tool po-tool-danger" type="button" id="po-cat-remove">Quitar categoría</button>
           </div>
-          <p class="admin-msg" id="po-msg"></p>
           <div class="admin-empty" id="po-empty" hidden>
             <p>Todavía no hay categorías en el playoff. Agregá una con + Categoría.</p>
           </div>
           <div class="po-bracket" id="po-bracket"></div>
           <datalist id="po-pairs"></datalist>
+          </div>
+          <p class="admin-msg" id="po-msg"></p>
           <div class="admin-sticky-bar">
             <p class="admin-sticky-note">Publicá cada vez que cargues resultados. El sitio se actualiza en ~1 minuto.</p>
             <div class="admin-sticky-actions">
@@ -444,16 +444,19 @@ import "../styles/admin.css";
         <section data-section="ascensos" hidden>
           <div class="admin-callout">
             <strong>Cómo se carga</strong>
-            <span>Agregá un ítem, ponéle nombre (ej. <b>Ascensos Temporada 4</b>), subí la foto o pegala con <b>Ctrl+V</b> y publicá. Queda en el resumen de Liga y en <b>/ascensos/</b>.</span>
+            <span>Entrá a la temporada, agregá un ítem, ponéle nombre, subí la foto o pegala con <b>Ctrl+V</b> y publicá. Queda en el resumen de Liga y en <b>/ascensos/</b>.</span>
           </div>
+          <div id="asc-boxes"></div>
+          <div id="asc-detail" hidden>
           <div class="cms-head">
             <h3>Ascensos</h3>
             <button class="btn btn-ghost" type="button" id="asc-add">+ Agregar</button>
           </div>
           <div class="admin-empty" id="asc-empty" hidden>
-            <p>Todavía no hay ascensos. Agregá uno con nombre y foto.</p>
+            <p>Todavía no hay ascensos en esta temporada. Agregá uno con nombre y foto.</p>
           </div>
           <div class="cms-list" id="asc-list"></div>
+          </div>
           <p class="admin-msg" id="asc-msg"></p>
           <div class="admin-sticky-bar">
             <p class="admin-sticky-note">Publicá para que se vea en la web (~1 minuto).</p>
@@ -465,16 +468,17 @@ import "../styles/admin.css";
 
         <!-- Parejas -->
         <section data-section="parejas" hidden>
-          <div class="admin-panel">
+          <div id="pairs-boxes"></div>
+          <div id="pairs-detail" hidden>
+          <div class="admin-panel" id="pairs-config">
             <div class="admin-toolbar">
-              <span class="tag" id="pairs-season" title="Misma temporada del sistema que en Temporadas">Temporada —</span>
               <label class="chk"><input id="pairs-open" type="checkbox" checked /> Inscripción abierta</label>
               <label class="admin-week">Cierra el:
                 <input id="pairs-deadline" type="datetime-local" />
               </label>
               <span class="admin-status-pill open" id="pairs-status">Inscripción abierta</span>
             </div>
-            <p class="admin-help">Esta sección y la web pública usan la temporada del sistema (Temporadas → Usar esta → Publicar). Las parejas nuevas se graban con ese código (ej. T5). El chip Próximamente / En juego es el mismo criterio que el inicio. Si ponés fecha y hora de cierre, a esa hora se destilda sola.</p>
+            <p class="admin-help">Estos textos, precios y el cierre son de la temporada del sistema (Temporadas → Usar esta → Publicar). Las parejas nuevas de esta temporada se graban con ese código (ej. T5). Si ponés fecha y hora de cierre, a esa hora se destilda sola.</p>
             <div class="form cms-form pairs-copy">
               <label>Título:
                 <input id="pairs-title" maxlength="80" />
@@ -499,6 +503,7 @@ import "../styles/admin.css";
               </label>
             </div>
           </div>
+          <p class="admin-help" id="pairs-archive-note" hidden>Temporada anterior. Los textos, precios y el cierre de la inscripción se editan en la temporada del sistema. Acá ves y corregís las parejas de esta temporada.</p>
           <div class="admin-section-tools">
             <button class="btn btn-ghost" type="button" id="pairs-reload">Actualizar lista</button>
             <button class="btn btn-ghost" type="button" id="pairs-add">+ Pareja</button>
@@ -523,8 +528,9 @@ import "../styles/admin.css";
           </div>
           <input class="admin-search" id="pairs-search" type="search" placeholder="Buscar jugador…" autocomplete="off" />
           <p class="admin-help">Filtrá por categoría, origen (Web, Admin, Del ranking, Repetida o Abandonaron), pago, o buscá por nombre. Abandonaron guarda las que se quitaron de la inscripción, hayan jugado o no (0 PJ también). En Repetida quitá el duplicado. WhatsApp y mails no se publican en la web: solo los ves acá.</p>
-          <p class="admin-msg" id="pairs-msg"></p>
           <div id="pairs-list"></div>
+          </div>
+          <p class="admin-msg" id="pairs-msg"></p>
           <div class="admin-sticky-bar">
             <p class="admin-sticky-note">Publicar guarda en el sitio en vivo: textos de la página de inscripción, lista de parejas y ranking. WhatsApp, mails y comprobantes solo se ven acá en el admin.</p>
             <div class="admin-sticky-actions">
@@ -535,10 +541,12 @@ import "../styles/admin.css";
 
         <!-- Modificación de horarios por fecha -->
         <section data-section="horarios" hidden>
+          <div id="hz-boxes"></div>
+          <div id="hz-detail" hidden>
           <div class="admin-panel">
             <div class="admin-toolbar">
               <span class="tag" id="hz-season" hidden></span>
-              <label class="chk"><input id="hz-open" type="checkbox" /> Modificación abierta</label>
+              <label class="chk" id="hz-open-label"><input id="hz-open" type="checkbox" /> Modificación abierta</label>
               <span class="tag" id="hz-count"></span>
               <button class="btn btn-ghost" type="button" id="hz-reload">Actualizar</button>
             </div>
@@ -548,8 +556,9 @@ import "../styles/admin.css";
           <div class="hz-tools">
             <input class="admin-search" id="hz-search" type="search" placeholder="Buscar pareja o clave…" autocomplete="off" />
           </div>
-          <p class="admin-msg" id="hz-msg"></p>
           <div id="hz-list" class="hz-list"></div>
+          </div>
+          <p class="admin-msg" id="hz-msg"></p>
         </section>
 
         <!-- Inscripciones academia -->

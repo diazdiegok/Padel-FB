@@ -1,7 +1,7 @@
 import { SITE_PATH } from "./constants.js";
-import { DAYS, validateDays } from "../lib/disponibilidad.js";
+import { DAYS, isAbandonedPair, validateDays } from "../lib/disponibilidad.js";
 import { daysEqual, effectiveDays } from "../lib/horarios.js";
-import { weekNumber } from "../lib/liga.js";
+import { listSeasons, normalizeSeason, seasonLabel, weekNumber } from "../lib/liga.js";
 import { $, confirmModal, escAttr as esc, setBusy, setMsg, toast } from "./ui.js";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -80,6 +80,34 @@ export function createHorarios(ctx, api) {
   let selected = "usuarios";
   let term = "";
   let openId = "";
+  let viewTemp = "";
+  let archiveView = false;
+
+  function temps() {
+    const extra = (ctx.pairs || []).map((p) => p.temp);
+    return listSeasons(ctx.siteData, extra).slice().reverse();
+  }
+
+  function activeCount(temp) {
+    const seasonCode = normalizeSeason(temp);
+    return (ctx.pairs || []).filter(
+      (p) => normalizeSeason(p.temp) === seasonCode && !isAbandonedPair(p) && p.p1 && p.p2
+    ).length;
+  }
+
+  function isArchiveTemp(temp) {
+    return normalizeSeason(temp) !== normalizeSeason(ctx.siteData.currentSeason);
+  }
+
+  function rememberLive(data) {
+    if (!data || data.archive) return;
+    const map = {};
+    for (const row of data.pairs || []) {
+      if (row?.id && row.changes && Object.keys(row.changes).length) map[row.id] = row.changes;
+    }
+    ctx.scheduleChanges = map;
+    ctx.scheduleWeek = data.open ? String(data.week || "") : "";
+  }
 
   function paintNav() {
     const nav = document.querySelector('[data-nav="horarios"]');
@@ -106,27 +134,30 @@ export function createHorarios(ctx, api) {
   }
 
   async function load() {
-    const data = await api.worker("/horarios");
+    if (!viewTemp) {
+      render();
+      return;
+    }
+    const archive = isArchiveTemp(viewTemp);
+    const data = await api.worker(archive ? `/horarios?temp=${encodeURIComponent(viewTemp)}` : "/horarios");
+    archiveView = Boolean(data.archive);
     scheduleOpen = Boolean(data.open);
     closedNote = scheduleOpen ? "" : String(data.message || "");
-    seasonLabelText = String(data.label || "");
+    seasonLabelText = String(data.label || seasonLabel(viewTemp));
     week = scheduleOpen ? String(data.week || "") : "";
-    rows = scheduleOpen && Array.isArray(data.pairs) ? data.pairs : [];
+    rows = Array.isArray(data.pairs) ? data.pairs : [];
+    if (!archiveView) rememberLive(data);
     const names = ["usuarios", ...weekList()];
     if (!names.includes(selected)) selected = "usuarios";
-    const map = {};
-    for (const row of rows) {
-      if (row?.id && row.changes && Object.keys(row.changes).length) map[row.id] = row.changes;
-    }
-    ctx.scheduleChanges = map;
-    ctx.scheduleWeek = week;
     paintNav();
     render();
   }
 
   ctx.loadSchedule = async () => {
     try {
-      await load();
+      const data = await api.worker("/horarios");
+      rememberLive(data);
+      if (viewTemp && !isArchiveTemp(viewTemp)) await load();
     } catch {
       ctx.scheduleChanges = ctx.scheduleChanges || {};
     }
@@ -154,22 +185,66 @@ export function createHorarios(ctx, api) {
     box.innerHTML = users + fechas;
   }
 
+  function renderHub() {
+    const root = $("hz-boxes");
+    const detail = $("hz-detail");
+    if (detail) detail.hidden = true;
+    const tlist = temps();
+    const current = normalizeSeason(ctx.siteData.currentSeason);
+    if (!root) return;
+    root.className = "res-boxes hub-like";
+    root.innerHTML = tlist
+      .map((temp) => {
+        const n = activeCount(temp);
+        const live = temp === current;
+        const line = n ? `${n} pareja${n === 1 ? "" : "s"}` : "Sin parejas inscriptas";
+        return `<button class="res-box hub-season" type="button" data-hz-open="${esc(temp)}">
+          <span class="kicker">Temporada${live ? " · En juego" : ""}</span>
+          <strong>${esc(seasonLabel(temp))}</strong>
+          <p>${esc(line)}</p>
+        </button>`;
+      })
+      .join("");
+  }
+
   function render() {
+    const tlist = temps();
+    if (viewTemp && !tlist.includes(viewTemp)) viewTemp = "";
+    if (!viewTemp) {
+      renderHub();
+      return;
+    }
+    const root = $("hz-boxes");
+    const detail = $("hz-detail");
+    if (detail) detail.hidden = false;
+    const current = normalizeSeason(ctx.siteData.currentSeason);
+    const live = viewTemp === current;
+    const n = activeCount(viewTemp);
+    if (root) {
+      root.className = "res-boxes stack";
+      root.innerHTML = `<article class="season-box open">
+        <div class="season-box-head">
+          <button class="season-back" type="button" data-hz-back>← Temporadas</button>
+          <span class="kicker">Temporada${live ? " · En juego" : ""}</span>
+          <strong>${esc(seasonLabel(viewTemp))}</strong>
+          <p>${n} pareja${n === 1 ? "" : "s"}${archiveView ? " · archivo" : ""}</p>
+        </div>
+      </article>`;
+    }
     const list = $("hz-list");
     const seasonTag = $("hz-season");
     const tools = document.querySelector(".hz-tools");
     const weeks = $("hz-weeks");
-    if (seasonTag) {
-      seasonTag.textContent = seasonLabelText;
-      seasonTag.hidden = !seasonLabelText;
-    }
+    const openLabel = $("hz-open-label");
+    if (openLabel) openLabel.hidden = archiveView;
+    if (seasonTag) seasonTag.hidden = true;
     const openBox = $("hz-open");
     if (openBox) {
       painting = true;
       openBox.checked = scheduleOpen;
       painting = false;
     }
-    if (!scheduleOpen) {
+    if (!scheduleOpen && !archiveView) {
       if (weeks) weeks.innerHTML = "";
       if (tools) tools.hidden = true;
       const count = $("hz-count");
@@ -192,11 +267,17 @@ export function createHorarios(ctx, api) {
     if (count) count.textContent = onUsers ? `${rows.length} parejas` : "";
     const focus = $("hz-focus");
     if (focus) {
-      focus.textContent = onUsers
-        ? "Clave de cada pareja. Se la pasás por WhatsApp."
-        : changedN
-          ? `Parejas que cambiaron el horario de ${selected}.`
-          : `Nadie cambió el horario de ${selected}.`;
+      focus.textContent = archiveView
+        ? onUsers
+          ? "Claves de esta temporada. La modificación abierta es la de la temporada en juego."
+          : changedN
+            ? `Parejas que cambiaron el horario de ${selected}.`
+            : `Nadie cambió el horario de ${selected}.`
+        : onUsers
+          ? "Clave de cada pareja. Se la pasás por WhatsApp."
+          : changedN
+            ? `Parejas que cambiaron el horario de ${selected}.`
+            : `Nadie cambió el horario de ${selected}.`;
     }
     const shown = visible();
     if (!shown.length) {
@@ -224,7 +305,7 @@ export function createHorarios(ctx, api) {
           : "";
         const schedule = onUsers ? "" : `<p class="hz-line changed">${esc(dayLine(used))}</p>`;
         const actions =
-          onUsers || editing
+          onUsers || editing || !scheduleOpen
             ? ""
             : `<div class="hz-actions">
               <button class="btn btn-ghost" type="button" data-hz-edit="${esc(row.id)}">Modificar ${esc(target)}</button>
@@ -232,8 +313,8 @@ export function createHorarios(ctx, api) {
             </div>`;
         const key = onUsers
           ? `<div class="hz-key">
-              <code>${esc(row.code || "")}</code>
-              <button class="btn btn-ghost" type="button" data-hz-copy="${esc(row.code || "")}">Copiar clave</button>
+              <code>${esc(row.code || "Sin clave")}</code>
+              ${row.code ? `<button class="btn btn-ghost" type="button" data-hz-copy="${esc(row.code)}">Copiar clave</button>` : ""}
             </div>`
           : "";
         return `<article class="hz-card" data-hz-id="${esc(row.id)}">
@@ -255,6 +336,12 @@ export function createHorarios(ctx, api) {
 
   async function reload() {
     try {
+      if (!viewTemp) {
+        render();
+        rememberLive(await api.worker("/horarios"));
+        setMsg($("hz-msg"), "", "");
+        return;
+      }
       await load();
       setMsg($("hz-msg"), "", "");
     } catch (err) {
@@ -331,6 +418,31 @@ export function createHorarios(ctx, api) {
 
   function bind() {
     paintNav();
+    $("hz-boxes")?.addEventListener("click", async (e) => {
+      if (e.target.closest("[data-hz-back]")) {
+        viewTemp = "";
+        archiveView = false;
+        openId = "";
+        render();
+        return;
+      }
+      const open = e.target.closest("[data-hz-open]");
+      if (!open) return;
+      viewTemp = open.dataset.hzOpen || "";
+      selected = "usuarios";
+      openId = "";
+      term = "";
+      if ($("hz-search")) $("hz-search").value = "";
+      try {
+        await load();
+        setMsg($("hz-msg"), "", "");
+      } catch (err) {
+        viewTemp = "";
+        archiveView = false;
+        render();
+        setMsg($("hz-msg"), err.message || "No pude leer los horarios.", "err");
+      }
+    });
     $("hz-open")?.addEventListener("change", () => {
       if (painting) return;
       const want = Boolean($("hz-open")?.checked);

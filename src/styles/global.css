@@ -1497,11 +1497,13 @@ footer strong { color: var(--cream); }
   object-fit: cover;
   display: block;
 }
+.ascensos-season { margin-top: 8px; }
+.ascensos-season .kicker { margin: 28px 0 0; }
 .ascensos-list {
   display: grid;
   justify-items: start;
   gap: 36px;
-  padding: 28px 0 72px;
+  padding: 16px 0 48px;
 }
 .ascensos-card {
   width: min(100%, 280px);

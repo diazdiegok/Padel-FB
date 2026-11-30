@@ -2270,6 +2270,14 @@ body.is-admin .chk input[type="checkbox"] {
   gap: 14px;
 }
 .res-boxes:empty { display: none; }
+#pairs-detail[hidden],
+#po-detail[hidden],
+#asc-detail[hidden],
+#hz-detail[hidden],
+#pairs-config[hidden],
+#pairs-archive-note[hidden],
+#pairs-sync-fx[hidden],
+#hz-open-label[hidden] { display: none !important; }
 .res-box {
   border: 1px solid var(--line);
   border-radius: 16px;

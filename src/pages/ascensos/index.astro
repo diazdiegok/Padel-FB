@@ -3,15 +3,32 @@ import Layout from "../../layouts/Layout.astro";
 import BackNav from "../../components/BackNav.astro";
 import { site } from "../../data/site";
 import ascensosJson from "../../data/ascensos.json";
-import { asset, page } from "../../lib/paths";
+import { ascensoSeason, seasonLabel, seasonNumber } from "../../lib/liga.js";
+import { asset } from "../../lib/paths";
 
 const items = (Array.isArray(ascensosJson) ? ascensosJson : [])
   .map((item) => ({
     id: String(item?.id || ""),
     title: String(item?.title || "").trim(),
     image: String(item?.image || "").replace(/^\//, "").trim(),
+    temp: ascensoSeason(item),
   }))
   .filter((item) => item.title && item.image);
+
+const groups = [];
+for (const item of items) {
+  let group = groups.find((g) => g.temp === item.temp);
+  if (!group) {
+    group = {
+      temp: item.temp,
+      label: item.temp ? seasonLabel(item.temp) : "Otras",
+      items: [],
+    };
+    groups.push(group);
+  }
+  group.items.push(item);
+}
+groups.sort((a, b) => seasonNumber(b.temp) - seasonNumber(a.temp));
 ---
 <Layout
   title="Ascensos | Padel FB"
@@ -32,24 +49,29 @@ const items = (Array.isArray(ascensosJson) ? ascensosJson : [])
         <p style="margin:0 0 24px">Cuando haya novedades van a aparecer acá.</p>
       </div>
     ) : (
-      <div class="ascensos-list">
-        {items.map((item) => (
-          <article class="ascensos-card">
-            <h2>{item.title}</h2>
-            <button
-              class="ascensos-figure"
-              type="button"
-              data-asc-open
-              data-src={asset(item.image)}
-              data-title={item.title}
-              aria-label={`Ampliar ${item.title}`}
-            >
-              <img class="ascensos-bg" src={asset(item.image)} alt="" aria-hidden="true" loading="lazy" />
-              <img class="ascensos-shot" src={asset(item.image)} alt={item.title} loading="lazy" />
-            </button>
-          </article>
-        ))}
-      </div>
+      groups.map((group) => (
+        <section class="ascensos-season">
+          <p class="kicker">{group.label}</p>
+          <div class="ascensos-list">
+            {group.items.map((item) => (
+              <article class="ascensos-card">
+                <h2>{item.title}</h2>
+                <button
+                  class="ascensos-figure"
+                  type="button"
+                  data-asc-open
+                  data-src={asset(item.image)}
+                  data-title={item.title}
+                  aria-label={`Ampliar ${item.title}`}
+                >
+                  <img class="ascensos-bg" src={asset(item.image)} alt="" aria-hidden="true" loading="lazy" />
+                  <img class="ascensos-shot" src={asset(item.image)} alt={item.title} loading="lazy" />
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
     )}
   </div>
 

@@ -41,6 +41,14 @@ export function normalizeSeason(temp) {
   return n ? `T${n}` : "";
 }
 
+/** Temporada de una foto de ascensos: el campo temp, o «temporada N» en el nombre. */
+export function ascensoSeason(item) {
+  const direct = normalizeSeason(item?.temp);
+  if (direct) return direct;
+  const match = String(item?.title || "").match(/temporada\s*(\d+)/i);
+  return match ? normalizeSeason(`T${match[1]}`) : "";
+}
+
 export function listSeasons(site, extra = []) {
   const listed = Array.isArray(site?.seasons) ? site.seasons : [];
   const all = [...listed, ...extra, site?.currentSeason].map(normalizeSeason).filter(Boolean);
