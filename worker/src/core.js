@@ -162,7 +162,7 @@ export function utcDay(offset = 0) {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() + offset);
   return d.toISOString().slice(0, 10);
-} // como mucho 1 flush KV / 5 min / colo
+}
 /** Límites orientativos Workers Free (Cloudflare). */
 export const KV_WRITE_LIMIT_DAY = 1000;
 export const KV_LIST_LIMIT_DAY = 1000;

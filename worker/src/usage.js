@@ -14,6 +14,58 @@ import {
 } from "./core.js";
 import { HIT_FLUSH_SECONDS } from "./stats.js";
 
+const CF_KV_CACHE_SECONDS = 60;
+
+/**
+ * Uso real de KV del día (UTC) según Cloudflare, para todo el namespace: incluye lo que
+ * el contador propio del Worker no ve (otras versiones, pestañas viejas). Tarda 1-2 min.
+ */
+async function readCloudflareKvOps(env, day) {
+  if (!env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID) return null;
+  const cacheUrl = `https://padel-fb-api.cache/cf-kv-ops/v1/${day}`;
+  try {
+    const hit = await caches.default.match(cacheUrl);
+    if (hit) return hit.json();
+  } catch {
+    /* sin caché: se consulta */
+  }
+  try {
+    const res = await fetch("https://api.cloudflare.com/client/v4/graphql", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query:
+          "query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){kvOperationsAdaptiveGroups(limit:20,filter:{date_geq:$d,date_leq:$d}){sum{requests} dimensions{actionType}}}}}",
+        variables: { a: env.CF_ACCOUNT_ID, d: day },
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    const groups = data?.data?.viewer?.accounts?.[0]?.kvOperationsAdaptiveGroups;
+    if (!res.ok || !Array.isArray(groups)) return null;
+    const ops = { reads: 0, writes: 0, lists: 0 };
+    for (const g of groups) {
+      const n = Number(g?.sum?.requests) || 0;
+      const kind = g?.dimensions?.actionType;
+      if (kind === "read") ops.reads += n;
+      else if (kind === "write" || kind === "delete") ops.writes += n;
+      else if (kind === "list") ops.lists += n;
+    }
+    try {
+      await caches.default.put(
+        cacheUrl,
+        new Response(JSON.stringify(ops), {
+          headers: { "Content-Type": "application/json", "Cache-Control": `max-age=${CF_KV_CACHE_SECONDS}` },
+        })
+      );
+    } catch {
+      /* la próxima vuelve a consultar */
+    }
+    return ops;
+  } catch {
+    return null;
+  }
+}
+
 function storedCountKpi(label, n, at, opened) {
   if (n == null) return { label, value: "—", sub: `se cuenta al abrir ${opened}` };
   const when = formatArClock(at);
@@ -693,10 +745,12 @@ export async function readUsage(env) {
     }
   }
 
-  const meter = await meterLoad(env, day);
-  const writesUsed = writeOk ? meter.writes : KV_WRITE_LIMIT_DAY;
-  const readsUsed = meter.reads;
-  const listsBlocked = meter.lists >= KV_LIST_LIMIT_DAY;
+  const [meter, real] = await Promise.all([meterLoad(env, day), readCloudflareKvOps(env, day)]);
+  const counted = real || meter;
+  const writesUsed = writeOk ? counted.writes : KV_WRITE_LIMIT_DAY;
+  const readsUsed = counted.reads;
+  const listsUsed = counted.lists;
+  const listsBlocked = listsUsed >= KV_LIST_LIMIT_DAY;
   const keysKnown = contacts != null && payments != null && acad != null;
   const keysUsed = keysKnown ? contacts + payments + acad : null;
   // Reset KV free: 00:00 UTC = 21:00 America/Buenos_Aires (sin DST).
@@ -722,7 +776,7 @@ export async function readUsage(env) {
     {
       ...meterRow({
         id: "reads",
-        label: "Lecturas KV (hoy, estimadas)",
+        label: real ? "Lecturas KV (hoy)" : "Lecturas KV (hoy, estimadas)",
         used: readsUsed,
         limit: KV_READ_LIMIT_DAY,
         unit: "gets",
@@ -734,7 +788,7 @@ export async function readUsage(env) {
       ...meterRow({
         id: "lists",
         label: "Listados KV (hoy)",
-        used: meter.lists,
+        used: listsUsed,
         limit: KV_LIST_LIMIT_DAY,
         unit: "lists",
         blocked: listsBlocked,
@@ -818,7 +872,11 @@ export async function readUsage(env) {
     id: "cloudflare",
     name: "Cloudflare",
     explain:
-      "Worker + KV: login, inscripción, comprobantes, visitas y listados. Si se agotan las escrituras o los listados, se corta esa parte hasta las 21:00 AR. Este panel no lista claves: muestra el cupo del día y el último conteo guardado.",
+      `Worker + KV: login, inscripción, comprobantes, visitas y listados. Si se agotan las escrituras o los listados, se corta esa parte hasta las 21:00 AR. ${
+        real
+          ? "Escrituras, lecturas y listados son los datos reales de Cloudflare (pueden tardar 1-2 min en reflejarse)."
+          : "Escrituras, lecturas y listados son un conteo propio del Worker: no ven lo que hicieron otras versiones."
+      }`,
     meters: cfMeters,
     kpis: [
       { label: "Quedan escrituras", value: String(writeMeter.left), sub: `${writeMeter.leftPct}% libre` },
