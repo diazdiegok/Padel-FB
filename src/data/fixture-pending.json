@@ -42,52 +42,6 @@
   },
   {
     "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 18:00 - 22:30 · Martes 18:00 - 22:30 · Miércoles 18:00 - 22:30 · Jueves 18:00 - 22:30",
-    "days": {
-      "Lunes": "18:00 - 22:30",
-      "Martes": "18:00 - 22:30",
-      "Miércoles": "18:00 - 22:30",
-      "Jueves": "18:00 - 22:30"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Gonzalo Fabian Bircher / Leonardo Javier Maggioni",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 16:00 - 22:00 · Martes 16:00 - 22:00 · Miércoles 16:00 - 17:30 · Jueves 16:00 - 22:00",
-    "days": {
-      "Lunes": "16:00 - 22:00",
-      "Martes": "16:00 - 22:00",
-      "Miércoles": "16:00 - 17:30",
-      "Jueves": "16:00 - 22:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Nahuel Mayor / Exequiel Lyardet",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "El horario del partido no entra en la disponibilidad de la inscripción.",
     "avail": "Lunes 19:00 - 22:00 · Martes 19:00 - 22:00 · Jueves 19:00 - 22:00 · Viernes 19:00 - 22:00",
     "days": {

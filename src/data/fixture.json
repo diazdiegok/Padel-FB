@@ -1503,13 +1503,14 @@
     "date": "",
     "temp": "T5",
     "cat": "C Femenino",
-    "time": "21:00 - 22:30",
+    "time": "21:30 - 23:00",
     "venue": "Palermo Padel",
     "court": "Cancha 1",
     "home": "Brenda Cauvet / Valeria Santamaria",
     "away": "Delfina Olmedo / Vanina Antonella Vallejos",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 3",
@@ -1723,6 +1724,21 @@
     "court": "Cancha 1",
     "home": "Cynthia Atum / Cynthia Hereñu",
     "away": "Lucia Rausch / Luciana Marconi",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
+  },
+  {
+    "week": "Fecha 3",
+    "day": "Jueves",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Masculina",
+    "time": "21:30 - 23:00",
+    "venue": "Open Padel",
+    "court": "Cancha 2",
+    "home": "Gonzalo Fabian Bircher / Leonardo Javier Maggioni",
+    "away": "Nahuel Mayor / Exequiel Lyardet",
     "result": "",
     "appliedResult": "",
     "flexAvail": true
