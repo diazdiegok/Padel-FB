@@ -789,7 +789,7 @@ async function listPayments(env) {
   const out = {};
   let cursor;
   do {
-    const page = await env.AUTH_KV.list({ prefix: "pay:", cursor });
+    const page = await kvList(env, { prefix: "pay:", cursor });
     for (const key of page.keys) {
       const id = key.name.slice("pay:".length);
       const meta = key.metadata || {};
@@ -876,7 +876,7 @@ async function listAcademy(env) {
   const out = [];
   let cursor;
   do {
-    const page = await env.AUTH_KV.list({ prefix: "acad:", cursor });
+    const page = await kvList(env, { prefix: "acad:", cursor });
     const values = await Promise.all(page.keys.map((key) => env.AUTH_KV.get(key.name)));
     for (const value of values) {
       try {
@@ -902,7 +902,7 @@ async function listContacts(env) {
   const out = {};
   let cursor;
   do {
-    const page = await env.AUTH_KV.list({ prefix: "contact:", cursor });
+    const page = await kvList(env, { prefix: "contact:", cursor });
     for (const key of page.keys) out[key.name.slice("contact:".length)] = key.metadata || {};
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
@@ -1241,6 +1241,7 @@ async function hitRateOk(env, request) {
 const HIT_FLUSH_SECONDS = 300; // como mucho 1 flush KV / 5 min / colo
 /** Límites orientativos Workers Free (Cloudflare). */
 const KV_WRITE_LIMIT_DAY = 1000;
+const KV_LIST_LIMIT_DAY = 1000;
 const KV_READ_LIMIT_DAY = 100_000;
 const KV_KEYS_SOFT_LIMIT = 10_000;
 const VISITS_SOFT_LIMIT_DAY = 2_000;
@@ -1468,12 +1469,18 @@ function mergeMaps(into, from) {
   for (const [k, v] of Object.entries(from || {})) into[k] = (into[k] || 0) + Number(v || 0);
 }
 
+async function kvList(env, opts) {
+  const page = await env.AUTH_KV.list(opts);
+  await meterBump(env, { lists: 1 });
+  return page;
+}
+
 async function countKvPrefix(env, prefix) {
   if (!env.AUTH_KV) return 0;
   let n = 0;
   let cursor;
   for (let i = 0; i < 20; i++) {
-    const page = await env.AUTH_KV.list({ prefix, cursor, limit: 1000 });
+    const page = await kvList(env, { prefix, cursor, limit: 1000 });
     n += (page.keys || []).length;
     if (page.list_complete) break;
     cursor = page.cursor;
@@ -2052,7 +2059,8 @@ async function readUsage(env) {
   const day = utcDay(0);
   const alerts = [];
   const tips = [
-    "Los % de Cloudflare son del plan Workers Free (orientativos): 1000 escrituras KV/día.",
+    "Los % de Cloudflare son del plan Workers Free (orientativos): 1000 escrituras y 1000 listados KV por día.",
+    "Listados KV: el admin los usa para ver WhatsApp, comprobantes y la academia. Tope 1000 por día.",
     "Cloudflare se reinicia a las 00:00 UTC (~21:00 Argentina).",
     "Escrituras KV: login, inscripción, comprobantes y visitas (flush cada ~5 min).",
     "Si Escrituras KV llega a ~100%, se cortan inscripción y publish hasta el reset.",
@@ -2074,17 +2082,28 @@ async function readUsage(env) {
   let contacts = 0;
   let payments = 0;
   let acad = 0;
+  let listsBlocked = false;
   try {
     contacts = await countKvPrefix(env, "contact:");
     payments = await countKvPrefix(env, "pay:");
     acad = await countKvPrefix(env, "acad:");
-    await meterBump(env, { lists: 3, reads: 3 });
+    await meterBump(env, { reads: 3 });
   } catch (err) {
-    alerts.push({
-      level: "warn",
-      title: "No pude contar claves de almacenamiento",
-      body: String(err?.message || err),
-    });
+    const msg = String(err?.message || err);
+    if (/list\(\) limit exceeded|KV list/i.test(msg)) {
+      listsBlocked = true;
+      alerts.push({
+        level: "critical",
+        title: "Cuota diaria de listados KV agotada",
+        body: "Hasta las 21:00 AR no se pueden listar contactos, comprobantes ni la academia. Lo que se inscribe igual se guarda; el WhatsApp y el comprobante aparecen después del reset.",
+      });
+    } else {
+      alerts.push({
+        level: "warn",
+        title: "No pude contar claves de almacenamiento",
+        body: msg,
+      });
+    }
   }
 
   let kvWriteStatus = "OK";
@@ -2171,6 +2190,18 @@ async function readUsage(env) {
     },
     {
       ...meterRow({
+        id: "lists",
+        label: "Listados KV (hoy)",
+        used: meter.lists,
+        limit: KV_LIST_LIMIT_DAY,
+        unit: "lists",
+        blocked: listsBlocked,
+      }),
+      renewsAt: resetsAtLocal,
+      renewsAtMs: cfRenewMs,
+    },
+    {
+      ...meterRow({
         id: "visits",
         label: "Visitas web (hoy)",
         used: visitsToday,
@@ -2228,7 +2259,7 @@ async function readUsage(env) {
     id: "cloudflare",
     name: "Cloudflare",
     explain:
-      "Worker + KV: login, inscripción, comprobantes y visitas. Si se agotan las escrituras KV, se corta la API hasta las 21:00 AR.",
+      "Worker + KV: login, inscripción, comprobantes, visitas y listados. Si se agotan las escrituras o los listados, se corta esa parte hasta las 21:00 AR.",
     meters: cfMeters,
     kpis: [
       { label: "Quedan escrituras", value: String(writeMeter.left), sub: `${writeMeter.leftPct}% libre` },
@@ -2346,7 +2377,8 @@ async function readUsage(env) {
       visitsSoftPerDay: VISITS_SOFT_LIMIT_DAY,
       keysSoft: KV_KEYS_SOFT_LIMIT,
       vercelDeploysPerDay: VERCEL_DEPLOY_LIMIT_DAY,
-      note: "Cloudflare = Workers Free (KV). Vercel = Hobby deploys/24h. GitHub = rate_limit del token.",
+      kvListsPerDay: KV_LIST_LIMIT_DAY,
+      note: "Cloudflare = Workers Free (KV): 1000 escrituras y 1000 listados por día. Vercel = Hobby deploys/24h. GitHub = rate_limit del token.",
     },
     alerts: allAlerts,
     tips: [
