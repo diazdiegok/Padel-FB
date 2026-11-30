@@ -9176,7 +9176,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 19,
+    "pos": 20,
     "temp": "T5"
   },
   {
@@ -9443,10 +9443,10 @@
   {
     "name": "Luis Roberto Herrera / Carlos Cantagallo",
     "cat": "C Masculina",
-    "pts": 0,
+    "pts": 3,
     "pj": 2,
-    "dif": -4,
-    "pos": 20,
+    "dif": 0,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9533,10 +9533,10 @@
   {
     "name": "Juan Claudio Arredondo / Estanislao Julián Coronel",
     "cat": "C Masculina",
-    "pts": 3,
+    "pts": 0,
     "pj": 2,
-    "dif": 0,
-    "pos": 10,
+    "dif": -4,
+    "pos": 19,
     "temp": "T5"
   },
   {
