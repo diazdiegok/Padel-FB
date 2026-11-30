@@ -551,10 +551,42 @@ async function writeFiles(env, files, message) {
 
 async function forgetLiveSha() {
   try {
-    await caches.default.delete(LIVE_SHA_CACHE);
+    await Promise.all([
+      caches.default.delete(LIVE_SHA_CACHE),
+      ...PUBLIC_DATA_FILES.map((file) => caches.default.delete(publicDataUrl(file))),
+    ]);
   } catch {
     /* el próximo pedido vuelve a leer main */
   }
+}
+
+// Lo que leen las páginas públicas (inscripción, horarios) en cada visita. Se guarda
+// unos segundos para no pedirle lo mismo a GitHub por cada visitante; al publicar
+// desde el admin se borra (en el mismo punto de Cloudflare) y si no vence solo.
+const PUBLIC_DATA_SECONDS = 20;
+const PUBLIC_DATA_FILES = [PAIRS_CONFIG_PATH, "src/data/site.json", FIXTURE_PATH, RESULTS_PATH];
+const publicDataUrl = (file) => `https://padel-fb-api.cache/public-data/v1/${encodeURIComponent(file)}`;
+
+async function readPublicData(env, file, fallback) {
+  const url = publicDataUrl(file);
+  try {
+    const hit = await caches.default.match(url);
+    if (hit) return { sha: undefined, json: await hit.json() };
+  } catch {
+    /* sin caché: se lee de GitHub */
+  }
+  const data = await readData(env, file, fallback);
+  try {
+    await caches.default.put(
+      url,
+      new Response(JSON.stringify(data.json), {
+        headers: { "Content-Type": "application/json", "Cache-Control": `max-age=${PUBLIC_DATA_SECONDS}` },
+      })
+    );
+  } catch {
+    /* la próxima visita vuelve a leer */
+  }
+  return data;
 }
 
 async function readMainSha(env) {
@@ -664,8 +696,8 @@ function copyFields(json) {
 
 async function registrationState(env) {
   const [{ json }, siteFile] = await Promise.all([
-    readData(env, PAIRS_CONFIG_PATH, {}),
-    readData(env, "src/data/site.json", {}),
+    readPublicData(env, PAIRS_CONFIG_PATH, {}),
+    readPublicData(env, "src/data/site.json", {}),
   ]);
   const deadline = validDeadline(json.deadline);
   const copy = copyFields(json);
@@ -731,36 +763,58 @@ async function registerPair(env, raw) {
   if (!receiptLooksValid(receiptMime, receiptData)) {
     throw new Error("El archivo no parece una imagen o PDF válido. Probá con otra foto del comprobante.");
   }
+  const duplicateOf = (rows) => rows.find((row) => row.temp === pair.temp && pairKey(row) === pairKey(pair));
+  const first = duplicateOf((await readPairs(env)).json);
+  if (first) throw new Error(`Esta pareja ya está inscrita en ${first.cat}: no hace falta inscribirla de nuevo.`);
+  // Contacto y comprobante van antes que la pareja: si KV falla (cuota), no queda
+  // una pareja publicada sin WhatsApp ni pago. Si el commit no sale, se borran.
+  await env.AUTH_KV.put(`contact:${pair.id}`, "", { metadata: contact });
+  await savePayment(env, pair.id, { receiptMime, receiptData });
+  await meterBump(env, { writes: 2 });
+  const undoKv = async () => {
+    await Promise.allSettled([env.AUTH_KV.delete(`contact:${pair.id}`), deletePayment(env, pair.id)]);
+  };
   for (let attempt = 0; attempt < 6; attempt++) {
-    const file = await readPairs(env);
-    const same = file.json.find((row) => row.temp === pair.temp && pairKey(row) === pairKey(pair));
+    let file;
+    try {
+      file = await readPairs(env);
+    } catch (err) {
+      await undoKv();
+      throw err;
+    }
+    const same = duplicateOf(file.json);
     if (same) {
+      await undoKv();
       throw new Error(`Esta pareja ya está inscrita en ${same.cat}: no hace falta inscribirla de nuevo.`);
     }
-    const nextPairs = [...file.json, pair];
-    const rankFile = await readData(env, RANK_PATH, []);
-    const rankRows = Array.isArray(rankFile.json) ? structuredClone(rankFile.json) : [];
-    const added = addPairsToRanking(rankRows, [pair]);
-    // Parejas + ranking en el MISMO commit: no puede quedar una sin la otra.
-    const files = [{ path: PAIRS_PATH, content: nextPairs }];
-    if (added.length) files.push({ path: RANK_PATH, content: rankRows });
-    const saved = await writeFiles(
-      env,
-      files,
-      added.length
-        ? `Inscribe a ${pair.p1} / ${pair.p2} en ${pair.cat} y lo suma al ranking.`
-        : `Inscribe a ${pair.p1} / ${pair.p2} en ${pair.cat}.`
-    );
+    let saved;
+    try {
+      const nextPairs = [...file.json, pair];
+      const rankFile = await readData(env, RANK_PATH, []);
+      const rankRows = Array.isArray(rankFile.json) ? structuredClone(rankFile.json) : [];
+      const added = addPairsToRanking(rankRows, [pair]);
+      // Parejas + ranking en el MISMO commit: no puede quedar una sin la otra.
+      const files = [{ path: PAIRS_PATH, content: nextPairs }];
+      if (added.length) files.push({ path: RANK_PATH, content: rankRows });
+      saved = await writeFiles(
+        env,
+        files,
+        added.length
+          ? `Inscribe a ${pair.p1} / ${pair.p2} en ${pair.cat} y lo suma al ranking.`
+          : `Inscribe a ${pair.p1} / ${pair.p2} en ${pair.cat}.`
+      );
+    } catch (err) {
+      await undoKv();
+      throw err;
+    }
     if (saved) {
       await caches.default.delete(PAIRS_CACHE);
-      await env.AUTH_KV.put(`contact:${pair.id}`, "", { metadata: contact });
-      await ensureScheduleCode(env, pair.id);
-      await savePayment(env, pair.id, { receiptMime, receiptData });
-      await meterBump(env, { writes: 2 });
+      // La clave de horarios la genera el admin al abrir Modificación horarios: un solo escritor.
       return { ok: true, pair: { id: pair.id, p1: pair.p1, p2: pair.p2, cat: pair.cat } };
     }
     await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
   }
+  await undoKv();
   throw new Error("Hubo muchos envíos juntos. Probá de nuevo en unos segundos.");
 }
 
@@ -982,7 +1036,7 @@ async function saveContacts(env, raw) {
 }
 
 async function scheduleTarget(env) {
-  const { json } = await readData(env, "src/data/site.json", {});
+  const { json } = await readPublicData(env, "src/data/site.json", {});
   const site = json && typeof json === "object" ? json : {};
   const season = scheduleSeason(site);
   if (!season.open) {
@@ -999,8 +1053,8 @@ async function scheduleTarget(env) {
     };
   }
   const [fixture, results] = await Promise.all([
-    readData(env, FIXTURE_PATH, []),
-    readData(env, RESULTS_PATH, []),
+    readPublicData(env, FIXTURE_PATH, []),
+    readPublicData(env, RESULTS_PATH, []),
   ]);
   const matches = [
     ...(Array.isArray(fixture.json) ? fixture.json : []),
@@ -1034,6 +1088,31 @@ async function readChangeBook(env) {
   return raw && typeof raw === "object" ? raw : {};
 }
 
+// Cada pareja guarda sus cambios en su propia clave: dos parejas que guardan a la vez
+// no se pisan. `horarios:changes` queda como lectura de lo guardado antes.
+const pairChangesKey = (id) => `horarios:chg:${id}`;
+
+async function readPairChanges(env, pairId, legacy) {
+  const own = await env.AUTH_KV.get(pairChangesKey(pairId), "json");
+  if (own && typeof own === "object") return own;
+  const book = legacy || (await readChangeBook(env));
+  return book[pairId] || {};
+}
+
+async function readChangesFor(env, pairIds) {
+  const [legacy, own] = await Promise.all([
+    readChangeBook(env),
+    Promise.all(pairIds.map((id) => env.AUTH_KV.get(pairChangesKey(id), "json"))),
+  ]);
+  await meterBump(env, { reads: pairIds.length + 1 });
+  const out = {};
+  pairIds.forEach((id, i) => {
+    const row = own[i];
+    out[id] = row && typeof row === "object" ? row : legacy[id] || {};
+  });
+  return out;
+}
+
 function freshScheduleCode(used) {
   for (let n = 0; n < 8; n++) {
     const bytes = new Uint8Array(8);
@@ -1064,11 +1143,6 @@ async function ensureScheduleCodes(env, pairIds) {
   }
   if (dirty) await env.AUTH_KV.put(SCHEDULE_KEYS, JSON.stringify(book));
   return book;
-}
-
-async function ensureScheduleCode(env, pairId) {
-  const book = await ensureScheduleCodes(env, [pairId]);
-  return book[pairId] || "";
 }
 
 async function pairByScheduleCode(env, rawCode) {
@@ -1119,7 +1193,7 @@ async function adminSchedule(env, requestedTemp = "") {
   const { json } = await readPairs(env);
   const pairs = (json || []).filter((p) => String(p.temp || "").toUpperCase() === temp && !isAbandonedPair(p) && p.p1 && p.p2);
   const known = archive ? await readKeyBook(env) : await ensureScheduleCodes(env, pairs.map((p) => p.id));
-  const changeBook = await readChangeBook(env);
+  const changeBook = await readChangesFor(env, pairs.map((p) => p.id));
   const rows = [];
   for (const pair of pairs) {
     const code = known[pair.id];
@@ -1149,18 +1223,16 @@ async function lookupSchedule(env, raw) {
   const { week } = target;
   const pair = await pairByScheduleCode(env, raw?.code);
   if (!pair) throw new Error("Esa clave no corresponde a ninguna pareja. Pedile la clave a la organización.");
-  const changeBook = await readChangeBook(env);
-  return schedulePairView(pair, changeBook[pair.id], week);
+  return schedulePairView(pair, await readPairChanges(env, pair.id), week);
 }
 
 async function writeScheduleChange(env, pair, week, days) {
-  const changeBook = await readChangeBook(env);
-  const next = { ...(changeBook[pair.id] || {}) };
+  const next = { ...(await readPairChanges(env, pair.id)) };
   if (daysEqual(pair.days, days)) delete next[week];
   else next[week] = daysSnapshot(days);
-  if (Object.keys(next).length) changeBook[pair.id] = next;
-  else delete changeBook[pair.id];
-  await env.AUTH_KV.put(SCHEDULE_CHANGES, JSON.stringify(changeBook));
+  // `{}` también se graba: así tapa lo que hubiera en el registro viejo.
+  await env.AUTH_KV.put(pairChangesKey(pair.id), JSON.stringify(next));
+  await meterBump(env, { reads: 2, writes: 1 });
   const saved = changedWeeks(pair.days, next);
   return { ok: true, week, changed: Boolean(saved[week]) };
 }
