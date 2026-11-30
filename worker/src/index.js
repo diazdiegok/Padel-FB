@@ -804,6 +804,7 @@ async function listPayments(env) {
     }
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
+  await rememberKvCount(env, "payments", Object.keys(out).length);
   return out;
 }
 
@@ -887,7 +888,9 @@ async function listAcademy(env) {
     }
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
-  return out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  await rememberKvCount(env, "academia", out.length);
+  return out;
 }
 
 async function deleteAcademy(env, id) {
@@ -906,6 +909,7 @@ async function listContacts(env) {
     for (const key of page.keys) out[key.name.slice("contact:".length)] = key.metadata || {};
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
+  await rememberKvCount(env, "contacts", Object.keys(out).length);
   return out;
 }
 
@@ -1490,18 +1494,54 @@ async function kvList(env, opts) {
   return page;
 }
 
-async function countKvPrefix(env, prefix) {
-  if (!env.AUTH_KV) return 0;
-  let n = 0;
-  let cursor;
-  for (let i = 0; i < 20; i++) {
-    const page = await kvList(env, { prefix, cursor, limit: 1000 });
-    n += (page.keys || []).length;
-    if (page.list_complete) break;
-    cursor = page.cursor;
-    if (!cursor) break;
+function finiteCount(n) {
+  const v = Number(n);
+  return Number.isFinite(v) && v >= 0 ? v : null;
+}
+
+function storedCountKpi(label, n, at, opened) {
+  if (n == null) return { label, value: "—", sub: `se cuenta al abrir ${opened}` };
+  const when = formatArClock(at);
+  return { label, value: String(n), sub: when ? `al abrir ${opened} · ${when}` : `al abrir ${opened}` };
+}
+
+/** Último conteo real, una clave por tipo. Lo escribe el listado que el admin pidió. */
+async function rememberKvCount(env, field, n) {
+  const count = finiteCount(n);
+  if (!env.AUTH_KV || count == null) return;
+  const key = `usage:kv-count:${field}`;
+  try {
+    const prev = await env.AUTH_KV.get(key, "json");
+    if (prev && finiteCount(prev.n) === count) {
+      await meterBump(env, { reads: 1 });
+      return;
+    }
+    await env.AUTH_KV.put(key, JSON.stringify({ n: count, at: new Date().toISOString() }));
+    await meterBump(env, { reads: 1, writes: 1 });
+  } catch {
+    /* el listado que pidió el admin ya está armado */
   }
-  return n;
+}
+
+async function readStoredKvCounts(env) {
+  const empty = { contacts: null, payments: null, academia: null };
+  if (!env.AUTH_KV) return empty;
+  const fields = ["contacts", "payments", "academia"];
+  const rows = await Promise.all(
+    fields.map(async (field) => {
+      try {
+        const raw = await env.AUTH_KV.get(`usage:kv-count:${field}`, "json");
+        return raw && typeof raw === "object" ? raw : null;
+      } catch {
+        return null;
+      }
+    })
+  );
+  const out = { ...empty };
+  fields.forEach((field, i) => {
+    out[field] = rows[i];
+  });
+  return out;
 }
 
 const VERCEL_DEPLOY_LIMIT_DAY = 100; // Hobby · ventana rodante 24 h
@@ -2075,7 +2115,7 @@ async function readUsage(env) {
   const alerts = [];
   const tips = [
     "Los % de Cloudflare son del plan Workers Free (orientativos): 1000 escrituras y 1000 listados KV por día.",
-    "Listados KV: el admin los usa para ver WhatsApp, comprobantes y la academia. Tope 1000 por día.",
+    "Un listado KV solo corre cuando hace falta ver los datos: al abrir Parejas, Academia o Fixture (teléfonos), o al tocar Actualizar lista. Este panel no lista claves para mostrar números.",
     "Cloudflare se reinicia a las 00:00 UTC (~21:00 Argentina).",
     "Escrituras KV: login, inscripción, comprobantes y visitas (flush cada ~5 min).",
     "Si Escrituras KV llega a ~100%, se cortan inscripción y publish hasta el reset.",
@@ -2094,32 +2134,20 @@ async function readUsage(env) {
     });
   }
 
-  let contacts = 0;
-  let payments = 0;
-  let acad = 0;
-  let listsBlocked = false;
+  let storedCounts = { contacts: null, payments: null, academia: null };
   try {
-    contacts = await countKvPrefix(env, "contact:");
-    payments = await countKvPrefix(env, "pay:");
-    acad = await countKvPrefix(env, "acad:");
-    await meterBump(env, { reads: 3 });
+    storedCounts = await readStoredKvCounts(env);
+    if (env.AUTH_KV) await meterBump(env, { reads: 3 });
   } catch (err) {
-    const msg = String(err?.message || err);
-    if (/list\(\) limit exceeded|KV list/i.test(msg)) {
-      listsBlocked = true;
-      alerts.push({
-        level: "critical",
-        title: "Cuota diaria de listados KV agotada",
-        body: "Hasta las 21:00 AR no se pueden listar contactos, comprobantes ni la academia. Lo que se inscribe igual se guarda; el WhatsApp y el comprobante aparecen después del reset.",
-      });
-    } else {
-      alerts.push({
-        level: "warn",
-        title: "No pude contar claves de almacenamiento",
-        body: msg,
-      });
-    }
+    alerts.push({
+      level: "warn",
+      title: "No pude leer el último conteo guardado",
+      body: String(err?.message || err),
+    });
   }
+  const contacts = finiteCount(storedCounts.contacts?.n);
+  const payments = finiteCount(storedCounts.payments?.n);
+  const acad = finiteCount(storedCounts.academia?.n);
 
   let kvWriteStatus = "OK";
   let writeOk = true;
@@ -2171,7 +2199,9 @@ async function readUsage(env) {
   const meter = await meterLoad(env, day);
   const writesUsed = writeOk ? meter.writes : KV_WRITE_LIMIT_DAY;
   const readsUsed = meter.reads;
-  const keysUsed = contacts + payments + acad;
+  const listsBlocked = meter.lists >= KV_LIST_LIMIT_DAY;
+  const keysKnown = contacts != null && payments != null && acad != null;
+  const keysUsed = keysKnown ? contacts + payments + acad : null;
   // Reset KV free: 00:00 UTC = 21:00 America/Buenos_Aires (sin DST).
   const now = new Date();
   const nextUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0));
@@ -2226,7 +2256,9 @@ async function readUsage(env) {
       renewsAt: resetsAtLocal,
       renewsAtMs: cfRenewMs,
     },
-    {
+  ];
+  if (keysKnown) {
+    meters.push({
       ...meterRow({
         id: "keys",
         label: "Almacenamiento (claves)",
@@ -2234,9 +2266,9 @@ async function readUsage(env) {
         limit: KV_KEYS_SOFT_LIMIT,
         unit: "keys",
       }),
-      renewsAt: "no renueva (acumulado)",
-    },
-  ];
+      renewsAt: "último conteo al abrir la sección",
+    });
+  }
 
   const writeMeter = meters.find((m) => m.id === "writes");
   if (writeOk && writeMeter.usedPct >= 70 && writeMeter.usedPct < 95) {
@@ -2250,6 +2282,21 @@ async function readUsage(env) {
       level: "critical",
       title: `Escrituras al ${writeMeter.usedPct}%`,
       body: `Queda muy poco (~${writeMeter.left} puts). Riesgo alto de corte antes del reset.`,
+    });
+  }
+
+  const listMeter = meters.find((m) => m.id === "lists");
+  if (listsBlocked) {
+    alerts.push({
+      level: "critical",
+      title: "Cuota diaria de listados KV agotada",
+      body: "Hasta las 21:00 AR no se pueden listar contactos, comprobantes ni la academia. Lo que se inscribe igual se guarda; el WhatsApp y el comprobante aparecen después del reset.",
+    });
+  } else if (listMeter.usedPct >= 70) {
+    alerts.push({
+      level: listMeter.usedPct >= 95 ? "critical" : "warn",
+      title: `Listados KV al ${listMeter.usedPct}%`,
+      body: `Usados ${listMeter.used} de ${listMeter.limit}. El listado corre al abrir Parejas, Academia o Fixture, o al tocar Actualizar lista.`,
     });
   }
 
@@ -2274,17 +2321,18 @@ async function readUsage(env) {
     id: "cloudflare",
     name: "Cloudflare",
     explain:
-      "Worker + KV: login, inscripción, comprobantes, visitas y listados. Si se agotan las escrituras o los listados, se corta esa parte hasta las 21:00 AR.",
+      "Worker + KV: login, inscripción, comprobantes, visitas y listados. Si se agotan las escrituras o los listados, se corta esa parte hasta las 21:00 AR. Este panel no lista claves: muestra el cupo del día y el último conteo guardado.",
     meters: cfMeters,
     kpis: [
       { label: "Quedan escrituras", value: String(writeMeter.left), sub: `${writeMeter.leftPct}% libre` },
       { label: "Estado escritura", value: kvWriteStatus, sub: writeOk ? "API operativa" : "corte de escritura" },
       { label: "Visitas hoy", value: String(visitsToday), sub: "tráfico web" },
-      { label: "Contactos", value: String(contacts), sub: "tel/mail en KV" },
-      { label: "Comprobantes", value: String(payments), sub: "pagos subidos en KV" },
+      storedCountKpi("Contactos", contacts, storedCounts.contacts?.at, "Parejas"),
+      storedCountKpi("Comprobantes", payments, storedCounts.payments?.at, "Parejas"),
+      storedCountKpi("Academia", acad, storedCounts.academia?.at, "Academia"),
     ],
     kpiNote:
-      "Contactos y comprobantes no tienen por qué coincidir: una pareja puede tener WhatsApp/mail y todavía no haber subido el pago (o al revés).",
+      "Contactos, comprobantes y academia no se listan para este panel. El número queda de la última vez que abriste esa sección o tocaste Actualizar lista. No tienen por qué coincidir entre sí.",
     alerts,
     tips,
     renewsAt: renewLabel(resetsAtLocal, cfRenewMs),
@@ -2367,12 +2415,13 @@ async function readUsage(env) {
       resetsAtUtc,
       resetsAtLocal,
     },
-    storage: { contacts, payments, academia: acad },
+    storage: { contacts, payments, academia: acad, counted: keysKnown },
     kpis: {
       visitsToday,
       kvWriteStatus,
       contacts,
       payments,
+      academia: acad,
       writesUsed,
       writesLeft: Math.max(0, KV_WRITE_LIMIT_DAY - writesUsed),
       writesUsedPct: writeMeter.usedPct,

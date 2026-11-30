@@ -182,8 +182,9 @@ function legacyAsCloudflare(data) {
     kpis: [
       { label: "Estado escritura", value: kpis.kvWriteStatus ?? "—", sub: kpis.writesLeftPct != null ? `${kpis.writesLeftPct}% libre` : "" },
       { label: "Visitas hoy", value: String(kpis.visitsToday ?? "—"), sub: "tráfico web" },
-      { label: "Contactos", value: String(kpis.contacts ?? "—"), sub: "tel/mail en KV" },
-      { label: "Comprobantes", value: String(kpis.payments ?? "—"), sub: "pagos subidos en KV" },
+      { label: "Contactos", value: kpis.contacts == null ? "—" : String(kpis.contacts), sub: "se cuenta al abrir Parejas" },
+      { label: "Comprobantes", value: kpis.payments == null ? "—" : String(kpis.payments), sub: "se cuenta al abrir Parejas" },
+      { label: "Academia", value: kpis.academia == null ? "—" : String(kpis.academia), sub: "se cuenta al abrir Academia" },
     ],
     alerts: data?.alerts || [],
     tips: data?.tips || [],
