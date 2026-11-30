@@ -3,7 +3,7 @@ import { normalizePlayoffs } from "../lib/playoff.js";
 
 const SITE_FIELDS = {
   sitio: ["whatsapp", "instagram", "city", "province", "ligaIntro", "showPlayoff", "sponsors", "sponsorsSpeed"],
-  temporadas: ["currentSeason", "seasons", "upcomingSeason", "seasonPhase", "seasonVenues"],
+  temporadas: ["currentSeason", "seasons", "upcomingSeason", "seasonPhase", "seasonVenues", "scheduleOpen"],
   academia: ["academia", "staff"],
   infantiles: ["kids"],
   sedes: ["venues", "moreVenues"],

@@ -31,26 +31,33 @@ assert.deepEqual(scheduleSeason({ currentSeason: "T5", seasonPhase: "live" }), {
   open: true,
   temp: "T5",
   label: "Temporada 5",
+  manual: null,
 });
 assert.deepEqual(scheduleSeason({ currentSeason: "t4", seasonPhase: "live" }), {
   open: true,
   temp: "T4",
   label: "Temporada 4",
+  manual: null,
 });
 assert.deepEqual(scheduleSeason({ currentSeason: "T5", seasonPhase: "soon" }), {
   open: false,
   temp: "T5",
   label: "Temporada 5",
+  manual: null,
 });
 assert.deepEqual(scheduleSeason({ currentSeason: "T5", seasonPhase: "done" }), {
   open: false,
   temp: "T5",
   label: "Temporada 5",
+  manual: null,
 });
+assert.equal(scheduleSeason({ currentSeason: "T5", seasonPhase: "live", scheduleOpen: false }).open, false);
+assert.equal(scheduleSeason({ currentSeason: "T5", seasonPhase: "soon", scheduleOpen: true }).open, true);
 assert.deepEqual(scheduleSeason({ currentSeason: "", seasonPhase: "live" }), {
   open: false,
   temp: "",
   label: "",
+  manual: null,
 });
 
 assert.equal(daysEqual(base, { Jueves: "19:00 - 22:00", Lunes: "19:00 - 22:00" }), true);

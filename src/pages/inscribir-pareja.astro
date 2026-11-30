@@ -274,7 +274,7 @@ const TO_HOURS = HOURS.slice(3);
     </form>
 
     <div class="empty insc-done" id="insc-closed" hidden={!closedAtBuild}>
-      <p><strong>Inscripción cerrada.</strong> <span id="insc-closed-text">Por ahora no se toman parejas nuevas. Consultá a la organización por WhatsApp.</span></p>
+      <p><strong>Inscripción cerrada.</strong></p>
       <a class="btn btn-ghost" href={`${base}liga/`}>Volver a Liga</a>
     </div>
 
@@ -338,10 +338,9 @@ const TO_HOURS = HOURS.slice(3);
       }
     }
 
-    function showClosed(text) {
+    function showClosed() {
       form.hidden = true;
       document.querySelector("#insc-closed").hidden = false;
-      if (text) document.querySelector("#insc-closed-text").textContent = text;
     }
 
     function repeatedText(same) {
@@ -456,7 +455,7 @@ const TO_HOURS = HOURS.slice(3);
             const el = document.querySelector("#insc-fee-new");
             if (el) el.textContent = `$${state.feeNew}`;
           }
-          if (!state.open) return showClosed(state.message);
+          if (!state.open) return showClosed();
           form.hidden = false;
           document.querySelector("#insc-closed").hidden = true;
           const tag = document.querySelector("#insc-deadline");
@@ -585,7 +584,7 @@ const TO_HOURS = HOURS.slice(3);
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          if (/cerrada|cerró/.test(data.message || "")) return showClosed(data.message);
+          if (/cerrada|cerró/.test(data.message || "")) return showClosed();
           throw new Error(data.message || "No se pudo completar la inscripción.");
         }
         form.hidden = true;
