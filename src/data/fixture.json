@@ -1377,13 +1377,14 @@
     "date": "",
     "temp": "T5",
     "cat": "C Femenino",
-    "time": "18:00 - 19:30",
-    "venue": "La manzana Padel",
+    "time": "22:00 - 23:30",
+    "venue": "Terrazas Padel",
     "court": "Cancha 2",
     "home": "Morena Jaureguiberry / Mariela Jaureguiberry",
     "away": "Rocio Feltes / Sofia Kamlopky",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 3",
