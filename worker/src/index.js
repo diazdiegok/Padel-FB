@@ -11,6 +11,7 @@ import {
   nextScheduleWeek,
   normalizeScheduleCode,
   scheduleCodeFromBytes,
+  scheduleSeason,
 } from "../../src/lib/horarios.js";
 import { weekNumber } from "../../src/lib/liga.js";
 import {
@@ -932,14 +933,11 @@ async function saveContacts(env, raw) {
   return { ok: true };
 }
 
-async function currentSeasonCode(env) {
-  const { json } = await readData(env, "src/data/site.json", {});
-  const temp = String(json?.currentSeason || "T5").trim().toUpperCase();
-  return /^T\d{1,3}$/.test(temp) ? temp : "T5";
-}
-
 async function scheduleTarget(env) {
-  const temp = await currentSeasonCode(env);
+  const { json } = await readData(env, "src/data/site.json", {});
+  const site = json && typeof json === "object" ? json : {};
+  const season = scheduleSeason(site);
+  if (!season.open) return { open: false, temp: season.temp, label: season.label, week: "" };
   const [fixture, results] = await Promise.all([
     readData(env, FIXTURE_PATH, []),
     readData(env, RESULTS_PATH, []),
@@ -948,7 +946,16 @@ async function scheduleTarget(env) {
     ...(Array.isArray(fixture.json) ? fixture.json : []),
     ...(Array.isArray(results.json) ? results.json : []),
   ];
-  return { temp, week: nextScheduleWeek(matches, temp) };
+  return {
+    open: true,
+    temp: season.temp,
+    label: season.label,
+    week: nextScheduleWeek(matches, season.temp),
+  };
+}
+
+function assertScheduleOpen(target) {
+  if (!target?.open) throw new Error("No hay temporada en juego.");
 }
 
 const SCHEDULE_KEYS = "horarios:keys";
@@ -1026,7 +1033,9 @@ function schedulePairView(pair, changes, week) {
 
 async function adminSchedule(env) {
   if (!env.AUTH_KV) throw new Error("Falta configurar el guardado de las claves.");
-  const { temp, week } = await scheduleTarget(env);
+  const target = await scheduleTarget(env);
+  if (!target.open) return { open: false, week: "", temp: target.temp, label: target.label, pairs: [] };
+  const { temp, week, label } = target;
   const { json } = await readPairs(env);
   const pairs = (json || []).filter((p) => String(p.temp || "").toUpperCase() === temp && !isAbandonedPair(p) && p.p1 && p.p2);
   const known = await ensureScheduleCodes(env, pairs.map((p) => p.id));
@@ -1050,12 +1059,14 @@ async function adminSchedule(env) {
       String(a.cat || "").localeCompare(String(b.cat || ""), "es") ||
       `${a.p1} ${a.p2}`.localeCompare(`${b.p1} ${b.p2}`, "es")
   );
-  return { week, temp, pairs: rows };
+  return { open: true, week, temp, label, pairs: rows };
 }
 
 async function lookupSchedule(env, raw) {
   if (!env.AUTH_KV) throw new Error("Ahora no se pueden modificar horarios. Avisá a la organización.");
-  const { week } = await scheduleTarget(env);
+  const target = await scheduleTarget(env);
+  assertScheduleOpen(target);
+  const { week } = target;
   const pair = await pairByScheduleCode(env, raw?.code);
   if (!pair) throw new Error("Esa clave no corresponde a ninguna pareja. Pedile la clave a la organización.");
   const changeBook = await readChangeBook(env);
@@ -1076,7 +1087,9 @@ async function writeScheduleChange(env, pair, week, days) {
 
 async function saveSchedule(env, raw) {
   if (!env.AUTH_KV) throw new Error("Ahora no se pueden modificar horarios. Avisá a la organización.");
-  const { week } = await scheduleTarget(env);
+  const target = await scheduleTarget(env);
+  assertScheduleOpen(target);
+  const { week } = target;
   const pair = await pairByScheduleCode(env, raw?.code);
   if (!pair) throw new Error("Esa clave no corresponde a ninguna pareja. Pedile la clave a la organización.");
   const days = cleanDays(raw?.days);
@@ -1087,6 +1100,7 @@ async function saveSchedule(env, raw) {
 
 async function adminSaveSchedule(env, raw) {
   if (!env.AUTH_KV) throw new Error("Falta configurar el guardado de los horarios.");
+  assertScheduleOpen(await scheduleTarget(env));
   const week = String(raw?.week || "").trim();
   if (!weekNumber(week)) throw new Error("Esa fecha no es válida.");
   const { json } = await readPairs(env);

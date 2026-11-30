@@ -5,12 +5,16 @@ import { site } from "../data/site";
 import fixtureJson from "../data/fixture.json";
 import resultsJson from "../data/results.json";
 import { DAYS } from "../lib/disponibilidad.js";
-import { nextScheduleWeek } from "../lib/horarios.js";
+import { nextScheduleWeek, scheduleSeason } from "../lib/horarios.js";
 
-const scheduleWeek = nextScheduleWeek(
-  [...(Array.isArray(fixtureJson) ? fixtureJson : []), ...(Array.isArray(resultsJson) ? resultsJson : [])],
-  site.currentSeason
-);
+const season = scheduleSeason(site);
+const scheduleWeek = season.open
+  ? nextScheduleWeek(
+      [...(Array.isArray(fixtureJson) ? fixtureJson : []), ...(Array.isArray(resultsJson) ? resultsJson : [])],
+      season.temp
+    )
+  : "";
+const closedLead = "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.";
 const apiUrl = String(site.apiUrl || "").replace(/\/$/, "");
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -26,15 +30,17 @@ const TO_HOURS = HOURS.slice(3);
   <div class="wrap">
     <header class="page-hero">
       <BackNav crumbs={[{ label: "Liga", href: "liga/" }]} />
-      <p class="kicker" id="hz-kicker">Modificación horarios</p>
-      <h1 id="hz-title">Horarios de la {scheduleWeek}</h1>
+      <p class="kicker" id="hz-kicker" data-open={season.open ? "1" : "0"}>Modificación horarios</p>
+      <p class="kicker" id="hz-season" hidden={!season.label}>{season.label}</p>
+      <h1 id="hz-title">{season.open ? `Horarios de la ${scheduleWeek}` : "Modificación horarios"}</h1>
       <p id="hz-lead">
-        Si esta semana no pueden jugar en el horario con el que se inscribieron, cámbienlo acá.
-        Si no cargan nada, se mantiene ese horario. Esto es solo para la {scheduleWeek}.
+        {season.open
+          ? `Si esta semana no pueden jugar en el horario con el que se inscribieron, cámbienlo acá. Si no cargan nada, se mantiene ese horario. Esto es solo para la ${scheduleWeek}.`
+          : closedLead}
       </p>
     </header>
 
-    <form class="form form-fecha" id="hz-gate" data-api={apiUrl} data-week={scheduleWeek} novalidate>
+    <form class="form form-fecha" id="hz-gate" data-api={apiUrl} data-week={scheduleWeek} hidden={!season.open} novalidate>
       <label>Clave de la pareja:
         <input
           id="hz-code"
@@ -47,7 +53,7 @@ const TO_HOURS = HOURS.slice(3);
           placeholder="Ej. K7MP2X9Q"
         />
       </label>
-      <p class="form-hint" id="hz-scope">La clave se la pasa la organización. Sirve solo para esta pareja y solo para la {scheduleWeek}.</p>
+      <p class="form-hint" id="hz-scope">{scheduleWeek ? `La clave se la pasa la organización. Sirve solo para esta pareja y solo para la ${scheduleWeek}.` : "La clave se la pasa la organización. Sirve solo para esta pareja."}</p>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" />
       <div class="insc-actions">
         <button class="btn btn-lime" type="submit" id="hz-enter">Entrar</button>
@@ -95,14 +101,40 @@ const TO_HOURS = HOURS.slice(3);
     const gate = document.querySelector("#hz-gate");
     const edit = document.querySelector("#hz-edit");
     const apiUrl = String(gate?.dataset.api || "").replace(/\/$/, "");
+    const closedLead = "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.";
     let week = gate?.dataset.week || "";
     let code = "";
+    let scheduleOpen = document.querySelector("#hz-kicker")?.dataset.open === "1";
 
     function setMsg(el, text, kind) {
       if (!el) return;
       el.textContent = text || "";
       el.className = "form-msg" + (kind ? " " + kind : "");
       el.hidden = !text;
+    }
+
+    function applyTarget(data) {
+      if (!data || typeof data.open !== "boolean") return;
+      const label = String(data.label || "").trim();
+      const seasonEl = document.querySelector("#hz-season");
+      if (seasonEl) {
+        seasonEl.textContent = label;
+        seasonEl.hidden = !label;
+      }
+      scheduleOpen = Boolean(data.open && data.week);
+      if (!scheduleOpen) {
+        const title = document.querySelector("#hz-title");
+        const lead = document.querySelector("#hz-lead");
+        if (title) title.textContent = "Modificación horarios";
+        if (lead) lead.textContent = closedLead;
+        if (gate) gate.hidden = true;
+        if (edit) edit.hidden = true;
+        code = "";
+        return;
+      }
+      paintWeek(data.week);
+      if (edit) edit.hidden = true;
+      if (gate) gate.hidden = false;
     }
 
     function paintWeek(next) {
@@ -168,7 +200,7 @@ const TO_HOURS = HOURS.slice(3);
       fetch(`${apiUrl}/horarios/week`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-          if (data?.week) paintWeek(data.week);
+          if (data) applyTarget(data);
         })
         .catch(() => {});
     }
@@ -177,7 +209,7 @@ const TO_HOURS = HOURS.slice(3);
       e.preventDefault();
       const typed = String(new FormData(gate).get("code") || "").trim();
       const website = String(new FormData(gate).get("website") || "");
-      if (website) return;
+      if (website || !scheduleOpen) return;
       if (!typed) {
         setMsg(document.querySelector("#hz-gate-msg"), "Ingresá la clave.", "err");
         return;
@@ -228,6 +260,7 @@ const TO_HOURS = HOURS.slice(3);
 
     edit?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!scheduleOpen) return;
       const days = readDays();
       const dayError = validateDays(days);
       const msg = document.querySelector("#hz-edit-msg");

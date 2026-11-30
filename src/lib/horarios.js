@@ -1,8 +1,19 @@
 import { DAYS } from "./disponibilidad.js";
-import { weekNumber } from "./liga.js";
+import { normalizeSeason, seasonLabel, weekNumber } from "./liga.js";
 
 /** Sin 0/O ni 1/I: se dicta por WhatsApp y no se confunde. */
 export const SCHEDULE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+/** Temporada del sistema. Horarios se puede usar solo si está marcada En juego. */
+export function scheduleSeason(site) {
+  const temp = normalizeSeason(site?.currentSeason);
+  const live = String(site?.seasonPhase || "").toLowerCase() === "live";
+  return {
+    open: Boolean(temp) && live,
+    temp,
+    label: temp ? seasonLabel(temp) : "",
+  };
+}
 
 /**
  * La fecha que se puede modificar: la que todavía no está en el fixture.

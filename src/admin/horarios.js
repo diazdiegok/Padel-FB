@@ -72,6 +72,8 @@ function readDays(root) {
 export function createHorarios(ctx, api) {
   let rows = [];
   let week = "";
+  let scheduleOpen = false;
+  let seasonLabelText = "";
   let selected = "usuarios";
   let term = "";
   let openId = "";
@@ -102,8 +104,10 @@ export function createHorarios(ctx, api) {
 
   async function load() {
     const data = await api.worker("/horarios");
-    week = String(data.week || "");
-    rows = Array.isArray(data.pairs) ? data.pairs : [];
+    scheduleOpen = Boolean(data.open);
+    seasonLabelText = String(data.label || "");
+    week = scheduleOpen ? String(data.week || "") : "";
+    rows = scheduleOpen && Array.isArray(data.pairs) ? data.pairs : [];
     const names = ["usuarios", ...weekList()];
     if (!names.includes(selected)) selected = "usuarios";
     const map = {};
@@ -147,8 +151,27 @@ export function createHorarios(ctx, api) {
   }
 
   function render() {
-    renderWeeks();
     const list = $("hz-list");
+    const seasonTag = $("hz-season");
+    const tools = document.querySelector(".hz-tools");
+    const weeks = $("hz-weeks");
+    if (seasonTag) {
+      seasonTag.textContent = seasonLabelText;
+      seasonTag.hidden = !seasonLabelText;
+    }
+    if (!scheduleOpen) {
+      if (weeks) weeks.innerHTML = "";
+      if (tools) tools.hidden = true;
+      const count = $("hz-count");
+      if (count) count.textContent = "";
+      const focus = $("hz-focus");
+      if (focus) focus.textContent = "No hay temporada en juego. Cuando la marques En juego y publiques, acá vuelven las claves y los cambios.";
+      if (list) list.innerHTML = "";
+      paintNav();
+      return;
+    }
+    if (tools) tools.hidden = false;
+    renderWeeks();
     if (!list) return;
     const onUsers = selected === "usuarios";
     const target = editWeek();
@@ -228,6 +251,7 @@ export function createHorarios(ctx, api) {
   }
 
   async function save(id, days, { revert = false } = {}) {
+    if (!scheduleOpen) return;
     const row = rows.find((item) => item.id === id);
     const target = editWeek();
     if (!row || !target) return;
