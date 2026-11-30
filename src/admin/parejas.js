@@ -27,7 +27,7 @@ import {
   removePairsFromRanking,
   syncRankingToSeasonPairs,
 } from "../lib/scoring.js";
-import { seasonLabel } from "../lib/liga.js";
+import { listSeasons, normalizeSeason, seasonLabel } from "../lib/liga.js";
 import { downloadCsv } from "./csv.js";
 import { $, confirmModal, escAttr as esc, setBusy, setMsg, toast } from "./ui.js";
 import { waIconHtml } from "./whatsapp.js";
@@ -155,17 +155,31 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
   const contactsDirty = new Set();
   let loaded = false;
   let closeTimer = 0;
+  let viewTemp = "";
   ctx.payments = ctx.payments || {};
 
-  const season = () => ctx.siteData.currentSeason || "T4";
+  const systemSeason = () => normalizeSeason(ctx.siteData.currentSeason) || "T4";
+  const season = () => viewTemp || systemSeason();
   const contact = (id) => ctx.contacts[id] || {};
   const payment = (id) => ctx.payments[id] || {};
+
+  function temps() {
+    const extra = [...(ctx.pairs || []).map((p) => p.temp), ...(ctx.rows || []).map((r) => r.temp)];
+    return listSeasons(ctx.siteData, extra).slice().reverse();
+  }
+
+  function activeCount(temp) {
+    const seasonCode = normalizeSeason(temp);
+    return (ctx.pairs || []).filter(
+      (p) => normalizeSeason(p.temp) === seasonCode && !isAbandonedPair(p) && p.p1 && p.p2
+    ).length;
+  }
 
   function seasonPairs() {
     const temp = season();
     return ctx.pairs
       .map((p, i) => ({ p, i }))
-      .filter(({ p }) => p.temp === temp && !isAbandonedPair(p));
+      .filter(({ p }) => normalizeSeason(p.temp) === temp && !isAbandonedPair(p));
   }
 
   function dupMap(list) {
@@ -342,7 +356,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     };
     rankingDiff().extra.forEach(push);
     ctx.pairs.forEach((p) => {
-      if (p.temp !== temp || !isAbandonedPair(p) || !p.p1 || !p.p2 || !p.cat) return;
+      if (normalizeSeason(p.temp) !== temp || !isAbandonedPair(p) || !p.p1 || !p.p2 || !p.cat) return;
       const name = `${p.p1} / ${p.p2}`;
       const idx = findPairIndex(ctx.rows || [], name, p.cat, temp);
       const rank = idx >= 0 ? ctx.rows[idx] : null;
@@ -399,12 +413,52 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     }
   }
 
-  function renderSeasonBadge() {
+  function renderHub() {
+    const root = $("pairs-boxes");
+    const detail = $("pairs-detail");
+    if (detail) detail.hidden = true;
+    const tlist = temps();
+    const current = systemSeason();
+    if (!root) return;
+    root.className = "res-boxes hub-like";
+    root.innerHTML = tlist
+      .map((temp) => {
+        const n = activeCount(temp);
+        const live = temp === current;
+        const line = n ? `${n} pareja${n === 1 ? "" : "s"}` : "Sin inscripciones guardadas";
+        return `<button class="res-box hub-season" type="button" data-pairs-open="${esc(temp)}">
+          <span class="kicker">Temporada${live ? " · En juego" : ""}</span>
+          <strong>${esc(seasonLabel(temp))}</strong>
+          <p>${esc(line)}</p>
+        </button>`;
+      })
+      .join("");
+  }
+
+  function renderSeasonHead() {
+    const root = $("pairs-boxes");
+    const detail = $("pairs-detail");
+    if (detail) detail.hidden = false;
     const temp = season();
-    const badge = $("pairs-season");
-    if (!badge) return;
-    badge.textContent = seasonLabel(temp);
-    badge.title = `Temporada del sistema (${temp}). Se cambia en Temporadas → Usar esta → Publicar.`;
+    const current = systemSeason();
+    const live = temp === current;
+    const n = seasonPairs().length;
+    const config = $("pairs-config");
+    if (config) config.hidden = !live;
+    const note = $("pairs-archive-note");
+    if (note) note.hidden = live;
+    const syncBtn = $("pairs-sync-fx");
+    if (syncBtn) syncBtn.hidden = !live;
+    if (!root) return;
+    root.className = "res-boxes stack";
+    root.innerHTML = `<article class="season-box open">
+      <div class="season-box-head">
+        <button class="season-back" type="button" data-pairs-back>← Temporadas</button>
+        <span class="kicker">Temporada${live ? " · En juego" : ""}</span>
+        <strong>${esc(seasonLabel(temp))}</strong>
+        <p>${n} pareja${n === 1 ? "" : "s"}</p>
+      </div>
+    </article>`;
   }
 
   function renderAbandonedList(q) {
@@ -452,8 +506,14 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
   }
 
   function render() {
+    const tlist = temps();
+    if (viewTemp && !tlist.includes(viewTemp)) viewTemp = "";
+    if (!viewTemp) {
+      renderHub();
+      return;
+    }
     const temp = season();
-    renderSeasonBadge();
+    renderSeasonHead();
     renderRankSync();
     const list = seasonPairs();
     const dupKeys = dupMap(list);
@@ -658,7 +718,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
 
   function exportCsv() {
     const temp = season();
-    const list = ctx.pairs.filter((p) => p.temp === temp && !isAbandonedPair(p));
+    const list = ctx.pairs.filter((p) => normalizeSeason(p.temp) === temp && !isAbandonedPair(p));
     if (!list.length) {
       toast("No hay parejas para exportar", "err");
       return;
@@ -689,7 +749,28 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     toast("Parejas exportadas", "ok");
   }
 
+  function resetFilters() {
+    filterCat = "";
+    filterOrigin = "";
+    filterPay = "";
+    term = "";
+    if ($("pairs-search")) $("pairs-search").value = "";
+  }
+
   function bind() {
+    $("pairs-boxes")?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-pairs-back]")) {
+        viewTemp = "";
+        resetFilters();
+        render();
+        return;
+      }
+      const open = e.target.closest("[data-pairs-open]");
+      if (!open) return;
+      viewTemp = open.dataset.pairsOpen || "";
+      resetFilters();
+      render();
+    });
     [
       "pairs-open",
       "pairs-deadline",
@@ -940,7 +1021,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         setMsg($("pairs-msg"), "Hay una pareja sin los dos integrantes. Completala o quitala.", "err");
         return;
       }
-      for (const p of ctx.pairs.filter((row) => row.temp === season() && !isAbandonedPair(row))) {
+      for (const p of ctx.pairs.filter((row) => !isAbandonedPair(row) && row.p1 && row.p2)) {
         const days = cleanDays(p.days || {});
         p.days = days;
         if (Object.keys(days).length) {
@@ -961,12 +1042,24 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
           days: cleanDays(p.days || {}),
           note: String(p.note || "").trim().slice(0, 500),
         }));
-        const seasonActive = next.filter((p) => p.temp === season() && !isAbandonedPair(p));
         const ranking = await api.readRemoteJson(RANK_PATH, []);
         const rankRows = Array.isArray(ranking) ? ranking : [];
         const history = [...(ctx.results || []), ...(ctx.fixture || [])];
-        const { removed: dropped, renamed } = syncRankingToSeasonPairs(rankRows, seasonActive, season(), history);
-        const toRanking = addPairsToRanking(rankRows, seasonActive);
+        const syncTemps = new Set([systemSeason()]);
+        for (const p of next) {
+          const code = normalizeSeason(p.temp);
+          if (code && code !== systemSeason() && !isAbandonedPair(p) && p.p1 && p.p2) syncTemps.add(code);
+        }
+        const dropped = [];
+        const renamed = [];
+        const toRanking = [];
+        for (const code of syncTemps) {
+          const seasonActive = next.filter((p) => normalizeSeason(p.temp) === code && !isAbandonedPair(p));
+          const synced = syncRankingToSeasonPairs(rankRows, seasonActive, code, history);
+          dropped.push(...synced.removed);
+          renamed.push(...synced.renamed);
+          toRanking.push(...addPairsToRanking(rankRows, seasonActive));
+        }
         const rankingChanged = dropped.length > 0 || toRanking.length > 0 || renamed.length > 0;
         const closing = config.open === false;
         const goLive = closing && String(ctx.siteData.seasonPhase || "").toLowerCase() === "soon";

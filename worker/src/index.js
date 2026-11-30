@@ -13,7 +13,7 @@ import {
   scheduleCodeFromBytes,
   scheduleSeason,
 } from "../../src/lib/horarios.js";
-import { weekNumber } from "../../src/lib/liga.js";
+import { normalizeSeason, seasonLabel, weekNumber } from "../../src/lib/liga.js";
 import {
   MAX_PAIR_MATCHES,
   PENDING_AWAY,
@@ -1051,16 +1051,31 @@ function schedulePairView(pair, changes, week) {
   };
 }
 
-async function adminSchedule(env) {
+async function adminSchedule(env, requestedTemp = "") {
   if (!env.AUTH_KV) throw new Error("Falta configurar el guardado de las claves.");
   const target = await scheduleTarget(env);
-  if (!target.open) {
-    return { open: false, week: "", temp: target.temp, label: target.label, message: target.message || "", pairs: [] };
+  const asked = normalizeSeason(requestedTemp);
+  const archive = Boolean(asked) && asked !== target.temp;
+  if (!archive && !target.open) {
+    return {
+      open: false,
+      archive: false,
+      week: "",
+      temp: target.temp,
+      label: target.label,
+      message: target.message || "",
+      pairs: [],
+    };
   }
-  const { temp, week, label } = target;
+  const temp = archive ? asked : target.temp;
+  if (!temp) {
+    return { open: false, archive: false, week: "", temp: "", label: "", message: target.message || "", pairs: [] };
+  }
+  const week = archive ? "" : target.week;
+  const label = archive ? seasonLabel(temp) : target.label;
   const { json } = await readPairs(env);
   const pairs = (json || []).filter((p) => String(p.temp || "").toUpperCase() === temp && !isAbandonedPair(p) && p.p1 && p.p2);
-  const known = await ensureScheduleCodes(env, pairs.map((p) => p.id));
+  const known = archive ? await readKeyBook(env) : await ensureScheduleCodes(env, pairs.map((p) => p.id));
   const changeBook = await readChangeBook(env);
   const rows = [];
   for (const pair of pairs) {
@@ -1081,7 +1096,7 @@ async function adminSchedule(env) {
       String(a.cat || "").localeCompare(String(b.cat || ""), "es") ||
       `${a.p1} ${a.p2}`.localeCompare(`${b.p1} ${b.p2}`, "es")
   );
-  return { open: true, week, temp, label, pairs: rows };
+  return { open: !archive, archive, week, temp, label, pairs: rows };
 }
 
 async function lookupSchedule(env, raw) {
@@ -3720,7 +3735,7 @@ export default {
 
       if (url.pathname === "/horarios" && request.method === "GET") {
         if (!(await validSession(request, env))) return response(request, env, { message: "Sesión vencida." }, 401);
-        return response(request, env, await adminSchedule(env));
+        return response(request, env, await adminSchedule(env, url.searchParams.get("temp") || ""));
       }
 
       if (url.pathname === "/horarios" && request.method === "POST") {

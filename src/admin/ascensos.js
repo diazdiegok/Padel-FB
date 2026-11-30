@@ -1,13 +1,39 @@
 import { ASCENSOS_PATH } from "./constants.js";
+import { ascensoSeason, listSeasons, seasonLabel } from "../lib/liga.js";
 import { $, confirmModal, escAttr, setBusy, setMsg, toast } from "./ui.js";
 
 export function createAscensos(ctx, api, shell) {
   const BASE = ctx.BASE;
   const uploadedPreviews = new Map();
+  let view = "";
 
   function list() {
     if (!Array.isArray(ctx.ascensos)) ctx.ascensos = [];
     return ctx.ascensos;
+  }
+
+  function seasonOf(item) {
+    return ascensoSeason(item);
+  }
+
+  function temps() {
+    return listSeasons(ctx.siteData, list().map(seasonOf)).slice().reverse();
+  }
+
+  function matchesView(item) {
+    const temp = seasonOf(item);
+    if (view === "*") return !temp;
+    return temp === view;
+  }
+
+  function visibleItems() {
+    return list()
+      .map((item, i) => ({ item, i }))
+      .filter(({ item }) => matchesView(item));
+  }
+
+  function looseCount() {
+    return list().filter((item) => !seasonOf(item)).length;
   }
 
   function assetUrl(path) {
@@ -82,13 +108,12 @@ export function createAscensos(ctx, api, shell) {
   }
 
   function targetForPaste() {
-    const rows = list();
     const focused = document.activeElement?.closest?.("[data-asc]");
     if (focused) {
-      const item = rows[Number(focused.dataset.asc)];
-      if (item) return item;
+      const item = list()[Number(focused.dataset.asc)];
+      if (item && matchesView(item)) return item;
     }
-    return rows.find((item) => !(item.image || item._file || item._preview)) || rows[0] || null;
+    return visibleItems().find(({ item }) => !(item.image || item._file || item._preview))?.item || null;
   }
 
   function readFromDom() {
@@ -106,25 +131,80 @@ export function createAscensos(ctx, api, shell) {
   function moveInList(index, dir) {
     const rows = list();
     const from = Number(index);
-    const to = from + Number(dir);
-    if (from < 0 || to < 0 || to >= rows.length) return;
-    const [item] = rows.splice(from, 1);
-    rows.splice(to, 0, item);
+    const item = rows[from];
+    if (!item) return;
+    const group = rows.map((it, i) => ({ it, i })).filter(({ it }) => seasonOf(it) === seasonOf(item));
+    const pos = group.findIndex(({ i }) => i === from);
+    const dest = group[pos + Number(dir)];
+    if (!dest) return;
+    [rows[from], rows[dest.i]] = [rows[dest.i], rows[from]];
+  }
+
+  function renderHub() {
+    const root = $("asc-boxes");
+    const detail = $("asc-detail");
+    if (detail) detail.hidden = true;
+    const current = String(ctx.siteData.currentSeason || "").toUpperCase();
+    const cards = temps().map((temp) => {
+      const n = list().filter((item) => seasonOf(item) === temp).length;
+      const live = temp === current;
+      const line = n ? `${n} foto${n === 1 ? "" : "s"}` : "Sin foto";
+      return `<button class="res-box hub-season" type="button" data-asc-open="${escAttr(temp)}">
+        <span class="kicker">Temporada${live ? " · En juego" : ""}</span>
+        <strong>${escAttr(seasonLabel(temp))}</strong>
+        <p>${escAttr(line)}</p>
+      </button>`;
+    });
+    const loose = looseCount();
+    if (loose) {
+      cards.push(`<button class="res-box hub-season" type="button" data-asc-open="*">
+        <span class="kicker">Sin temporada</span>
+        <strong>Otras</strong>
+        <p>${loose} foto${loose === 1 ? "" : "s"}</p>
+      </button>`);
+    }
+    if (!root) return;
+    root.className = "res-boxes hub-like";
+    root.innerHTML = cards.join("");
   }
 
   function render() {
-    const rows = list();
+    const seasons = temps();
+    if (view && view !== "*" && !seasons.includes(view)) view = "";
+    if (!view) {
+      renderHub();
+      return;
+    }
+    const root = $("asc-boxes");
+    const detail = $("asc-detail");
+    if (detail) detail.hidden = false;
+    const current = String(ctx.siteData.currentSeason || "").toUpperCase();
+    const rows = visibleItems();
+    if (root) {
+      const live = view !== "*" && view === current;
+      const title = view === "*" ? "Otras" : seasonLabel(view);
+      const kicker = view === "*" ? "Sin temporada" : `Temporada${live ? " · En juego" : ""}`;
+      root.className = "res-boxes stack";
+      root.innerHTML = `<article class="season-box open">
+        <div class="season-box-head">
+          <button class="season-back" type="button" data-asc-back>← Temporadas</button>
+          <span class="kicker">${escAttr(kicker)}</span>
+          <strong>${escAttr(title)}</strong>
+          <p>${rows.length} foto${rows.length === 1 ? "" : "s"}</p>
+        </div>
+      </article>`;
+    }
     const empty = $("asc-empty");
     if (empty) empty.hidden = rows.length > 0;
-    const root = $("asc-list");
-    if (!root) return;
-    root.innerHTML = rows
+    const listRoot = $("asc-list");
+    if (!listRoot) return;
+    listRoot.innerHTML = rows
       .map(
-        (item, i) => `<article class="cms-card" data-asc="${i}">
+        ({ item, i }, pos) => `<article class="cms-card" data-asc="${i}">
           <div class="cms-card-actions">
             <div class="cms-order">
-              <button class="btn cms-btn cms-btn-move" type="button" data-asc-move="${i}" data-dir="-1" aria-label="Subir" ${i === 0 ? "disabled" : ""}>↑ Subir</button>
-              <button class="btn cms-btn cms-btn-move" type="button" data-asc-move="${i}" data-dir="1" aria-label="Bajar" ${i >= rows.length - 1 ? "disabled" : ""}>↓ Bajar</button>
+              <button class="btn cms-btn cms-btn-move" type="button" data-asc-move="${i}" data-dir="-1" aria-label="Subir" ${pos === 0 ? "disabled" : ""}>↑ Subir</button>
+              <button class="btn cms-btn cms-btn-move" type="button" data-asc-move="${i}" data-dir="1" aria-label="Bajar" ${pos >= rows.length - 1 ? "disabled" : ""}>↓ Bajar</button>
             </div>
             <label class="btn btn-ghost cms-btn" style="cursor:pointer">Foto / Ctrl+V
               <input data-asc-photo type="file" accept="image/*" hidden />
@@ -163,17 +243,35 @@ export function createAscensos(ctx, api, shell) {
         id: String(item.id || `a${Date.now().toString(36)}`),
         title: String(item.title || "").trim().slice(0, 120),
         image: String(item.image || "").replace(/^\//, "").trim(),
+        ...(seasonOf(item) ? { temp: seasonOf(item) } : {}),
       }))
       .filter((item) => item.title && item.image);
   }
 
   function bind() {
+    $("asc-boxes")?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-asc-back]")) {
+        readFromDom();
+        view = "";
+        render();
+        return;
+      }
+      const open = e.target.closest("[data-asc-open]");
+      if (!open) return;
+      view = open.dataset.ascOpen || "";
+      render();
+      if (!visibleItems().length) $("asc-add")?.focus();
+    });
+
     $("asc-add")?.addEventListener("click", () => {
+      if (!view) return;
       readFromDom();
+      const temp = view === "*" ? "" : view;
       list().unshift({
         id: `a${Date.now().toString(36)}`,
-        title: "",
+        title: temp ? `Ascensos ${seasonLabel(temp)}` : "",
         image: "",
+        ...(temp ? { temp } : {}),
       });
       shell.markDirty("ascensos");
       render();
@@ -195,14 +293,20 @@ export function createAscensos(ctx, api, shell) {
     });
 
     document.addEventListener("paste", (e) => {
-      if (ctx.currentSection !== "ascensos") return;
+      if (ctx.currentSection !== "ascensos" || !view) return;
       const file = imageFromClipboard(e);
       if (!file) return;
       e.preventDefault();
       readFromDom();
       let item = targetForPaste();
       if (!item) {
-        item = { id: `a${Date.now().toString(36)}`, title: "", image: "" };
+        const temp = view === "*" ? "" : view;
+        item = {
+          id: `a${Date.now().toString(36)}`,
+          title: temp ? `Ascensos ${seasonLabel(temp)}` : "",
+          image: "",
+          ...(temp ? { temp } : {}),
+        };
         list().unshift(item);
       }
       if (attachPhoto(item, file)) {
