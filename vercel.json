@@ -4,6 +4,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "github": {
+    "silent": true
+  },
   "headers": [
     {
       "source": "/(.*)",
