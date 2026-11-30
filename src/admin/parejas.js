@@ -260,9 +260,14 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     ].join("");
   }
 
+  function inscriptionLocked() {
+    const phase = String(ctx.siteData.seasonPhase || "").toLowerCase();
+    return phase === "live" || phase === "done";
+  }
+
   function fillConfig() {
     const cfg = ctx.pairsConfig;
-    $("pairs-open").checked = cfg.open !== false;
+    $("pairs-open").checked = !inscriptionLocked() && cfg.open !== false;
     $("pairs-deadline").value = validDeadline(cfg.deadline);
     $("pairs-title").value = cfg.title || COPY.title;
     $("pairs-intro").value = cfg.intro || COPY.intro;
@@ -277,7 +282,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
   function readConfig() {
     const text = (id, max, fallback) => $(id).value.trim().slice(0, max) || fallback;
     return {
-      open: $("pairs-open").checked,
+      open: inscriptionLocked() ? false : $("pairs-open").checked,
       deadline: validDeadline($("pairs-deadline").value),
       title: text("pairs-title", 80, COPY.title),
       intro: text("pairs-intro", 400, COPY.intro),

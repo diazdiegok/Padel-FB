@@ -138,7 +138,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
           ? phase === "done"
             ? `<p class="muted">Finalizada. La inscripción de parejas y la modificación de horarios están cerradas. Si fue sin querer, volvé a En juego y publicá.</p>`
             : phase === "live"
-              ? `<p class="muted">En juego: se puede modificar el horario de la próxima fecha. Finalizar cierra eso y también la inscripción.</p>`
+              ? `<p class="muted">En juego: la inscripción de parejas queda cerrada y se puede modificar el horario de la próxima fecha.</p>`
               : `<p class="muted">Próximamente = Inscribite YA en el inicio. Pasá a En juego a mano o al cerrar la inscripción.</p>`
           : "";
         return `<article class="admin-result-card">
@@ -201,6 +201,16 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
         seasonVenues: { ...(remote.seasonVenues || {}), ...seasonVenues },
       };
       const files = [{ path: SITE_PATH, content: JSON.stringify(nextSite, null, 2) + "\n" }];
+      if (nextSite.seasonPhase === "live" || nextSite.seasonPhase === "done") {
+        const remoteConfig = await api.readRemoteJson(PAIRS_CONFIG_PATH, ctx.pairsConfig || {});
+        const nextConfig = {
+          ...(remoteConfig && typeof remoteConfig === "object" ? remoteConfig : {}),
+          open: false,
+        };
+        files.push({ path: PAIRS_CONFIG_PATH, content: JSON.stringify(nextConfig, null, 2) + "\n" });
+        ctx.pairsConfig = { ...(ctx.pairsConfig || {}), ...nextConfig, open: false };
+        closePairsLocal();
+      }
       if (currentSeason && currentSeason !== remote.currentSeason) {
         ctx.disp.temp = currentSeason;
         files.push({ path: DISP_PATH, content: JSON.stringify(ctx.disp, null, 2) + "\n" });
@@ -310,10 +320,11 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
 
   function setPhaseLocal(phase) {
     const next = normalizePhase(phase);
+    if (next === "live") closePairsLocal();
     applyLocal(
       { seasonPhase: next },
       next === "live"
-        ? `${seasonLabel(ctx.siteData.currentSeason)} marcada En juego. Tocá Publicar temporadas.`
+        ? `${seasonLabel(ctx.siteData.currentSeason)} marcada En juego. Al publicar se cierra la inscripción. La modificación de horarios queda abierta.`
         : `${seasonLabel(ctx.siteData.currentSeason)} marcada Próximamente. Tocá Publicar temporadas.`
     );
   }
@@ -355,7 +366,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
           title: phase === "live" ? "Pasar a En juego" : "Volver a Próximamente",
           body:
             phase === "live"
-              ? "El inicio deja Inscribite YA y muestra En juego (líderes cuando haya puntos). También pasa solo al cerrar la inscripción de parejas."
+              ? "El inicio muestra En juego. La inscripción de parejas se cierra al publicar. La modificación de horarios queda abierta."
               : "El inicio vuelve a Inscribite YA / Próximamente.",
           confirmLabel: phase === "live" ? "En juego" : "Próximamente",
         });

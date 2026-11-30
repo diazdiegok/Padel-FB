@@ -633,13 +633,14 @@ async function registrationState(env) {
   ]);
   const deadline = validDeadline(json.deadline);
   const copy = copyFields(json);
-  const finished = String(siteFile.json?.seasonPhase || "").toLowerCase() === "done";
-  if (finished || json.open === false || deadlinePassed(deadline)) {
+  const phase = String(siteFile.json?.seasonPhase || "").toLowerCase();
+  const closedBySeason = phase === "live" || phase === "done";
+  if (closedBySeason || json.open === false || deadlinePassed(deadline)) {
     return {
       open: false,
       deadline,
       ...copy,
-      message: finished ? "Inscripción cerrada." : `${closeStatus(false, deadline)}.`,
+      message: closedBySeason ? "Inscripción cerrada." : `${closeStatus(false, deadline)}.`,
     };
   }
   return { open: true, deadline, ...copy };
