@@ -1223,23 +1223,5 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     return true;
   }
 
-  async function pullExtras() {
-    if (ctx.dirty.has("parejas")) return false;
-    const [remoteContacts, remotePayments] = await Promise.all([
-      api.worker("/pairs/contacts"),
-      api.worker("/pairs/payments"),
-    ]);
-    if (ctx.dirty.has("parejas")) return false;
-    const nextContacts = remoteContacts && typeof remoteContacts === "object" ? remoteContacts : {};
-    const nextPayments = remotePayments && typeof remotePayments === "object" ? remotePayments : {};
-    if (JSON.stringify(ctx.contacts) === JSON.stringify(nextContacts) && JSON.stringify(ctx.payments) === JSON.stringify(nextPayments)) {
-      return false;
-    }
-    const local = Object.fromEntries([...contactsDirty].map((id) => [id, ctx.contacts[id]]));
-    ctx.contacts = { ...nextContacts, ...local };
-    ctx.payments = nextPayments;
-    return true;
-  }
-
-  return { bind, render: () => (fillConfig(), render()), reload, adoptRemote, pullExtras };
+  return { bind, render: () => (fillConfig(), render()), reload, adoptRemote };
 }

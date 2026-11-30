@@ -3587,14 +3587,6 @@ export default {
         return response(request, env, { ok: true });
       }
 
-      // Compat: ya no valida la clave (evita oráculo). Solo rate-limit + ok.
-      if (url.pathname === "/auth/password" && request.method === "POST") {
-        if (!(await allowed(env.LOGIN_LIMITER, request, "login"))) {
-          return response(request, env, { message: "Demasiados intentos. Esperá un minuto y probá de nuevo." }, 429);
-        }
-        return response(request, env, { ok: true });
-      }
-
       if (url.pathname === "/admin/live" && request.method === "GET") {
         if (!(await validSession(request, env))) return response(request, env, { message: "Sesión vencida." }, 401);
         try {
