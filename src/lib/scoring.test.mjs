@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { addPairsToRanking, syncRankingToSeasonPairs } from "./scoring.js";
+import { addPairsToRanking, applyFixtureResults, movePairCategory, syncRankingToSeasonPairs } from "./scoring.js";
 
 {
   const rows = [
@@ -205,6 +205,35 @@ import { addPairsToRanking, syncRankingToSeasonPairs } from "./scoring.js";
   assert.equal(pending[0].recoverFrom, "Fecha 1", "W.O. va a Recuperan, no a Pendientes");
   assert.equal(pending[0].reason, "No se presentó (W.O.).");
   console.log("ok: W.O. suma 3 pts y PJ solo al ganador; ausente a Recuperan");
+}
+
+{
+  // Baja de categoría: se lleva pts, PJ y dif; un resultado viejo editado ajusta esa fila.
+  const rows = [
+    { name: "Ana Uno / Bea Dos", cat: "A Femenino", pts: 6, pj: 2, dif: 3, pos: 1, temp: "T5" },
+    { name: "Caro Tres / Dani Cuatro", cat: "A Femenino", pts: 0, pj: 2, dif: -3, pos: 2, temp: "T5" },
+    { name: "Eva Cinco / Flor Seis", cat: "B Femenino", pts: 3, pj: 1, dif: 1, pos: 1, temp: "T5" },
+  ];
+  const pair = { p1: "Ana Uno", p2: "Bea Dos", cat: "B Femenino", temp: "T5" };
+  assert.equal(movePairCategory(rows, pair, "A Femenino"), "moved");
+  assert.equal(rows.length, 3);
+  const ana = rows.find((r) => r.name === "Ana Uno / Bea Dos");
+  assert.deepEqual([ana.cat, ana.pts, ana.pj, ana.dif, ana.pos], ["B Femenino", 6, 2, 3, 1]);
+  assert.equal(rows.find((r) => r.name === "Eva Cinco / Flor Seis").pos, 2);
+  assert.equal(rows.find((r) => r.name === "Caro Tres / Dani Cuatro").pos, 1);
+
+  const old = {
+    week: "Fecha 1", temp: "T5", cat: "A Femenino",
+    home: "Ana Uno / Bea Dos", away: "Caro Tres / Dani Cuatro",
+    result: "", appliedResult: "6/3 6/4",
+  };
+  const report = applyFixtureResults(rows, [old]);
+  assert.deepEqual(report.created, []);
+  assert.equal(rows.length, 3, "no crea una fila nueva en la categoría vieja");
+  assert.equal(ana.pts, 3);
+  assert.equal(ana.pj, 1);
+  assert.equal(movePairCategory(rows, { ...pair, cat: "B Femenino" }, "B Femenino"), "");
+  console.log("ok: cambio de categoría lleva pts/PJ/dif y respeta resultados viejos");
 }
 
 console.log("scoring.test.mjs passed");

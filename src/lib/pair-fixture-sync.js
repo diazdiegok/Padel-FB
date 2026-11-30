@@ -151,7 +151,8 @@ function isPastWeek(week, liveWeek) {
  * - Pareja con partidos jugados: la fecha en curso y las siguientes, sin resultado, se
  *   desarman y el rival queda pendiente. Ella no queda pendiente ni vuelve a entrar.
  * - Fechas anteriores de una pareja que ya jugó, y cualquier partido con resultado, se conservan.
- * - Cambio de categoría: ambas puntas del partido pasan a pendiente en su cat actual.
+ * - Cambio de categoría: un partido con resultado queda como está; sin resultado, ambas puntas
+ *   pasan a pendiente en su cat actual.
  * - Pareja nueva: entra como pendiente en `liveWeek` (si se indica).
  */
 export function syncFixtureWithPairs({ matches = [], pairs = [], temp = "", liveWeek = "", historyWeek = "" } = {}) {
@@ -252,6 +253,12 @@ export function syncFixtureWithPairs({ matches = [], pairs = [], temp = "", live
         away: pairLabel(awayEntry),
         cat: homeCat || awayCat || m.cat,
       });
+      continue;
+    }
+
+    // Cambio de categoría: lo que ya se jugó queda como está, en la categoría en que se jugó.
+    if (catChanged && homeOk && awayOk && hasResult(m)) {
+      out.push(m);
       continue;
     }
 

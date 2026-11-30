@@ -213,6 +213,39 @@ export function removePairsFromRanking(rows, pairs) {
   return removed;
 }
 
+/**
+ * Cambio de categoría: la fila pasa a `nextCat` con sus pts, PJ y dif. Si no tenía fila,
+ * se crea con 0. Devuelve "moved", "added" o "" (sin cambios).
+ */
+export function movePairCategory(rows, pair, prevCat) {
+  const temp = String(pair?.temp || "").toUpperCase();
+  const nextCat = pair?.cat;
+  if (!pair?.p1 || !pair?.p2 || !nextCat || !temp || !prevCat || prevCat === nextCat) return "";
+  const name = `${pair.p1} / ${pair.p2}`;
+  const from = findPairIndex(rows, name, prevCat, temp);
+  if (from < 0) return addPairsToRanking(rows, [pair]).length ? "added" : "";
+  const already = findPairIndex(rows, name, nextCat, temp);
+  if (already >= 0) {
+    const row = rows[already];
+    applySide(row, Number(rows[from].pts) || 0, Number(rows[from].dif) || 0, 1, Number(rows[from].pj) || 0);
+    rows.splice(from, 1);
+  } else {
+    rows[from].cat = nextCat;
+  }
+  recomputePositions(rows);
+  return "moved";
+}
+
+/** Fila de la pareja en `cat`; si cambió de categoría en la temporada, la de su categoría actual. */
+function pairRowIndex(rows, name, cat, temp) {
+  const i = findPairIndex(rows, name, cat, temp);
+  if (i >= 0) return i;
+  const season = String(temp || "").toUpperCase();
+  const others = [...new Set(rows.filter((r) => String(r.temp).toUpperCase() === season && r.cat !== cat).map((r) => r.cat))];
+  const hits = others.map((c) => findPairIndex(rows, name, c, temp)).filter((idx) => idx >= 0);
+  return hits.length === 1 ? hits[0] : -1;
+}
+
 /** Mejor inscripción vigente que matchee una fila del ranking (misma cat). */
 function bestSeasonPairForRow(row, seasonPairs) {
   let best = null;
@@ -298,7 +331,7 @@ export function syncRankingToSeasonPairs(rows, pairs, temp, matches = []) {
 }
 
 function ensurePair(rows, name, cat, temp) {
-  const i = findPairIndex(rows, name, cat, temp);
+  const i = pairRowIndex(rows, name, cat, temp);
   if (i >= 0) return i;
   rows.push({
     name,
@@ -409,8 +442,8 @@ export function applyFixtureResults(ranking, matches) {
 
     const cat = match.cat;
     const temp = match.temp;
-    const homeBefore = findPairIndex(ranking, match.home, cat, temp);
-    const awayBefore = findPairIndex(ranking, match.away, cat, temp);
+    const homeBefore = pairRowIndex(ranking, match.home, cat, temp);
+    const awayBefore = pairRowIndex(ranking, match.away, cat, temp);
     const homeIdx = ensurePair(ranking, match.home, cat, temp);
     const awayIdx = ensurePair(ranking, match.away, cat, temp);
     if (homeBefore < 0) created.push(match.home);
