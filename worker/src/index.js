@@ -627,15 +627,19 @@ function copyFields(json) {
 }
 
 async function registrationState(env) {
-  const { json } = await readData(env, PAIRS_CONFIG_PATH, {});
+  const [{ json }, siteFile] = await Promise.all([
+    readData(env, PAIRS_CONFIG_PATH, {}),
+    readData(env, "src/data/site.json", {}),
+  ]);
   const deadline = validDeadline(json.deadline);
   const copy = copyFields(json);
-  if (json.open === false || deadlinePassed(deadline)) {
+  const finished = String(siteFile.json?.seasonPhase || "").toLowerCase() === "done";
+  if (finished || json.open === false || deadlinePassed(deadline)) {
     return {
       open: false,
       deadline,
       ...copy,
-      message: `${closeStatus(false, deadline)}.`,
+      message: finished ? "Inscripción cerrada." : `${closeStatus(false, deadline)}.`,
     };
   }
   return { open: true, deadline, ...copy };

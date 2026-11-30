@@ -22,8 +22,10 @@ const phase = String(site.seasonPhase || "").toLowerCase();
 const hasLiveFixture = (Array.isArray(fixtureJson) ? fixtureJson : []).some(
   (m) => String(m.temp || "").toUpperCase() === String(current).toUpperCase() && m.home && m.away
 );
-const seasonStarted =
+const seasonFinished = phase === "done";
+const seasonPlayed =
   phase === "live" ||
+  seasonFinished ||
   (phase !== "soon" &&
     (live.some((p) => Number(p.pts) > 0 || Number(p.pj) > 0) || hasLiveFixture));
 const cats = sortCats(live.map((p) => p.cat));
@@ -40,12 +42,12 @@ const champions = currentPlayoff
 const playoffDone = Boolean(currentPlayoff && champions.length > 0 && champions.length === currentPlayoff.categories.length);
 const boardRows = playoffDone
   ? champions.map((c) => ({ name: c.champion, cat: c.cat }))
-  : seasonStarted
+  : seasonPlayed
     ? leaders.map((p) => ({ name: p.name, cat: `${p.cat} · ${p.pts} pts`, pts: p.pts, pos: p.pos }))
     : [];
 const boardTitle = playoffDone
   ? `Campeones ${seasonLabel(current)}`
-  : seasonStarted
+  : seasonPlayed
     ? `Líderes ${seasonLabel(current)}`
     : seasonLabel(current);
 const sponsorsSpeed = (() => {
@@ -81,23 +83,25 @@ const seasonVenues = Object.fromEntries(
         </div>
         <div class="home-board">
           {upcoming && <p class="home-soon">Siguiente: {seasonLabel(upcoming)}</p>}
-          <aside class:list={["scoreboard", { "is-empty": boardRows.length === 0, "is-finished": playoffDone, "is-inscribe": !seasonStarted && !playoffDone }]}>
+          <aside class:list={["scoreboard", { "is-empty": boardRows.length === 0, "is-finished": playoffDone || seasonFinished, "is-inscribe": !seasonPlayed && !playoffDone }]}>
             <header>
-              {playoffDone || seasonStarted ? (
+              {playoffDone || (seasonPlayed && !seasonFinished) ? (
                 <span class="live">{boardTitle}</span>
               ) : (
                 <span>{boardTitle}</span>
               )}
               {playoffDone ? (
                 <span class="status-done">Finalizado</span>
-              ) : seasonStarted ? (
+              ) : seasonFinished ? (
+                <span class="status-done">Finalizada</span>
+              ) : seasonPlayed ? (
                 <span class="live">En juego</span>
               ) : (
                 <span class="status-soon">Próximamente</span>
               )}
             </header>
             {boardRows.length === 0 && (
-              seasonStarted ? (
+              seasonPlayed ? (
                 <p class="empty-season">La tabla de esta temporada todavía no está publicada.</p>
               ) : (
                 <p class="empty-season empty-season-cta">

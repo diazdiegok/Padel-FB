@@ -964,7 +964,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         const toRanking = addPairsToRanking(rankRows, seasonActive);
         const rankingChanged = dropped.length > 0 || toRanking.length > 0 || renamed.length > 0;
         const closing = config.open === false;
-        const goLive = closing && String(ctx.siteData.seasonPhase || "").toLowerCase() !== "live";
+        const goLive = closing && String(ctx.siteData.seasonPhase || "").toLowerCase() === "soon";
         const files = [
           { path: PAIRS_PATH, content: JSON.stringify(next, null, 2) + "\n" },
           { path: PAIRS_CONFIG_PATH, content: JSON.stringify(config, null, 2) + "\n" },

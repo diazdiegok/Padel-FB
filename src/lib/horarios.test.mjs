@@ -42,6 +42,11 @@ assert.deepEqual(scheduleSeason({ currentSeason: "T5", seasonPhase: "soon" }), {
   temp: "T5",
   label: "Temporada 5",
 });
+assert.deepEqual(scheduleSeason({ currentSeason: "T5", seasonPhase: "done" }), {
+  open: false,
+  temp: "T5",
+  label: "Temporada 5",
+});
 assert.deepEqual(scheduleSeason({ currentSeason: "", seasonPhase: "live" }), {
   open: false,
   temp: "",

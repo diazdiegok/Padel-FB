@@ -1,10 +1,13 @@
-import { SITE_PATH } from "./constants.js";
+import { PAIRS_CONFIG_PATH, SITE_PATH } from "./constants.js";
+import { closeStatus } from "../lib/cierre.js";
 import { DISP_PATH, isAbandonedPair } from "../lib/disponibilidad.js";
 import { listSeasons, nextSeason, normalizeSeason, seasonLabel } from "../lib/liga.js";
 import { $, confirmModal, escAttr, setBusy, setMsg, toast } from "./ui.js";
 
 function normalizePhase(value) {
-  return String(value || "").toLowerCase() === "live" ? "live" : "soon";
+  const phase = String(value || "").toLowerCase();
+  if (phase === "live" || phase === "done") return phase;
+  return "soon";
 }
 
 export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
@@ -128,12 +131,15 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
           ? `<div class="admin-season-actions">
             <button class="btn btn-ghost${phase === "soon" ? " on" : ""}" type="button" data-season-phase="soon">Próximamente</button>
             <button class="btn btn-ghost${phase === "live" ? " on" : ""}" type="button" data-season-phase="live">En juego</button>
+            <button class="btn btn-ghost${phase === "done" ? " on" : ""}" type="button" data-season-phase="done">Finalizar</button>
           </div>`
           : `<span class="admin-chip-done">Finalizada</span>`;
         const phaseHint = active
-          ? phase === "live"
-            ? `<p class="muted">En juego en el inicio. También se marca al cerrar la inscripción de parejas.</p>`
-            : `<p class="muted">Próximamente = Inscribite YA en el inicio. Pasá a En juego a mano o al cerrar la inscripción.</p>`
+          ? phase === "done"
+            ? `<p class="muted">Finalizada. La inscripción de parejas y la modificación de horarios están cerradas. Si fue sin querer, volvé a En juego y publicá.</p>`
+            : phase === "live"
+              ? `<p class="muted">En juego: se puede modificar el horario de la próxima fecha. Finalizar cierra eso y también la inscripción.</p>`
+              : `<p class="muted">Próximamente = Inscribite YA en el inicio. Pasá a En juego a mano o al cerrar la inscripción.</p>`
           : "";
         return `<article class="admin-result-card">
           <div class="admin-season-head">
@@ -228,6 +234,80 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
     );
   }
 
+  function closePairsLocal() {
+    ctx.pairsConfig = { ...(ctx.pairsConfig || {}), open: false };
+    const box = $("pairs-open");
+    if (box) box.checked = false;
+    const status = $("pairs-status");
+    if (status) {
+      status.textContent = closeStatus(false, ctx.pairsConfig.deadline);
+      status.className = "admin-status-pill closed";
+    }
+  }
+
+  async function finishSeason() {
+    const temp = normalizeSeason(ctx.siteData.currentSeason);
+    if (!temp || currentPhase() === "done") return;
+    const ok = await confirmModal({
+      title: `Finalizar ${seasonLabel(temp)}`,
+      body: "Se cierra la inscripción de parejas y la modificación de horarios. El inicio deja de decir En juego. Se publica ahora.",
+      confirmLabel: "Finalizar",
+    });
+    if (!ok) return;
+    const gate = api.usePublishToken();
+    if (!gate.ok) {
+      toast(gate.message, "err");
+      return;
+    }
+    const btn = document.querySelector('[data-season-phase="done"]');
+    setBusy(btn, true, "Finalizando…");
+    setMsg($("season-msg"), "Finalizando la temporada…");
+    try {
+      const [remoteSite, remoteConfig] = await Promise.all([
+        api.readRemoteJson(SITE_PATH, ctx.siteData),
+        api.readRemoteJson(PAIRS_CONFIG_PATH, ctx.pairsConfig || {}),
+      ]);
+      const nextSite = {
+        ...remoteSite,
+        seasons: Array.isArray(ctx.siteData.seasons) ? ctx.siteData.seasons : remoteSite.seasons,
+        currentSeason: ctx.siteData.currentSeason || remoteSite.currentSeason,
+        upcomingSeason: ctx.siteData.upcomingSeason || "",
+        seasonPhase: "done",
+        seasonVenues: { ...(remoteSite.seasonVenues || {}), ...readVenuesFromDom() },
+      };
+      const nextConfig = {
+        ...(remoteConfig && typeof remoteConfig === "object" ? remoteConfig : {}),
+        open: false,
+      };
+      await api.publishFiles(
+        [
+          { path: SITE_PATH, content: JSON.stringify(nextSite, null, 2) + "\n" },
+          { path: PAIRS_CONFIG_PATH, content: JSON.stringify(nextConfig, null, 2) + "\n" },
+        ],
+        "Finaliza la temporada: cierra inscripción y modificación de horarios."
+      );
+      Object.assign(ctx.siteData, nextSite);
+      ctx.pairsConfig = { ...(ctx.pairsConfig || {}), ...nextConfig, open: false };
+      closePairsLocal();
+      snapshot();
+      shell.clearDirty("temporadas");
+      onSeasonChanged?.();
+      render();
+      setMsg(
+        $("season-msg"),
+        `${seasonLabel(temp)} finalizada. Inscripción y modificación de horarios cerradas.`,
+        "ok"
+      );
+      toast("Temporada finalizada", "ok");
+    } catch (err) {
+      const text = api.publishError(err);
+      setMsg($("season-msg"), text, "err");
+      toast(text, "err");
+    } finally {
+      setBusy(btn, false);
+    }
+  }
+
   function setPhaseLocal(phase) {
     const next = normalizePhase(phase);
     applyLocal(
@@ -266,6 +346,10 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
       const phaseBtn = e.target.closest("[data-season-phase]");
       if (phaseBtn) {
         const phase = phaseBtn.dataset.seasonPhase;
+        if (phase === "done") {
+          await finishSeason();
+          return;
+        }
         if (phase === currentPhase()) return;
         const ok = await confirmModal({
           title: phase === "live" ? "Pasar a En juego" : "Volver a Próximamente",
