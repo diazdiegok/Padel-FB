@@ -1,7 +1,8 @@
+import { SITE_PATH } from "./constants.js";
 import { DAYS, validateDays } from "../lib/disponibilidad.js";
 import { daysEqual, effectiveDays } from "../lib/horarios.js";
 import { weekNumber } from "../lib/liga.js";
-import { $, escAttr as esc, setMsg, toast } from "./ui.js";
+import { $, confirmModal, escAttr as esc, setBusy, setMsg, toast } from "./ui.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const HOURS = [];
@@ -73,7 +74,9 @@ export function createHorarios(ctx, api) {
   let rows = [];
   let week = "";
   let scheduleOpen = false;
+  let closedNote = "";
   let seasonLabelText = "";
+  let painting = false;
   let selected = "usuarios";
   let term = "";
   let openId = "";
@@ -105,6 +108,7 @@ export function createHorarios(ctx, api) {
   async function load() {
     const data = await api.worker("/horarios");
     scheduleOpen = Boolean(data.open);
+    closedNote = scheduleOpen ? "" : String(data.message || "");
     seasonLabelText = String(data.label || "");
     week = scheduleOpen ? String(data.week || "") : "";
     rows = scheduleOpen && Array.isArray(data.pairs) ? data.pairs : [];
@@ -159,13 +163,21 @@ export function createHorarios(ctx, api) {
       seasonTag.textContent = seasonLabelText;
       seasonTag.hidden = !seasonLabelText;
     }
+    const openBox = $("hz-open");
+    if (openBox) {
+      painting = true;
+      openBox.checked = scheduleOpen;
+      painting = false;
+    }
     if (!scheduleOpen) {
       if (weeks) weeks.innerHTML = "";
       if (tools) tools.hidden = true;
       const count = $("hz-count");
       if (count) count.textContent = "";
       const focus = $("hz-focus");
-      if (focus) focus.textContent = "No hay temporada en juego. Cuando la marques En juego y publiques, acá vuelven las claves y los cambios.";
+      if (focus) {
+        focus.textContent = closedNote || "No hay temporada en juego. Cuando la marques En juego y publiques, acá vuelven las claves y los cambios.";
+      }
       if (list) list.innerHTML = "";
       paintNav();
       return;
@@ -271,8 +283,59 @@ export function createHorarios(ctx, api) {
     toast(same ? `${target} volvió a la inscripción` : `Horario de ${target} guardado`, "ok");
   }
 
+  async function setManualOpen(open) {
+    const box = $("hz-open");
+    const ok = await confirmModal({
+      title: open ? "Abrir modificación de horarios" : "Cerrar modificación de horarios",
+      body: open
+        ? "Las parejas van a poder cambiar el horario de la próxima fecha."
+        : "Las parejas no van a poder entrar a cambiar el horario. La temporada no cambia.",
+      confirmLabel: open ? "Abrir" : "Cerrar",
+    });
+    if (!ok) {
+      painting = true;
+      if (box) box.checked = scheduleOpen;
+      painting = false;
+      return;
+    }
+    const gate = api.usePublishToken();
+    if (!gate.ok) {
+      painting = true;
+      if (box) box.checked = scheduleOpen;
+      painting = false;
+      toast(gate.message, "err");
+      return;
+    }
+    setBusy(box, true);
+    setMsg($("hz-msg"), open ? "Abriendo…" : "Cerrando…", "");
+    try {
+      const remote = await api.readRemoteJson(SITE_PATH, ctx.siteData || {});
+      const nextSite = { ...(remote && typeof remote === "object" ? remote : {}), scheduleOpen: open };
+      await api.publishFiles(
+        [{ path: SITE_PATH, content: JSON.stringify(nextSite, null, 2) + "\n" }],
+        open ? "Abre la modificación de horarios." : "Cierra la modificación de horarios."
+      );
+      if (ctx.siteData) ctx.siteData.scheduleOpen = open;
+      await load();
+      setMsg($("hz-msg"), "", "");
+      toast(open ? "Modificación abierta" : "Modificación cerrada", "ok");
+    } catch (err) {
+      painting = true;
+      if (box) box.checked = scheduleOpen;
+      painting = false;
+      setMsg($("hz-msg"), err.message || "No pude guardar el check.", "err");
+    } finally {
+      setBusy(box, false);
+    }
+  }
+
   function bind() {
     paintNav();
+    $("hz-open")?.addEventListener("change", () => {
+      if (painting) return;
+      const want = Boolean($("hz-open")?.checked);
+      setManualOpen(want);
+    });
     $("hz-search")?.addEventListener("input", (e) => {
       term = e.target.value || "";
       render();

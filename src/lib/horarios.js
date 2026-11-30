@@ -4,14 +4,17 @@ import { normalizeSeason, seasonLabel, weekNumber } from "./liga.js";
 /** Sin 0/O ni 1/I: se dicta por WhatsApp y no se confunde. */
 export const SCHEDULE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-/** Temporada del sistema. Horarios se puede usar solo si está En juego. Próximamente y Finalizada lo cierran. */
+/** Temporada del sistema. En juego abre horarios; el check del admin puede abrirlo o cerrarlo a mano. */
 export function scheduleSeason(site) {
   const temp = normalizeSeason(site?.currentSeason);
   const live = String(site?.seasonPhase || "").toLowerCase() === "live";
+  const hasManual = site && typeof site.scheduleOpen === "boolean";
+  const open = Boolean(temp) && (hasManual ? site.scheduleOpen : live);
   return {
-    open: Boolean(temp) && live,
+    open,
     temp,
     label: temp ? seasonLabel(temp) : "",
+    manual: hasManual ? Boolean(site.scheduleOpen) : null,
   };
 }
 

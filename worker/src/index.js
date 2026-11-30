@@ -942,7 +942,19 @@ async function scheduleTarget(env) {
   const { json } = await readData(env, "src/data/site.json", {});
   const site = json && typeof json === "object" ? json : {};
   const season = scheduleSeason(site);
-  if (!season.open) return { open: false, temp: season.temp, label: season.label, week: "" };
+  if (!season.open) {
+    return {
+      open: false,
+      temp: season.temp,
+      label: season.label,
+      week: "",
+      manual: season.manual,
+      message:
+        season.manual === false
+          ? "La modificación de horarios está cerrada."
+          : "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.",
+    };
+  }
   const [fixture, results] = await Promise.all([
     readData(env, FIXTURE_PATH, []),
     readData(env, RESULTS_PATH, []),
@@ -956,11 +968,14 @@ async function scheduleTarget(env) {
     temp: season.temp,
     label: season.label,
     week: nextScheduleWeek(matches, season.temp),
+    manual: season.manual,
   };
 }
 
 function assertScheduleOpen(target) {
-  if (!target?.open) throw new Error("No hay temporada en juego.");
+  if (!target?.open) {
+    throw new Error(target?.message || "La modificación de horarios está cerrada.");
+  }
 }
 
 const SCHEDULE_KEYS = "horarios:keys";
@@ -1039,7 +1054,9 @@ function schedulePairView(pair, changes, week) {
 async function adminSchedule(env) {
   if (!env.AUTH_KV) throw new Error("Falta configurar el guardado de las claves.");
   const target = await scheduleTarget(env);
-  if (!target.open) return { open: false, week: "", temp: target.temp, label: target.label, pairs: [] };
+  if (!target.open) {
+    return { open: false, week: "", temp: target.temp, label: target.label, message: target.message || "", pairs: [] };
+  }
   const { temp, week, label } = target;
   const { json } = await readPairs(env);
   const pairs = (json || []).filter((p) => String(p.temp || "").toUpperCase() === temp && !isAbandonedPair(p) && p.p1 && p.p2);

@@ -200,6 +200,9 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
         seasonPhase: currentPhase(),
         seasonVenues: { ...(remote.seasonVenues || {}), ...seasonVenues },
       };
+      if (String(remote.seasonPhase || "").toLowerCase() !== nextSite.seasonPhase) {
+        nextSite.scheduleOpen = nextSite.seasonPhase === "live";
+      }
       const files = [{ path: SITE_PATH, content: JSON.stringify(nextSite, null, 2) + "\n" }];
       if (nextSite.seasonPhase === "live" || nextSite.seasonPhase === "done") {
         const remoteConfig = await api.readRemoteJson(PAIRS_CONFIG_PATH, ctx.pairsConfig || {});
@@ -283,6 +286,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
         currentSeason: ctx.siteData.currentSeason || remoteSite.currentSeason,
         upcomingSeason: ctx.siteData.upcomingSeason || "",
         seasonPhase: "done",
+        scheduleOpen: false,
         seasonVenues: { ...(remoteSite.seasonVenues || {}), ...readVenuesFromDom() },
       };
       const nextConfig = {
