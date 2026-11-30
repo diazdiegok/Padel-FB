@@ -23,6 +23,7 @@ import { relabelPairsInMatches } from "../lib/pair-fixture-sync.js";
 import {
   addPairsToRanking,
   findPairIndex,
+  movePairCategory,
   pairsMatch,
   removePairsFromRanking,
   syncRankingToSeasonPairs,
@@ -944,11 +945,8 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         const nextCat = e.target.value.replace(/\s+/g, " ").trim();
         pair.cat = nextCat;
         if (prevCat && nextCat && prevCat !== nextCat && pair.p1 && pair.p2) {
-          // Sacamos la fila vieja (otra cat) y la reinsertamos en la nueva con 0 pts.
-          if (removePairsFromRanking(ctx.rows || [], [{ ...pair, cat: prevCat }]).length) {
-            shell.markDirty("ranking");
-          }
-          if (addPairsToRanking(ctx.rows || [], [pair]).length) {
+          // Se lleva pts, PJ y dif a la nueva. Lo jugado en `prevCat` queda en Resultados/Fixture.
+          if (movePairCategory(ctx.rows || [], { ...pair, temp: pair.temp || season() }, prevCat)) {
             shell.markDirty("ranking");
           }
           onRankingChanged?.();

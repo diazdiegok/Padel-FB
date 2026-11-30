@@ -68,6 +68,30 @@ const pairs = [
 }
 
 {
+  // Cambio de categoría con el partido ya jugado: queda como está, en la categoría vieja.
+  const played = {
+    week,
+    temp,
+    cat: "C Femenino",
+    day: "Lunes",
+    time: "19:30 - 21:00",
+    venue: "Open",
+    court: "1",
+    home: "Marien Robledo / Valeria Joubert",
+    away: "Milagros Solaro / Ana Paula Croce",
+    result: "6/3 6/4",
+    appliedResult: "6/3 6/4",
+  };
+  const moved = pairs.map((p) => (p.p1 === "Marien Robledo" ? { ...p, cat: "B Femenino" } : p));
+  const out = syncFixtureWithPairs({ matches: [played], pairs: moved, temp, liveWeek: week });
+  assert.equal(out.stats.pendingFromCatChange, 0);
+  const kept = out.matches.find((m) => m.venue === "Open");
+  assert.ok(kept);
+  assert.equal(kept.cat, "C Femenino");
+  assert.equal(kept.result, "6/3 6/4");
+}
+
+{
   const matches = [];
   const out = syncFixtureWithPairs({ matches, pairs, temp, liveWeek: week });
   assert.equal(out.stats.addedPending, 3);
