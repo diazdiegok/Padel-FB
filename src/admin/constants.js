@@ -61,7 +61,7 @@ export const SECTIONS = {
   temporadas: {
     group: "Liga",
     title: "Temporadas",
-    help: "Solo la temporada del sistema tiene Próximamente / En juego. Las anteriores quedan Finalizadas. Al cerrar inscripción pasa a En juego.",
+    help: "Próximamente abre la inscripción. En juego abre la modificación de horarios. Finalizar cierra las dos. Las temporadas anteriores quedan Finalizadas.",
   },
   ranking: { group: "Liga", title: "Ranking", help: "Entrá a la temporada, corregí a mano si hace falta y publicá. La tabla se arma con las parejas inscriptas y los resultados." },
   fixture: { group: "Liga", title: "Fixture", help: "Entrá a la fecha, leé el Google Sheet (pestaña Fecha N), configurá partidos/días por complejo y armá. Si no hay cancha, puede rearmar el rival. Las fechas anteriores quedan en Resultados." },
