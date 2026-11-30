@@ -11,6 +11,8 @@ const SITE_FIELDS = {
 };
 
 const POLL_MS = 4000;
+// Listar contactos, pagos o academia gasta el cupo diario de KV. No va en el refresco de 4 s.
+const EXTRAS_MS = 5 * 60 * 1000;
 
 function same(a, b) {
   return JSON.stringify(a) === JSON.stringify(b);
@@ -36,6 +38,8 @@ export function createLive(ctx, api, modules) {
   let timer = 0;
   let armed = false;
   let inflight = null;
+  let lastExtrasAt = Date.now();
+  let lastAcadAt = Date.now();
 
   function apply(files) {
     const jobs = [];
@@ -117,12 +121,23 @@ export function createLive(ctx, api, modules) {
         if ((ctx.liveEpoch || 0) !== epoch) return;
         sha = data.sha || sha;
       }
-      if (!editing(ctx, "parejas") && (await modules.parejas.pullExtras())) {
-        if ((ctx.liveEpoch || 0) === epoch && !editing(ctx, "parejas")) {
-          keepPlace(() => modules.parejas.render());
+      const now = Date.now();
+      if (
+        ctx.currentSection === "parejas" &&
+        !editing(ctx, "parejas") &&
+        now - lastExtrasAt >= EXTRAS_MS
+      ) {
+        lastExtrasAt = now;
+        if (await modules.parejas.pullExtras()) {
+          if ((ctx.liveEpoch || 0) === epoch && !editing(ctx, "parejas")) {
+            keepPlace(() => modules.parejas.render());
+          }
         }
       }
-      if (ctx.currentSection === "acadinsc") await modules.acadinsc.reload({ quiet: true });
+      if (ctx.currentSection === "acadinsc" && now - lastAcadAt >= EXTRAS_MS) {
+        lastAcadAt = now;
+        await modules.acadinsc.reload({ quiet: true });
+      }
       if (ctx.currentSection === "visitas") await modules.visitas.reload({ quiet: true });
     })().catch((err) => {
       if (/sesi[oó]n vencida|\b401\b/i.test(String(err?.message || err))) halt();
