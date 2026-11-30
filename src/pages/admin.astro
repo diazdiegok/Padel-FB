@@ -122,6 +122,13 @@ import "../styles/admin.css";
           </button>
         </div>
       </header>
+      <div class="admin-quota-warn" id="admin-quota-warn" role="status" hidden>
+        <p id="admin-quota-warn-text"></p>
+        <div class="admin-quota-warn-actions">
+          <button class="btn btn-ghost" type="button" data-nav="consumos">Ver consumos</button>
+          <button class="btn btn-ghost" type="button" id="admin-quota-warn-hide">Ocultar</button>
+        </div>
+      </div>
 
       <div class="admin-content">
         <!-- Inicio: hidden hasta que el JS elija sección (evita flash en F5). -->
