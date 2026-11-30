@@ -1,16 +1,9 @@
-import { HIDDEN_CATS } from "./constants.js";
+import { HIDDEN_CATS, SITE_FIELDS } from "./constants.js";
 import { normalizePlayoffs } from "../lib/playoff.js";
 
-const SITE_FIELDS = {
-  sitio: ["whatsapp", "instagram", "city", "province", "ligaIntro", "showPlayoff", "sponsors", "sponsorsSpeed"],
-  temporadas: ["currentSeason", "seasons", "upcomingSeason", "seasonPhase", "seasonVenues", "scheduleOpen"],
-  academia: ["academia", "staff"],
-  infantiles: ["kids"],
-  sedes: ["venues", "moreVenues"],
-  torneos: ["torneos"],
-};
-
 const POLL_MS = 4000;
+// Cada refresco de Visitas lee ~15 claves de KV.
+const VISITS_MS = 60 * 1000;
 // El refresco solo mira el repo. Listar KV queda para cuando se abre Parejas,
 // Academia o Fixture, o se toca Actualizar lista.
 
@@ -38,6 +31,7 @@ export function createLive(ctx, api, modules) {
   let timer = 0;
   let armed = false;
   let inflight = null;
+  let lastVisitsAt = Date.now();
 
   function apply(files) {
     const jobs = [];
@@ -119,7 +113,10 @@ export function createLive(ctx, api, modules) {
         if ((ctx.liveEpoch || 0) !== epoch) return;
         sha = data.sha || sha;
       }
-      if (ctx.currentSection === "visitas") await modules.visitas.reload({ quiet: true });
+      if (ctx.currentSection === "visitas" && Date.now() - lastVisitsAt >= VISITS_MS) {
+        lastVisitsAt = Date.now();
+        await modules.visitas.reload({ quiet: true });
+      }
     })().catch((err) => {
       if (/sesi[oó]n vencida|\b401\b/i.test(String(err?.message || err))) halt();
       throw err;

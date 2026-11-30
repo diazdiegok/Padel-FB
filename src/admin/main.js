@@ -106,7 +106,7 @@ export function bootAdmin({
       if (id === "parejas") {
         // reload() no pisa si sigue dirty: hay que liberarlo antes.
         ctx.dirty.delete("parejas");
-        await parejas?.reload?.({ quiet: true });
+        await parejas?.reload?.({ quiet: true, force: true });
         return;
       }
       if (id === "temporadas") {

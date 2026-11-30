@@ -39,6 +39,7 @@ const newId = () => `p${Date.now().toString(36)}${Math.random().toString(16).sli
 const cleanPhone = (v) => String(v || "").replace(/\D/g, "").slice(0, 15);
 
 const pad = (n) => String(n).padStart(2, "0");
+const EXTRAS_REUSE_MS = 5 * 60 * 1000;
 const HOURS = [];
 for (let m = 8 * 60; m <= 24 * 60; m += 30) HOURS.push(`${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`);
 const FROM_HOURS = HOURS.slice(0, -3);
@@ -154,6 +155,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
   const deleted = new Set();
   const contactsDirty = new Set();
   let loaded = false;
+  let extrasAt = 0;
   let closeTimer = 0;
   let viewTemp = "";
   ctx.payments = ctx.payments || {};
@@ -679,7 +681,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     }
   }
 
-  async function reload({ quiet = true } = {}) {
+  async function reload({ quiet = true, force = !quiet } = {}) {
     if (!ctx.token || ctx.dirty.has("parejas")) {
       render();
       return;
@@ -700,12 +702,14 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         ctx.rows = remoteRank.filter((r) => r && !HIDDEN_CATS.has(r.cat));
         onRankingChanged?.();
       }
-      await Promise.all([
-        loadContacts().catch((err) => setMsg($("pairs-msg"), `No pude leer los contactos: ${err.message}`, "err")),
-        loadPayments().catch(() => {
-          ctx.payments = {};
-        }),
-      ]);
+      // Cada lectura lista claves de KV (cupo diario): al reentrar se reusa la de hace poco.
+      if (force || Date.now() - extrasAt >= EXTRAS_REUSE_MS) {
+        const results = await Promise.allSettled([loadContacts(), loadPayments()]);
+        if (results[0].status === "rejected") {
+          setMsg($("pairs-msg"), `No pude leer los contactos: ${results[0].reason?.message || results[0].reason}`, "err");
+        }
+        if (results.every((r) => r.status === "fulfilled")) extrasAt = Date.now();
+      }
       loaded = true;
       fillConfig();
       render();
@@ -1033,7 +1037,24 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         }
       }
       const config = readConfig();
+      if (ctx.dirty.has("fixture")) {
+        const ok = await confirmModal({
+          title: "Hay un borrador de Fixture",
+          body: "Publicar parejas parte del fixture ya publicado y descarta el borrador de Fixture de este navegador. Si lo querés conservar, publicá Fixture primero.",
+          confirmLabel: "Publicar parejas igual",
+          danger: true,
+        });
+        if (!ok) return;
+      }
+      const before = {
+        pairs: ctx.pairs,
+        fixture: structuredClone(ctx.fixture || []),
+        fixturePublished: structuredClone(ctx.fixturePublished || []),
+        fixtureDirty: ctx.dirty.has("fixture"),
+        siteData: structuredClone(ctx.siteData || {}),
+      };
       setBusy($("pairs-publish"), true, "Publicando…");
+      let published = false;
       try {
         const remote = await api.readRemoteJson(PAIRS_PATH, []);
         const fresh = (Array.isArray(remote) ? remote : []).filter((p) => !knownIds.has(p.id) && !deleted.has(p.id));
@@ -1124,6 +1145,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
               ? "Actualiza parejas y alinea fixture/pendientes."
               : "Actualiza parejas inscriptas desde el admin."
         );
+        published = true;
         // El admin a veces tiene ranking viejo del build; alineamos al JSON remoto publicado.
         ctx.rows = rankRows.filter((r) => r && !HIDDEN_CATS.has(r.cat));
         if (rankingChanged) onRankingChanged?.();
@@ -1164,7 +1186,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
             ? " Fixture/pendientes alineados."
             : "";
         const draftNote = hadLocalFixtureDraft
-          ? " Había un borrador de fixture en este navegador: no se publicó (así no se pisan cambios hechos desde el celu u otro dispositivo). Si lo necesitás, publicá desde Fixture."
+          ? " El borrador de Fixture de este navegador se descartó; quedó el fixture publicado."
           : "";
         setMsg(
           $("pairs-msg"),
@@ -1173,6 +1195,13 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         );
         toast(goLive ? "Inscripción cerrada · En juego" : "Parejas publicadas", "ok");
       } catch (err) {
+        if (!published) {
+          ctx.pairs = before.pairs;
+          ctx.fixture = before.fixture;
+          ctx.fixturePublished = before.fixturePublished;
+          ctx.siteData = before.siteData;
+          if (before.fixtureDirty) shell.markDirty("fixture");
+        }
         const m = api.publishError(err);
         setMsg($("pairs-msg"), m, "err");
         toast(m, "err");
@@ -1198,23 +1227,5 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     return true;
   }
 
-  async function pullExtras() {
-    if (ctx.dirty.has("parejas")) return false;
-    const [remoteContacts, remotePayments] = await Promise.all([
-      api.worker("/pairs/contacts"),
-      api.worker("/pairs/payments"),
-    ]);
-    if (ctx.dirty.has("parejas")) return false;
-    const nextContacts = remoteContacts && typeof remoteContacts === "object" ? remoteContacts : {};
-    const nextPayments = remotePayments && typeof remotePayments === "object" ? remotePayments : {};
-    if (JSON.stringify(ctx.contacts) === JSON.stringify(nextContacts) && JSON.stringify(ctx.payments) === JSON.stringify(nextPayments)) {
-      return false;
-    }
-    const local = Object.fromEntries([...contactsDirty].map((id) => [id, ctx.contacts[id]]));
-    ctx.contacts = { ...nextContacts, ...local };
-    ctx.payments = nextPayments;
-    return true;
-  }
-
-  return { bind, render: () => (fillConfig(), render()), reload, adoptRemote, pullExtras };
+  return { bind, render: () => (fillConfig(), render()), reload, adoptRemote };
 }

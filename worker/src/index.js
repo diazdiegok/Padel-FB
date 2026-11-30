@@ -54,7 +54,7 @@ const LIVE_FILES = [
 ];
 
 const DATA_FILE = /^src\/data\/[a-z0-9_-]+\.json$/;
-const IMAGE_FILE = /^public\/images\/[a-z0-9_-]+\.(png|jpg|webp|gif)$/;
+const IMAGE_FILE = /^public\/images\/(sponsors\/)?[a-z0-9_-]+\.(png|jpg|webp|gif)$/;
 
 function siteOrigins(env) {
   return String(env.SITE_ORIGIN || "")
@@ -396,14 +396,26 @@ function adminRequest(env, path, method, rawBody) {
     if (!sha.test(body.tree || "") || parents.length !== 1 || !sha.test(parents[0])) return null;
     return { path, method, body: JSON.stringify({ message: String(body.message || ""), tree: body.tree, parents }) };
   }
+  // Fotos: el blob no toca main hasta que un árbol lo use en public/images/.
+  if (route === "git/blobs" && method === "POST") {
+    if (body.encoding !== "base64" || typeof body.content !== "string" || !body.content) return null;
+    return { path, method, body: JSON.stringify({ content: body.content, encoding: "base64" }) };
+  }
   if (route === "git/trees" && method === "POST") {
     const tree = Array.isArray(body.tree) ? body.tree : [];
-    const ok =
-      /^[0-9a-f]{40}$/.test(body.base_tree || "") &&
-      tree.length > 0 &&
-      tree.every((f) => writableFile(f.path) && f.mode === "100644" && f.type === "blob" && typeof f.content === "string");
+    const sha = /^[0-9a-f]{40}$/;
+    const entryOk = (f) =>
+      writableFile(f.path) &&
+      f.mode === "100644" &&
+      f.type === "blob" &&
+      (typeof f.content === "string" || (IMAGE_FILE.test(f.path) && sha.test(f.sha || "")));
+    const ok = sha.test(body.base_tree || "") && tree.length > 0 && tree.every(entryOk);
     if (!ok) return null;
-    const clean = tree.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content }));
+    const clean = tree.map((f) =>
+      typeof f.content === "string"
+        ? { path: f.path, mode: "100644", type: "blob", content: f.content }
+        : { path: f.path, mode: "100644", type: "blob", sha: f.sha }
+    );
     return { path, method, body: JSON.stringify({ base_tree: body.base_tree, tree: clean }) };
   }
   return null;
@@ -423,17 +435,41 @@ async function loginLock(env, request) {
   return left > 0 ? Math.ceil(left / 60) : null;
 }
 
-async function loginFailed(env, request) {
-  if (!env.AUTH_KV) return;
-  const key = `fail:${clientIp(request)}`;
-  const state = (await env.AUTH_KV.get(key, "json")) || { n: 0 };
-  const n = Number(state.n || 0) + 1;
-  const until = n >= MAX_FAILS ? Math.floor(Date.now() / 1000) + LOCK_SECONDS : 0;
-  await env.AUTH_KV.put(key, JSON.stringify({ n, until }), { expirationTtl: LOCK_SECONDS });
+function loginFailUrl(request) {
+  return `https://padel-fb-api.cache/loginfail/${encodeURIComponent(clientIp(request))}`;
 }
 
-async function loginOk(env, request) {
-  if (env.AUTH_KV) await env.AUTH_KV.delete(`fail:${clientIp(request)}`);
+// Los fallos se cuentan en Cache API; KV se escribe una sola vez, al bloquear.
+// Así un ataque de claves no puede vaciar las 1000 escrituras del día.
+async function loginFailed(env, request) {
+  if (!env.AUTH_KV) return;
+  let n = 1;
+  try {
+    const hit = await caches.default.match(loginFailUrl(request));
+    n = (hit ? Number(await hit.text()) || 0 : 0) + 1;
+    await caches.default.put(
+      loginFailUrl(request),
+      new Response(String(n), { headers: { "Cache-Control": `max-age=${LOCK_SECONDS}`, "Content-Type": "text/plain" } })
+    );
+  } catch {
+    const state = (await env.AUTH_KV.get(`fail:${clientIp(request)}`, "json")) || { n: 0 };
+    n = Number(state.n || 0) + 1;
+    if (n < MAX_FAILS) {
+      await env.AUTH_KV.put(`fail:${clientIp(request)}`, JSON.stringify({ n, until: 0 }), { expirationTtl: LOCK_SECONDS });
+      return;
+    }
+  }
+  if (n < MAX_FAILS) return;
+  const until = Math.floor(Date.now() / 1000) + LOCK_SECONDS;
+  await env.AUTH_KV.put(`fail:${clientIp(request)}`, JSON.stringify({ n, until }), { expirationTtl: LOCK_SECONDS });
+}
+
+async function loginOk(request) {
+  try {
+    await caches.default.delete(loginFailUrl(request));
+  } catch {
+    /* el contador vence solo */
+  }
 }
 
 async function allowed(limiter, request, scope) {
@@ -917,8 +953,10 @@ async function saveContacts(env, raw) {
   if (!env.AUTH_KV) throw new Error("Falta configurar el guardado de contactos.");
   const entries = Object.entries(raw && typeof raw === "object" ? raw : {});
   if (entries.length > 500) throw new Error("Demasiados contactos juntos.");
+  let writes = 0;
   for (const [id, value] of entries) {
     if (!/^p[a-z0-9]{4,30}$/.test(id)) continue;
+    writes += 1;
     const mail1 = buildMail(
       value?.mail1local ?? String(value?.mail1 || "").split("@")[0],
       value?.mail1domain ?? String(value?.mail1 || "").split("@")[1]
@@ -939,6 +977,7 @@ async function saveContacts(env, raw) {
       await env.AUTH_KV.put(`contact:${id}`, "", { metadata: contact });
     }
   }
+  if (writes) await meterBump(env, { writes });
   return { ok: true };
 }
 
@@ -2151,7 +2190,7 @@ async function readUsage(env) {
 
   let kvWriteStatus = "OK";
   let writeOk = true;
-  // No probar put en cada refresh: 1 probe / 5 min (Cache API) para no gastar la cuota.
+  // No probar put en cada refresh: 1 probe / hora (Cache API) para no gastar la cuota.
   const probeGate = `https://padel-fb-api.cache/usageprobe/${day}`;
   let skipProbe = false;
   try {
@@ -2170,7 +2209,7 @@ async function readUsage(env) {
       try {
         await caches.default.put(
           probeGate,
-          new Response("1", { headers: { "Cache-Control": "max-age=300", "Content-Type": "text/plain" } })
+          new Response("1", { headers: { "Cache-Control": "max-age=3600", "Content-Type": "text/plain" } })
         );
       } catch {
         /* sin gate igual seguimos */
@@ -3539,20 +3578,12 @@ export default {
           return response(request, env, { message: "Datos de acceso incorrectos." }, 401);
         }
         await maybeUpgradePassword(env, body.password);
-        await loginOk(env, request);
+        await loginOk(request);
         return response(request, env, await createSession(env));
       }
 
       if (url.pathname === "/auth/logout" && request.method === "POST") {
         await revokeSession(request, env);
-        return response(request, env, { ok: true });
-      }
-
-      // Compat: ya no valida la clave (evita oráculo). Solo rate-limit + ok.
-      if (url.pathname === "/auth/password" && request.method === "POST") {
-        if (!(await allowed(env.LOGIN_LIMITER, request, "login"))) {
-          return response(request, env, { message: "Demasiados intentos. Esperá un minuto y probá de nuevo." }, 429);
-        }
         return response(request, env, { ok: true });
       }
 
@@ -3936,6 +3967,17 @@ export default {
           {
             message:
               "Se agotó la cuota diaria de Cloudflare KV (escrituras). Inscripción, login y comprobantes vuelven solas a las 00:00 UTC (~21:00 Argentina). No es Vercel ni falta de espacio en Google.",
+          },
+          503
+        );
+      }
+      if (/list\(\) limit exceeded/i.test(raw)) {
+        return response(
+          request,
+          env,
+          {
+            message:
+              "Se agotó la cuota diaria de listados de Cloudflare KV. WhatsApp, comprobantes y academia se vuelven a ver a las 00:00 UTC (~21:00 Argentina). Las inscripciones nuevas se siguen guardando.",
           },
           503
         );

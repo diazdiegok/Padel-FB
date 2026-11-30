@@ -11,7 +11,6 @@ export const ASCENSOS_PATH = "src/data/ascensos.json";
 export const PAIRS_CONFIG_PATH = "src/data/inscripcion-parejas.json";
 export const PAIRS_PATH = "src/data/parejas.json";
 export const RANK_COLS = ["name", "cat", "pts", "pj", "dif", "pos", "temp"];
-export const FX_COLS = ["categoria", "partido", "complejo", "cancha", "dia", "horario"];
 /** Mismo orden que src/lib/disponibilidad.js (líderes, ranking, admin). */
 export const CATS = [
   "A Masculina",
@@ -64,7 +63,7 @@ export const SECTIONS = {
     help: "En juego cierra la inscripción de parejas y abre la modificación de horarios. Finalizar cierra las dos. Próximamente es la inscripción.",
   },
   ranking: { group: "Liga", title: "Ranking", help: "Entrá a la temporada, corregí a mano si hace falta y publicá. La tabla se arma con las parejas inscriptas y los resultados." },
-  fixture: { group: "Liga", title: "Fixture", help: "Entrá a la fecha, leé el Google Sheet (pestaña Fecha N), configurá partidos/días por complejo y armá. Si no hay cancha, puede rearmar el rival. Las fechas anteriores quedan en Resultados." },
+  fixture: { group: "Liga", title: "Fixture", help: "Entrá a la fecha, leé el Google Sheet (pestaña Fecha N) y armá. Los cruces sin turno exacto quedan en Pendientes, donde los cubrís con horarios cercanos, estimables o cancha vacía. Las fechas anteriores quedan en Resultados." },
   resultados: { group: "Liga", title: "Resultados", help: "Cargá el score de cada partido. Al publicar se actualiza el ranking." },
   playoff: { group: "Liga", title: "Playoff", help: "Entrá a la temporada y armá el cuadro de cada categoría. Las temporadas anteriores quedan en el historial de /playoff/. Con Editar cambiás una pareja a mano." },
   ascensos: {
@@ -75,7 +74,7 @@ export const SECTIONS = {
   parejas: {
     group: "Liga",
     title: "Inscripciones de parejas",
-    help: "Entrá a la temporada para ver las parejas, contactos y disponibilidad. Los textos y el cierre se editan en la temporada del sistema.",
+    help: "Entrá a la temporada para ver las parejas, contactos y disponibilidad. Los textos y el cierre se editan en la temporada del sistema. WhatsApp y comprobantes nuevos aparecen al entrar o con Actualizar lista.",
   },
   horarios: {
     group: "Liga",
@@ -83,12 +82,12 @@ export const SECTIONS = {
     help: "Entrá a la temporada. En la que está en juego, Usuarios tiene la clave de cada pareja y el check abre o cierra la modificación.",
   },
   sedes: { group: "Liga", title: "Sedes", help: "Complejos de la liga y la academia. Marcá dónde se muestra cada uno." },
-  acadinsc: { group: "Academia", title: "Inscripciones", help: "Quienes se anotaron a las clases desde la web. El teléfono solo se ve acá." },
+  acadinsc: { group: "Academia", title: "Inscripciones", help: "Quienes se anotaron a las clases desde la web. El teléfono solo se ve acá. Las nuevas aparecen al entrar o con Actualizar lista." },
   academia: { group: "Academia", title: "Adultos", help: "Profes, programas y textos de las clases de adultos." },
   infantiles: { group: "Academia", title: "Infantiles", help: "Textos, sedes y horarios de las clases infantiles." },
   torneos: { group: "Torneos", title: "Torneos", help: "Listado de torneos. Si está vacío, la web muestra el aviso." },
   visitas: {
-    group: "Torneos",
+    group: "Sistema",
     title: "Visitas",
     help: "Tráfico de la web: totales de 14 días y últimas visitas con IP (solo visibles en el admin).",
   },
@@ -97,4 +96,14 @@ export const SECTIONS = {
     title: "Consumos",
     help: "Cuotas separadas: Cloudflare (KV/API), Vercel (deploys) y GitHub (publish). Alertas antes de que se corte inscripción o el sitio.",
   },
+};
+
+/** Qué claves de site.json edita cada sección (live sync y borradores). */
+export const SITE_FIELDS = {
+  sitio: ["whatsapp", "instagram", "city", "province", "ligaIntro", "showPlayoff", "sponsors", "sponsorsSpeed"],
+  temporadas: ["currentSeason", "seasons", "upcomingSeason", "seasonPhase", "seasonVenues", "scheduleOpen"],
+  academia: ["academia", "staff"],
+  infantiles: ["kids"],
+  sedes: ["venues", "moreVenues"],
+  torneos: ["torneos"],
 };
