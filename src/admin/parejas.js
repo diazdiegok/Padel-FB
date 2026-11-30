@@ -39,6 +39,7 @@ const newId = () => `p${Date.now().toString(36)}${Math.random().toString(16).sli
 const cleanPhone = (v) => String(v || "").replace(/\D/g, "").slice(0, 15);
 
 const pad = (n) => String(n).padStart(2, "0");
+const EXTRAS_REUSE_MS = 5 * 60 * 1000;
 const HOURS = [];
 for (let m = 8 * 60; m <= 24 * 60; m += 30) HOURS.push(`${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`);
 const FROM_HOURS = HOURS.slice(0, -3);
@@ -154,6 +155,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
   const deleted = new Set();
   const contactsDirty = new Set();
   let loaded = false;
+  let extrasAt = 0;
   let closeTimer = 0;
   let viewTemp = "";
   ctx.payments = ctx.payments || {};
@@ -679,7 +681,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     }
   }
 
-  async function reload({ quiet = true } = {}) {
+  async function reload({ quiet = true, force = !quiet } = {}) {
     if (!ctx.token || ctx.dirty.has("parejas")) {
       render();
       return;
@@ -700,12 +702,14 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         ctx.rows = remoteRank.filter((r) => r && !HIDDEN_CATS.has(r.cat));
         onRankingChanged?.();
       }
-      await Promise.all([
-        loadContacts().catch((err) => setMsg($("pairs-msg"), `No pude leer los contactos: ${err.message}`, "err")),
-        loadPayments().catch(() => {
-          ctx.payments = {};
-        }),
-      ]);
+      // Cada lectura lista claves de KV (cupo diario): al reentrar se reusa la de hace poco.
+      if (force || Date.now() - extrasAt >= EXTRAS_REUSE_MS) {
+        const results = await Promise.allSettled([loadContacts(), loadPayments()]);
+        if (results[0].status === "rejected") {
+          setMsg($("pairs-msg"), `No pude leer los contactos: ${results[0].reason?.message || results[0].reason}`, "err");
+        }
+        if (results.every((r) => r.status === "fulfilled")) extrasAt = Date.now();
+      }
       loaded = true;
       fillConfig();
       render();

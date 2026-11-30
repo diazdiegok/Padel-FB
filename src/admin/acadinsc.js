@@ -45,9 +45,15 @@ export function createAcademiaInscripciones(ctx, api) {
   }
 
   let lastSerial = "";
+  let loadedAt = 0;
 
+  // Cada lectura lista claves de KV (cupo diario): al reentrar se reusa la de hace poco.
   async function reload({ quiet = true } = {}) {
     if (!ctx.token) {
+      render();
+      return;
+    }
+    if (quiet && loadedAt && Date.now() - loadedAt < 5 * 60 * 1000) {
       render();
       return;
     }
@@ -57,6 +63,7 @@ export function createAcademiaInscripciones(ctx, api) {
       const serial = JSON.stringify(next);
       const changed = serial !== lastSerial;
       lastSerial = serial;
+      loadedAt = Date.now();
       rows = next;
       if (changed || !quiet) render();
       if (!quiet) toast("Inscripciones actualizadas", "ok");
