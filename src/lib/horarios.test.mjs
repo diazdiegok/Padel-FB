@@ -7,6 +7,7 @@ import {
   nextScheduleWeek,
   normalizeScheduleCode,
   scheduleCodeFromBytes,
+  scheduleSeason,
 } from "./horarios.js";
 
 const base = { Lunes: "19:00 - 22:00", Jueves: "19:00 - 22:00" };
@@ -25,6 +26,27 @@ assert.equal(
 );
 assert.equal(nextScheduleWeek([{ temp: "T5", week: "Fecha 4" }], "T5"), "Fecha 5");
 assert.equal(nextScheduleWeek([], "T5"), "Fecha 1");
+
+assert.deepEqual(scheduleSeason({ currentSeason: "T5", seasonPhase: "live" }), {
+  open: true,
+  temp: "T5",
+  label: "Temporada 5",
+});
+assert.deepEqual(scheduleSeason({ currentSeason: "t4", seasonPhase: "live" }), {
+  open: true,
+  temp: "T4",
+  label: "Temporada 4",
+});
+assert.deepEqual(scheduleSeason({ currentSeason: "T5", seasonPhase: "soon" }), {
+  open: false,
+  temp: "T5",
+  label: "Temporada 5",
+});
+assert.deepEqual(scheduleSeason({ currentSeason: "", seasonPhase: "live" }), {
+  open: false,
+  temp: "",
+  label: "",
+});
 
 assert.equal(daysEqual(base, { Jueves: "19:00 - 22:00", Lunes: "19:00 - 22:00" }), true);
 assert.equal(daysEqual(base, other), false);
