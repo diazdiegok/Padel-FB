@@ -224,25 +224,37 @@ export function createAscensos(ctx, api, shell) {
       .join("");
   }
 
-  async function uploadPending() {
+  /** Fotos nuevas para el mismo commit que el JSON. No toca la lista hasta que publique. */
+  async function stagePhotos() {
+    const staged = new Map();
+    const stamp = Date.now();
+    let n = 0;
     for (const item of list()) {
       if (!item?._file) continue;
-      const name = slugify(item.title || "ascensos") + "-" + Date.now() + "." + fileExt(item._file);
-      const path = "public/images/" + name;
-      await api.publishFile(path, await fileToB64(item._file), "Sube foto de ascensos: " + (item.title || name) + ".", true);
-      item.image = "images/" + name;
-      if (item._preview) uploadedPreviews.set(item.image, item._preview);
+      const name = `${slugify(item.title || "ascensos")}-${stamp}${n++ ? `-${n}` : ""}.${fileExt(item._file)}`;
+      staged.set(item, {
+        image: "images/" + name,
+        file: { path: "public/images/" + name, base64: await fileToB64(item._file) },
+      });
+    }
+    return staged;
+  }
+
+  function adoptPhotos(staged) {
+    for (const [item, { image }] of staged) {
+      item.image = image;
+      if (item._preview) uploadedPreviews.set(image, item._preview);
       delete item._file;
       delete item._preview;
     }
   }
 
-  function cleanForPublish() {
+  function cleanForPublish(staged = new Map()) {
     return list()
       .map((item) => ({
         id: String(item.id || `a${Date.now().toString(36)}`),
         title: String(item.title || "").trim().slice(0, 120),
-        image: String(item.image || "").replace(/^\//, "").trim(),
+        image: String(staged.get(item)?.image || item.image || "").replace(/^\//, "").trim(),
         ...(seasonOf(item) ? { temp: seasonOf(item) } : {}),
       }))
       .filter((item) => item.title && item.image);
@@ -359,9 +371,16 @@ export function createAscensos(ctx, api, shell) {
       setBusy($("asc-publish"), true, "Publicando…");
       setMsg($("asc-msg"), "Subiendo fotos y publicando…");
       try {
-        await uploadPending();
-        const next = cleanForPublish();
-        await api.publishFile(ASCENSOS_PATH, JSON.stringify(next, null, 2) + "\n", "Actualiza ascensos desde el admin.");
+        const staged = await stagePhotos();
+        const next = cleanForPublish(staged);
+        await api.publishFiles(
+          [
+            ...[...staged.values()].map((s) => s.file),
+            { path: ASCENSOS_PATH, content: JSON.stringify(next, null, 2) + "\n" },
+          ],
+          "Actualiza ascensos desde el admin."
+        );
+        adoptPhotos(staged);
         ctx.ascensos = next;
         shell.clearDirty("ascensos");
         render();

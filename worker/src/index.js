@@ -54,7 +54,7 @@ const LIVE_FILES = [
 ];
 
 const DATA_FILE = /^src\/data\/[a-z0-9_-]+\.json$/;
-const IMAGE_FILE = /^public\/images\/[a-z0-9_-]+\.(png|jpg|webp|gif)$/;
+const IMAGE_FILE = /^public\/images\/(sponsors\/)?[a-z0-9_-]+\.(png|jpg|webp|gif)$/;
 
 function siteOrigins(env) {
   return String(env.SITE_ORIGIN || "")
@@ -396,14 +396,26 @@ function adminRequest(env, path, method, rawBody) {
     if (!sha.test(body.tree || "") || parents.length !== 1 || !sha.test(parents[0])) return null;
     return { path, method, body: JSON.stringify({ message: String(body.message || ""), tree: body.tree, parents }) };
   }
+  // Fotos: el blob no toca main hasta que un árbol lo use en public/images/.
+  if (route === "git/blobs" && method === "POST") {
+    if (body.encoding !== "base64" || typeof body.content !== "string" || !body.content) return null;
+    return { path, method, body: JSON.stringify({ content: body.content, encoding: "base64" }) };
+  }
   if (route === "git/trees" && method === "POST") {
     const tree = Array.isArray(body.tree) ? body.tree : [];
-    const ok =
-      /^[0-9a-f]{40}$/.test(body.base_tree || "") &&
-      tree.length > 0 &&
-      tree.every((f) => writableFile(f.path) && f.mode === "100644" && f.type === "blob" && typeof f.content === "string");
+    const sha = /^[0-9a-f]{40}$/;
+    const entryOk = (f) =>
+      writableFile(f.path) &&
+      f.mode === "100644" &&
+      f.type === "blob" &&
+      (typeof f.content === "string" || (IMAGE_FILE.test(f.path) && sha.test(f.sha || "")));
+    const ok = sha.test(body.base_tree || "") && tree.length > 0 && tree.every(entryOk);
     if (!ok) return null;
-    const clean = tree.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content }));
+    const clean = tree.map((f) =>
+      typeof f.content === "string"
+        ? { path: f.path, mode: "100644", type: "blob", content: f.content }
+        : { path: f.path, mode: "100644", type: "blob", sha: f.sha }
+    );
     return { path, method, body: JSON.stringify({ base_tree: body.base_tree, tree: clean }) };
   }
   return null;

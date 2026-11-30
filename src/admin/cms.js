@@ -208,17 +208,12 @@ export function createCms(ctx, api, shell) {
     reader.readAsDataURL(fitted);
   }
 
-  async function uploadPendingSponsors() {
+  async function stageSponsors(staged) {
     ensureCms();
     for (const item of ctx.siteData.sponsors) {
       if (!item?._file) continue;
-      const name = slugify(item.name || "sponsor") + "-" + Date.now() + ".jpg";
-      const path = "public/images/sponsors/" + name;
-      await api.publishFile(path, await fileToB64(item._file), "Sube sponsor: " + (item.name || name) + ".", true);
-      item.image = "/images/sponsors/" + name;
-      if (item._preview) uploadedPreviews.set(item.image, item._preview);
-      delete item._file;
-      delete item._preview;
+      const name = `${slugify(item.name || "sponsor")}-${Date.now()}-${staged.length}.jpg`;
+      await stagePhoto(staged, item, "public/images/sponsors/" + name, "/images/sponsors/" + name);
     }
   }
 
@@ -550,24 +545,45 @@ export function createCms(ctx, api, shell) {
     return JSON.parse(api.fromB64(raw));
   }
 
-  async function publishSiteFields(fields, message) {
-    const remote = await readRemoteSite();
-    const next = { ...remote, ...fields };
-    await api.publishFile(SITE_PATH, JSON.stringify(next, null, 2) + "\n", message);
-    Object.assign(ctx.siteData, next);
+  /**
+   * Fotos y site.json van en un solo commit (un solo deploy).
+   * Si falla, las fotos vuelven a quedar pendientes para el próximo intento.
+   */
+  function revertStaged(staged) {
+    for (const { item, prev } of staged.splice(0)) item.image = prev;
   }
 
-  async function uploadPending(list, kind) {
+  async function publishSiteFields(fields, message, staged = []) {
+    try {
+      const remote = await readRemoteSite();
+      const next = { ...remote, ...fields };
+      await api.publishFiles(
+        [...staged.map((s) => s.file), { path: SITE_PATH, content: JSON.stringify(next, null, 2) + "\n" }],
+        message
+      );
+      for (const { item } of staged) {
+        if (item._preview) uploadedPreviews.set(item.image, item._preview);
+        delete item._file;
+        delete item._preview;
+      }
+      Object.assign(ctx.siteData, next);
+    } catch (err) {
+      revertStaged(staged);
+      throw err;
+    }
+  }
+
+  async function stagePhoto(staged, item, path, image) {
+    staged.push({ item, prev: item.image, file: { path, base64: await fileToB64(item._file) } });
+    item.image = image;
+  }
+
+  async function stagePending(staged, list, kind) {
     for (const item of list) {
       if (!item?._file) continue;
-      const name = slugify(item.name || kind) + "-" + Date.now() + "." + fileExt(item._file);
-      const path = "public/images/" + name;
-      await api.publishFile(path, await fileToB64(item._file), "Sube foto de " + (item.name || kind) + ".", true);
-      item.image = "images/" + name;
-      if (kind === "venue" || kind === "more") item.image = "/images/" + name;
-      if (item._preview) uploadedPreviews.set(item.image, item._preview);
-      delete item._file;
-      delete item._preview;
+      const name = `${slugify(item.name || kind)}-${Date.now()}-${staged.length}.${fileExt(item._file)}`;
+      const image = kind === "venue" || kind === "more" ? "/images/" + name : "images/" + name;
+      await stagePhoto(staged, item, "public/images/" + name, image);
     }
   }
 
@@ -878,18 +894,21 @@ export function createCms(ctx, api, shell) {
       readAcademiaFromDom();
       setBusy($("ac-save"), true, "Publicando…");
       setMsg($("ac-msg"), "Publicando adultos…");
+      const staged = [];
       try {
-        await uploadPending(ctx.siteData.staff, "staff");
+        await stagePending(staged, ctx.siteData.staff, "staff");
         const local = cleanSiteForSave();
         await publishSiteFields(
           { academia: local.academia, staff: local.staff },
-          "Actualiza clases de adultos desde el admin."
+          "Actualiza clases de adultos desde el admin.",
+          staged
         );
         shell.clearDirty("academia");
         fillAcademiaForm();
         setMsg($("ac-msg"), "Listo. En ~1 minuto se ve en la web.", "ok");
         toast("Adultos publicados", "ok");
       } catch (err) {
+        revertStaged(staged);
         const m = api.publishError(err);
         setMsg($("ac-msg"), m, "err");
         toast(m, "err");
@@ -906,13 +925,15 @@ export function createCms(ctx, api, shell) {
       fillKidsForm();
       setBusy($("venue-save"), true, "Publicando…");
       setMsg($("venue-msg"), "Publicando sedes…");
+      const staged = [];
       try {
-        await uploadPending(ctx.siteData.venues, "venue");
-        await uploadPending(ctx.siteData.moreVenues, "more");
+        await stagePending(staged, ctx.siteData.venues, "venue");
+        await stagePending(staged, ctx.siteData.moreVenues, "more");
         const local = cleanSiteForSave();
         await publishSiteFields(
           { venues: local.venues, moreVenues: local.moreVenues, kids: local.kids },
-          "Actualiza sedes desde el admin."
+          "Actualiza sedes desde el admin.",
+          staged
         );
         shell.clearDirty("sedes");
         shell.clearDirty("infantiles");
@@ -920,6 +941,7 @@ export function createCms(ctx, api, shell) {
         setMsg($("venue-msg"), "Listo. En ~1 minuto se ve en la web.", "ok");
         toast("Sedes publicadas", "ok");
       } catch (err) {
+        revertStaged(staged);
         const m = api.publishError(err);
         setMsg($("venue-msg"), m, "err");
         toast(m, "err");
@@ -975,8 +997,9 @@ export function createCms(ctx, api, shell) {
       }
       setBusy($("site-save"), true, "Publicando…");
       setMsg($("site-msg"), "Publicando inicio…");
+      const staged = [];
       try {
-        await uploadPendingSponsors();
+        await stageSponsors(staged);
         const local = cleanSiteForSave();
         await publishSiteFields(
           {
@@ -989,13 +1012,15 @@ export function createCms(ctx, api, shell) {
             sponsors: local.sponsors,
             sponsorsSpeed: local.sponsorsSpeed,
           },
-          "Actualiza el inicio y sponsors desde el admin."
+          "Actualiza el inicio y sponsors desde el admin.",
+          staged
         );
         shell.clearDirty("sitio");
         fillSponsorsForm();
         setMsg($("site-msg"), "Inicio publicado. El sitio se actualiza en ~1 minuto.", "ok");
         toast("Inicio publicado", "ok");
       } catch (err) {
+        revertStaged(staged);
         const m = api.publishError(err);
         setMsg($("site-msg"), m, "err");
         toast(m, "err");
