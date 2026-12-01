@@ -386,4 +386,25 @@ const pairs = [
   console.log("ok: rename por id solo reetiqueta y no desarma");
 }
 
+{
+  // Cambio de integrante: lo jugado queda con la pareja que lo jugó; lo que falta jugar, con la nueva.
+  const fromPairs = [
+    { id: "pm", temp, cat: "A Masculina", p1: "Iván Perez", p2: "Fernando Munguia" },
+    { id: "pa", temp, cat: "A Masculina", p1: "Imanol Agnoli", p2: "Hernan Masine" },
+    { id: "pb", temp, cat: "A Masculina", p1: "Ariel Enrique", p2: "Marcelo Enrique" },
+  ];
+  const toPairs = fromPairs.map((p) => (p.id === "pm" ? { ...p, p1: "Juan Manuel Gonzalez" } : p));
+  const matches = [
+    { week: "Fecha 1", temp, cat: "A Masculina", venue: "Open", court: "1", home: "Imanol Agnoli / Hernan Masine", away: "Iván Perez / Fernando Munguia", result: "4/6 6/3 6/3", appliedResult: "4/6 6/3 6/3" },
+    { week: "Fecha 3", temp, cat: "A Masculina", venue: "Open", court: "2", home: "Ariel Enrique / Marcelo Enrique", away: "Iván Perez / Fernando Munguia" },
+  ];
+  const { matches: labeled } = relabelPairsInMatches(matches, fromPairs, toPairs);
+  assert.equal(labeled[0].away, "Iván Perez / Fernando Munguia", "el jugado no cambia");
+  assert.equal(labeled[1].away, "Juan Manuel Gonzalez / Fernando Munguia", "el que falta jugar, con el nuevo");
+  const synced = syncFixtureWithPairs({ matches: labeled, pairs: toPairs, temp, liveWeek: "Fecha 3", historyWeek: "Fecha 2" });
+  assert.ok(synced.matches.some((m) => m.week === "Fecha 1" && m.away === "Iván Perez / Fernando Munguia" && m.result), "sync no toca el jugado");
+  assert.ok(synced.matches.some((m) => m.week === "Fecha 3" && !isPendingMatch(m) && m.away === "Juan Manuel Gonzalez / Fernando Munguia"), "sync no desarma el pendiente de jugar");
+  console.log("ok: cambio de integrante conserva lo jugado y actualiza lo que falta");
+}
+
 console.log("pair-fixture-sync ok");

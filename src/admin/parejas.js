@@ -19,9 +19,10 @@ import {
   validateDays,
 } from "../lib/disponibilidad.js";
 import { isPendingMatch } from "../lib/fixturer.js";
-import { relabelPairsInMatches } from "../lib/pair-fixture-sync.js";
+import { pairEdits, relabelPairsInMatches } from "../lib/pair-fixture-sync.js";
 import {
   addPairsToRanking,
+  applyPairEdits,
   findPairIndex,
   movePairCategory,
   pairsMatch,
@@ -1071,8 +1072,10 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
           const code = normalizeSeason(p.temp);
           if (code && code !== systemSeason() && !isAbandonedPair(p) && p.p1 && p.p2) syncTemps.add(code);
         }
+        // Cambio de integrante o de categoría (mismo id): la fila conserva pts/PJ/dif.
+        const edited = applyPairEdits(rankRows, pairEdits(Array.isArray(remote) ? remote : [], next));
         const dropped = [];
-        const renamed = [];
+        const renamed = edited.filter((e) => e.type === "rename").map((e) => ({ from: e.from, to: e.to, cat: e.cat }));
         const toRanking = [];
         for (const code of syncTemps) {
           const seasonActive = next.filter((p) => normalizeSeason(p.temp) === code && !isAbandonedPair(p));
@@ -1081,7 +1084,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
           renamed.push(...synced.renamed);
           toRanking.push(...addPairsToRanking(rankRows, seasonActive));
         }
-        const rankingChanged = dropped.length > 0 || toRanking.length > 0 || renamed.length > 0;
+        const rankingChanged = dropped.length > 0 || toRanking.length > 0 || edited.length > 0 || renamed.length > 0;
         const closing = config.open === false;
         const goLive = closing && String(ctx.siteData.seasonPhase || "").toLowerCase() === "soon";
         const files = [
