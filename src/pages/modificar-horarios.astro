@@ -171,8 +171,9 @@ const TO_HOURS = HOURS.slice(3);
         note.textContent = off && savedNoPlay
           ? "Ya avisaron que no juegan esta fecha. Si destildan y guardan un horario, vuelven a entrar al fixture."
           : off
-          ? `No los fixturean en la ${week}. Quedan en «No juegan» y la recuperan en la fecha siguiente.`
+          ? ""
           : daysNote;
+        note.hidden = !note.textContent;
       }
       const set = document.querySelector("#hz-days");
       if (set) {
@@ -325,7 +326,7 @@ const TO_HOURS = HOURS.slice(3);
         setMsg(
           msg,
           data.noPlay
-            ? "Listo. Esta fecha no juegan: quedan en «No juegan» y la recuperan en la siguiente."
+            ? `Listo. Quedó avisado que no juegan la ${week}.`
             : data.changed
             ? "Listo. Para esta fecha queda este horario. El de la inscripción no se toca."
             : "No hubo cambio: para esta fecha sigue el horario de la inscripción.",
