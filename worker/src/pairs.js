@@ -84,7 +84,7 @@ export async function registrationState(env) {
   const deadline = validDeadline(json.deadline);
   const copy = copyFields(json);
   const phase = String(siteFile.json?.seasonPhase || "").toLowerCase();
-  const closedBySeason = phase === "live" || phase === "done";
+  const closedBySeason = (phase === "live" || phase === "done") && json.manualOpen !== true;
   if (closedBySeason || json.open === false || deadlinePassed(deadline)) {
     return {
       open: false,
