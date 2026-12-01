@@ -852,7 +852,8 @@
     "home": "Jeronimo Acuña / Lucio Acuña",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 3"
   },
   {
     "pending": true,
@@ -902,12 +903,20 @@
     "home": "Florencia Gabriela Esquivel / Natalia Ivana Frickel",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 3"
   },
   {
     "pending": true,
     "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
-    "days": {},
+    "avail": "Lunes 22:00 - 23:30 · Martes 19:00 - 00:00 · Miércoles 22:00 - 23:30 · Viernes 22:00 - 23:30 · Sábado 10:00 - 22:00",
+    "days": {
+      "Lunes": "22:00 - 23:30",
+      "Martes": "19:00 - 00:00",
+      "Miércoles": "22:00 - 23:30",
+      "Viernes": "22:00 - 23:30",
+      "Sábado": "10:00 - 22:00"
+    },
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -920,5 +929,55 @@
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "recoverFrom": "Fecha 1",
+    "recoveredIn": "Fecha 3",
+    "week": "Fecha 1",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Priscila Oroño / Melanie Rivero",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": "",
+    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    "days": {
+      "Lunes": "22:00 - 23:30",
+      "Martes": "19:00 - 00:00",
+      "Miércoles": "22:00 - 23:30",
+      "Viernes": "22:00 - 23:30",
+      "Sábado": "10:00 - 22:00"
+    }
+  },
+  {
+    "pending": true,
+    "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 3",
+    "week": "Fecha 2",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Priscila Oroño / Melanie Rivero",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": "",
+    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
+    "days": {
+      "Lunes": "22:00 - 23:30",
+      "Martes": "19:00 - 00:00",
+      "Miércoles": "22:00 - 23:30",
+      "Viernes": "22:00 - 23:30",
+      "Sábado": "10:00 - 22:00"
+    }
   }
 ]

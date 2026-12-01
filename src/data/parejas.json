@@ -1437,7 +1437,13 @@
     "cat": "B Femenino",
     "p1": "Priscila Oroño",
     "p2": "Melanie Rivero",
-    "days": {},
+    "days": {
+      "Lunes": "22:00 - 23:30",
+      "Martes": "19:00 - 00:00",
+      "Miércoles": "22:00 - 23:30",
+      "Viernes": "22:00 - 23:30",
+      "Sábado": "10:00 - 22:00"
+    },
     "note": "",
     "source": "admin"
   }
