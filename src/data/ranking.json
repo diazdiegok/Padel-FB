@@ -9045,13 +9045,16 @@
     "temp": "T5"
   },
   {
-    "name": "Andrés Gasparrini / Tomas Zabala",
+    "name": "Andrés Gasparrini / Luca Del Porto Lacorazza",
     "cat": "C Masculina",
     "pts": 0,
     "pj": 3,
     "dif": -6,
     "pos": 20,
-    "temp": "T5"
+    "temp": "T5",
+    "aka": [
+      "Andrés Gasparrini / Tomas Zabala"
+    ]
   },
   {
     "name": "Gaston Enrique / Abel Alejandro Flematti",

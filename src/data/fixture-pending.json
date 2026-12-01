@@ -983,6 +983,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    "avail": "Lunes 17:00 - 00:00 · Martes 17:00 - 00:00 · Miércoles 17:00 - 00:00 · Jueves 17:00 - 00:00 · Viernes 17:00 - 00:00 · Sábado 10:00 - 00:00",
     "days": {
       "Lunes": "17:00 - 00:00",
       "Martes": "17:00 - 00:00",
@@ -1009,6 +1010,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
+    "avail": "Lunes 17:00 - 00:00 · Martes 17:00 - 00:00 · Miércoles 17:00 - 00:00 · Jueves 17:00 - 00:00 · Viernes 17:00 - 00:00 · Sábado 10:00 - 00:00",
     "days": {
       "Lunes": "17:00 - 00:00",
       "Martes": "17:00 - 00:00",
@@ -1028,6 +1030,28 @@
     "venue": "",
     "court": "",
     "home": "Romina Parra / Clarisa Bluotto",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
+    "avail": "Lunes 13:00 - 22:00 · Martes 13:00 - 22:00 · Miércoles 13:00 - 22:00",
+    "days": {
+      "Lunes": "13:00 - 22:00",
+      "Martes": "13:00 - 22:00",
+      "Miércoles": "13:00 - 22:00"
+    },
+    "week": "Fecha 3",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Andrés Gasparrini / Luca Del Porto Lacorazza",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
