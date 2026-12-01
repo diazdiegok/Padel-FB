@@ -1429,5 +1429,16 @@
       "Sábado": "18:00 - 21:30"
     },
     "note": ""
+  },
+  {
+    "id": "pmx4oquznfefe",
+    "createdAt": "2026-12-01T12:40:55.907Z",
+    "temp": "T5",
+    "cat": "B Femenino",
+    "p1": "Priscila Oroño",
+    "p2": "Melanie Rivero",
+    "days": {},
+    "note": "",
+    "source": "admin"
   }
 ]
