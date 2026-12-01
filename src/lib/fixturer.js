@@ -306,8 +306,10 @@ export function fileOwedRecoveries({ published = [], results = [], owed = [] } =
  * Marca en la fecha que se arma a quien tiene menos partidos que el resto de su categoría.
  * En Fecha 2, quien tiene 0 partidos jugados recupera Fecha 1.
  * El partido queda en la fecha que falta: no se copia como un segundo partido de esta fecha.
+ * Lo jugado cuenta en cualquier categoría de la temporada (ascensos) y con nombres anteriores
+ * (`aliases`: filas del ranking con `aka`).
  */
-export function importRecoveryDebts(matches = [], { temp = "", week = "", history = null, pairs = [] } = {}) {
+export function importRecoveryDebts(matches = [], { temp = "", week = "", history = null, pairs = [], aliases = [] } = {}) {
   const season = String(temp || "").toUpperCase();
   const here = weekNumber(week);
   const normalized = normalizeRecoveryWeeks(matches);
@@ -319,6 +321,13 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
     .filter((p) => isAbandonedPair(p) && String(p?.temp || "").toUpperCase() === season && p.p1 && p.p2)
     .map((p) => pairLabel(p));
   const isAbandonedName = (label) => abandonedLabels.some((name) => pairsMatch(name, label));
+  const akaRows = (aliases || []).filter(
+    (r) => r?.name && Array.isArray(r.aka) && r.aka.length && String(r.temp || season).toUpperCase() === season
+  );
+  const namesOf = (label) => {
+    const row = akaRows.find((r) => pairsMatch(r.name, label) || r.aka.some((a) => pairsMatch(a, label)));
+    return row ? [row.name, ...row.aka] : [label];
+  };
 
   // Sacá pendientes de recupero/normal de parejas que abandonaron.
   const beforePrune = list.length;
@@ -354,8 +363,9 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
 
     const people = [];
     const pushPerson = (label, extra = {}) => {
-      const name = String(label || "").trim();
-      if (!name || isPlaceholderPair(name) || isAbandonedName(name)) return;
+      const raw = String(label || "").trim();
+      if (!raw || isPlaceholderPair(raw) || isAbandonedName(raw)) return;
+      const name = namesOf(raw)[0];
       if (people.some((p) => pairsMatch(p.name, name))) return;
       people.push({ name, days: extra.days, avail: extra.avail || "", note: extra.note || "" });
     };
@@ -370,9 +380,10 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
     }
 
     for (const person of people) {
+      const names = namesOf(person.name);
       const missed = playedWeeks.filter((from) => {
-        const inWeek = catRows.filter((m) => (m.week || "") === from);
-        return !inWeek.some((m) => isWeekMatch(m) && involvesPair(m, person.name));
+        const inWeek = seasonRows.filter((m) => (m.week || "") === from);
+        return !inWeek.some((m) => isWeekMatch(m) && names.some((n) => involvesPair(m, n)));
       });
       if (!missed.length) continue;
       for (const from of missed) {

@@ -671,4 +671,22 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   assert.equal(groups[0].label, soraya);
 }
 
+// Ascenso y cambio de integrante: lo jugado en otra categoría o con el nombre anterior cuenta.
+{
+  const m = (week, cat, home, away, result = "6/3 6/3") => ({ week, temp: "T5", cat, day: "Lunes", time: "19:00 - 20:30", venue: "X", court: "1", home, away, result, appliedResult: result });
+  const matches = [
+    m("Fecha 1", "B Masculina", "Luciano Loizate / Carlos Dinamo", "B1 / B2"),
+    m("Fecha 1", "A Masculina", "A1 / A2", "A3 / A4"),
+    m("Fecha 1", "A Masculina", "Iván Perez / Fernando Munguia", "A5 / A6"),
+  ];
+  const pairs = [
+    { id: "lz", temp: "T5", cat: "A Masculina", p1: "Luciano Loizate", p2: "Carlos Dinamo" },
+    { id: "mg", temp: "T5", cat: "A Masculina", p1: "Juan Manuel Gonzalez", p2: "Fernando Munguia" },
+  ];
+  const aliases = [{ name: "Juan Manuel Gonzalez / Fernando Munguia", aka: ["Iván Perez / Fernando Munguia"], temp: "T5", cat: "A Masculina" }];
+  const out = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 2", history: matches, pairs, aliases });
+  const debts = out.matches.filter((x) => x.recoverFrom);
+  assert.deepEqual(debts.map((x) => x.home), [], "nadie debe Fecha 1");
+}
+
 console.log("ok");
