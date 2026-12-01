@@ -814,6 +814,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       week: filterWeek,
       history,
       pairs: ctx.pairs || [],
+      aliases: ctx.rows || [],
     });
     if (!pulled.added) return;
     ctx.fixture = pulled.matches;
