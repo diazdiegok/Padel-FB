@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { addPairsToRanking, applyFixtureResults, applyPairEdits, movePairCategory, syncRankingToSeasonPairs } from "./scoring.js";
+import { pairEdits } from "./pair-fixture-sync.js";
 
 {
   const rows = [
@@ -263,6 +264,30 @@ import { addPairsToRanking, applyFixtureResults, applyPairEdits, movePairCategor
   assert.equal(row.cat, "B Masculina");
   assert.equal(row.name, "Juan Manuel Gonzalez / Luis Nuevo");
   console.log("ok: cambio de integrante conserva pts/PJ/dif y respeta resultados viejos");
+}
+
+{
+  // Asciende con puntaje a mano: Loizate / Dinamo pasa a A con 4 pts.
+  const rows = [
+    { name: "Luciano Loizate / Carlos Dinamo", cat: "B Masculina", pts: 9, pj: 3, dif: 5, pos: 1, temp: "T5" },
+    { name: "Gustavo Zappala / Gonzalo Pérez", cat: "B Masculina", pts: 4, pj: 3, dif: 0, pos: 2, temp: "T5" },
+    { name: "Agustin Grippo / Franco Sanchez", cat: "A Masculina", pts: 6, pj: 3, dif: 3, pos: 1, temp: "T5" },
+    { name: "Diego Diaz / Emiliano Fontanetto", cat: "A Masculina", pts: 3, pj: 3, dif: -1, pos: 2, temp: "T5" },
+  ];
+  const from = [{ id: "x", temp: "T5", cat: "B Masculina", p1: "Luciano Loizate", p2: "Carlos Dinamo" }];
+  const to = [{ ...from[0], cat: "A Masculina", catStats: { pts: 4, pj: 0, dif: 0 } }];
+  const edits = pairEdits(from, to);
+  assert.deepEqual(edits[0].stats, { pts: 4, pj: 0, dif: 0 });
+  applyPairEdits(rows, edits);
+  const row = rows.find((r) => r.name.startsWith("Luciano"));
+  assert.deepEqual([row.cat, row.pts, row.pj, row.dif, row.pos], ["A Masculina", 4, 0, 0, 2]);
+  assert.equal(rows.find((r) => r.name.startsWith("Gustavo")).pos, 1, "B se reordena sin ellos");
+
+  // Sin puntaje a mano se lleva el que tenía.
+  const keep = [{ name: "Luciano Loizate / Carlos Dinamo", cat: "B Masculina", pts: 9, pj: 3, dif: 5, pos: 1, temp: "T5" }];
+  applyPairEdits(keep, pairEdits(from, [{ ...from[0], cat: "A Masculina" }]));
+  assert.deepEqual([keep[0].cat, keep[0].pts, keep[0].pj, keep[0].dif], ["A Masculina", 9, 3, 5]);
+  console.log("ok: cambio de categoría con puntaje a mano");
 }
 
 console.log("scoring.test.mjs passed");

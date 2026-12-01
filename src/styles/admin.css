@@ -3808,6 +3808,37 @@ body.is-admin .chk input[type="checkbox"] {
   white-space: normal;
 }
 
+.admin-modal-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-modal-fields label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.admin-modal-fields input {
+  width: 100%;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--cream);
+}
+
+.admin-modal-fields input:focus {
+  outline: none;
+  border-color: var(--lime);
+}
+
 .admin-modal-choices .admin-modal-choice {
   width: 100%;
   justify-content: flex-start;

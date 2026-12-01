@@ -27,11 +27,12 @@ import {
   movePairCategory,
   pairsMatch,
   removePairsFromRanking,
+  setPairStats,
   syncRankingToSeasonPairs,
 } from "../lib/scoring.js";
 import { listSeasons, normalizeSeason, seasonLabel } from "../lib/liga.js";
 import { downloadCsv } from "./csv.js";
-import { $, confirmModal, escAttr as esc, setBusy, setMsg, toast } from "./ui.js";
+import { $, choiceModal, confirmModal, escAttr as esc, numbersModal, setBusy, setMsg, toast } from "./ui.js";
 import { waIconHtml } from "./whatsapp.js";
 import { closeStatus, deadlinePassed, validDeadline } from "../lib/cierre.js";
 
@@ -511,6 +512,38 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         }</p></div>`;
   }
 
+  /**
+   * Cambio de categoría: mantener pts/PJ/dif o cargarlos a mano.
+   * Devuelve undefined (mantener), `{ pts, pj, dif }` (a mano) o null si se cancela.
+   */
+  async function askCategoryStats(pair, prevCat, nextCat) {
+    const name = `${pair.p1} / ${pair.p2}`;
+    const idx = findPairIndex(ctx.rows || [], name, prevCat, pair.temp || season());
+    const row = idx >= 0 ? ctx.rows[idx] : null;
+    const cur = { pts: Number(row?.pts) || 0, pj: Number(row?.pj) || 0, dif: Number(row?.dif) || 0 };
+    const difTxt = cur.dif > 0 ? `+${cur.dif}` : String(cur.dif);
+    const choice = await choiceModal({
+      title: `${name} pasa a ${nextCat}`,
+      body: `Lo que jugaron en ${prevCat} queda en Fixture y Resultados con esa categoría. Desde ahora figuran en ${nextCat}. ¿Con qué puntaje arrancan en el ranking de ${nextCat}?`,
+      choices: [
+        { id: "keep", label: `Mantener resultados y puntaje (${cur.pts} pts · ${cur.pj} PJ · dif. ${difTxt})` },
+        { id: "manual", label: "Cargar puntaje a mano" },
+      ],
+    });
+    if (!choice) return null;
+    if (choice === "keep") return undefined;
+    return numbersModal({
+      title: `Puntaje en ${nextCat}`,
+      body: `${name} arranca ${nextCat} con estos números. Se aplican al publicar parejas.`,
+      fields: [
+        { id: "pts", label: "Pts", value: cur.pts, min: 0 },
+        { id: "pj", label: "PJ", value: cur.pj, min: 0 },
+        { id: "dif", label: "Dif. sets", value: cur.dif },
+      ],
+      confirmLabel: "Usar este puntaje",
+    });
+  }
+
   function render() {
     const tlist = temps();
     if (viewTemp && !tlist.includes(viewTemp)) viewTemp = "";
@@ -946,13 +979,24 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
       } else if (k === "cat") {
         const prevCat = pair.cat;
         const nextCat = e.target.value.replace(/\s+/g, " ").trim();
-        pair.cat = nextCat;
         if (prevCat && nextCat && prevCat !== nextCat && pair.p1 && pair.p2) {
-          // Se lleva pts, PJ y dif a la nueva. Lo jugado en `prevCat` queda en Resultados/Fixture.
-          if (movePairCategory(ctx.rows || [], { ...pair, temp: pair.temp || season() }, prevCat)) {
+          const stats = await askCategoryStats(pair, prevCat, nextCat);
+          if (stats === null) {
+            e.target.value = prevCat;
+            return;
+          }
+          pair.cat = nextCat;
+          if (stats) pair.catStats = stats;
+          else delete pair.catStats;
+          // Lo jugado en `prevCat` queda en Resultados/Fixture; el ranking pasa a la nueva.
+          const temp = pair.temp || season();
+          if (movePairCategory(ctx.rows || [], { ...pair, temp }, prevCat)) shell.markDirty("ranking");
+          if (stats && setPairStats(ctx.rows || [], `${pair.p1} / ${pair.p2}`, nextCat, temp, stats)) {
             shell.markDirty("ranking");
           }
           onRankingChanged?.();
+        } else {
+          pair.cat = nextCat;
         }
         shell.markDirty("parejas");
         onPairsChanged?.({ reason: "cat", pair: `${pair.p1 || ""} / ${pair.p2 || ""}`, cat: pair.cat });
@@ -1074,6 +1118,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         }
         // Cambio de integrante o de categoría (mismo id): la fila conserva pts/PJ/dif.
         const edited = applyPairEdits(rankRows, pairEdits(Array.isArray(remote) ? remote : [], next));
+        for (const p of next) delete p.catStats;
         const dropped = [];
         const renamed = edited.filter((e) => e.type === "rename").map((e) => ({ from: e.from, to: e.to, cat: e.cat }));
         const toRanking = [];

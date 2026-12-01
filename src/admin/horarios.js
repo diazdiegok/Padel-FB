@@ -167,7 +167,7 @@ export function createHorarios(ctx, api) {
   function visible() {
     const q = term.trim().toLowerCase();
     return rows.filter((row) => {
-      if (selected !== "usuarios" && !changedOn(row, selected)) return false;
+      if (selected !== "usuarios" && !changedOn(row, selected) && row.id !== openId) return false;
       if (!q) return true;
       return `${row.p1} ${row.p2} ${row.cat} ${row.code}`.toLowerCase().includes(q);
     });
@@ -206,6 +206,26 @@ export function createHorarios(ctx, api) {
         </button>`;
       })
       .join("");
+  }
+
+  function renderAdd(onUsers, target) {
+    const add = $("hz-add");
+    if (!add) return;
+    const show = !onUsers && scheduleOpen && !archiveView && Boolean(target);
+    add.hidden = !show;
+    if (!show) {
+      add.innerHTML = "";
+      return;
+    }
+    const free = rows
+      .filter((row) => !changedOn(row, target) && row.id !== openId)
+      .sort((a, b) => `${a.p1} ${a.p2}`.localeCompare(`${b.p1} ${b.p2}`, "es"));
+    add.innerHTML =
+      `<option value="">+ Agregar pareja a ${esc(target)} (avisó por WhatsApp)…</option>` +
+      free
+        .map((row) => `<option value="${esc(row.id)}">${esc(row.p1)} / ${esc(row.p2)} · ${esc(row.cat || "")}</option>`)
+        .join("");
+    add.value = "";
   }
 
   function render() {
@@ -263,6 +283,7 @@ export function createHorarios(ctx, api) {
     if (!list) return;
     const onUsers = selected === "usuarios";
     const target = editWeek();
+    renderAdd(onUsers, target);
     const changedN = rows.filter((row) => changedOn(row, target)).length;
     const count = $("hz-count");
     if (count) count.textContent = onUsers ? `${rows.length} parejas` : "";
@@ -278,7 +299,7 @@ export function createHorarios(ctx, api) {
           ? "Clave de cada pareja. Se la pasás por WhatsApp."
           : changedN
             ? `Parejas que cambiaron el horario de ${selected}.`
-            : `Nadie cambió el horario de ${selected}.`;
+            : `Nadie cambió el horario de ${selected}. Si una pareja te avisó por WhatsApp, agregala con el selector.`;
     }
     const shown = visible();
     if (!shown.length) {
@@ -291,7 +312,7 @@ export function createHorarios(ctx, api) {
       .map((row) => {
         const base = row.baseDays || {};
         const changed = changedOn(row, target);
-        const used = onUsers ? base : row.changes?.[selected] || {};
+        const used = onUsers ? base : row.changes?.[selected] || base;
         const editing = !onUsers && openId === row.id;
         const editor = editing
           ? `<div class="hz-edit" data-hz-editor="${esc(row.id)}">
@@ -466,6 +487,14 @@ export function createHorarios(ctx, api) {
       if (painting) return;
       const want = Boolean($("hz-open")?.checked);
       setManualOpen(want);
+    });
+    $("hz-add")?.addEventListener("change", (e) => {
+      const id = e.target.value;
+      if (!id) return;
+      openId = id;
+      setMsg($("hz-msg"), "", "");
+      render();
+      document.querySelector(`[data-hz-editor="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
     });
     $("hz-search")?.addEventListener("input", (e) => {
       term = e.target.value || "";
