@@ -1446,5 +1446,23 @@
     },
     "note": "",
     "source": "admin"
+  },
+  {
+    "id": "pmx4subjz5df6",
+    "createdAt": "2026-12-01T14:35:35.807Z",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "p1": "Romina Parra",
+    "p2": "Bluotto Clarisa",
+    "days": {
+      "Lunes": "17:00 - 00:00",
+      "Martes": "17:00 - 00:00",
+      "Miércoles": "17:00 - 00:00",
+      "Jueves": "17:00 - 00:00",
+      "Viernes": "17:00 - 00:00",
+      "Sábado": "10:00 - 00:00"
+    },
+    "note": "",
+    "source": "admin"
   }
 ]

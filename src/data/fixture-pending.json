@@ -841,6 +841,7 @@
       "Sábado": "15:00 - 20:00"
     },
     "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 3",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -852,8 +853,7 @@
     "home": "Jeronimo Acuña / Lucio Acuña",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 3"
+    "appliedResult": ""
   },
   {
     "pending": true,
@@ -892,6 +892,7 @@
       "Sábado": "09:30 - 20:00"
     },
     "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 3",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -903,8 +904,7 @@
     "home": "Florencia Gabriela Esquivel / Natalia Ivana Frickel",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 3"
+    "appliedResult": ""
   },
   {
     "pending": true,
@@ -932,6 +932,15 @@
   },
   {
     "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    "avail": "Lunes 22:00 - 23:30 · Martes 19:00 - 00:00 · Miércoles 22:00 - 23:30 · Viernes 22:00 - 23:30 · Sábado 10:00 - 22:00",
+    "days": {
+      "Lunes": "22:00 - 23:30",
+      "Martes": "19:00 - 00:00",
+      "Miércoles": "22:00 - 23:30",
+      "Viernes": "22:00 - 23:30",
+      "Sábado": "10:00 - 22:00"
+    },
     "recoverFrom": "Fecha 1",
     "recoveredIn": "Fecha 3",
     "week": "Fecha 1",
@@ -945,18 +954,19 @@
     "home": "Priscila Oroño / Melanie Rivero",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
+    "avail": "Lunes 22:00 - 23:30 · Martes 19:00 - 00:00 · Miércoles 22:00 - 23:30 · Viernes 22:00 - 23:30 · Sábado 10:00 - 22:00",
     "days": {
       "Lunes": "22:00 - 23:30",
       "Martes": "19:00 - 00:00",
       "Miércoles": "22:00 - 23:30",
       "Viernes": "22:00 - 23:30",
       "Sábado": "10:00 - 22:00"
-    }
-  },
-  {
-    "pending": true,
+    },
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 3",
     "week": "Fecha 2",
@@ -970,14 +980,31 @@
     "home": "Priscila Oroño / Melanie Rivero",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
+    "avail": "Lunes 17:00 - 00:00 · Martes 17:00 - 00:00 · Miércoles 17:00 - 00:00 · Jueves 17:00 - 00:00 · Viernes 17:00 - 00:00 · Sábado 10:00 - 00:00",
     "days": {
-      "Lunes": "22:00 - 23:30",
-      "Martes": "19:00 - 00:00",
-      "Miércoles": "22:00 - 23:30",
-      "Viernes": "22:00 - 23:30",
-      "Sábado": "10:00 - 22:00"
-    }
+      "Lunes": "17:00 - 00:00",
+      "Martes": "17:00 - 00:00",
+      "Miércoles": "17:00 - 00:00",
+      "Jueves": "17:00 - 00:00",
+      "Viernes": "17:00 - 00:00",
+      "Sábado": "10:00 - 00:00"
+    },
+    "week": "Fecha 3",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Romina Parra / Bluotto Clarisa",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
   }
 ]
