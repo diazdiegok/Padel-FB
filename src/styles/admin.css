@@ -4158,6 +4158,10 @@ body[data-admin-section="playoff"] .admin-content {
 }
 .hz-line { margin: 0; font-size: 14px; }
 .hz-line.changed { color: var(--lime); font-weight: 700; }
+.hz-line.noplay { color: #ff8fb8; }
+.hz-edit .hz-noplay { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--cream); font-weight: 700; }
+.hz-edit .hz-noplay input { width: 18px; height: 18px; }
+.hz-edit .day-list[hidden] { display: none; }
 .hz-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .hz-edit { display: grid; gap: 10px; }
 .hz-history { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); }

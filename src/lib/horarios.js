@@ -54,10 +54,21 @@ export function daysEqual(a, b) {
   return true;
 }
 
-/** Horario de esa fecha: el cambio, si existe y no es igual a la inscripción. Si no, la inscripción. */
+/** «No podemos jugar» de esa fecha: se guarda como `{ noPlay: true }` en lugar de días. */
+export function isNoPlay(entry) {
+  return Boolean(entry && typeof entry === "object" && entry.noPlay === true);
+}
+
+export function noPlayOn(changes, week) {
+  const target = String(week || "").trim();
+  return Boolean(target && changes && typeof changes === "object" && isNoPlay(changes[target]));
+}
+
+/** Horario de esa fecha: el cambio, si existe y no es igual a la inscripción. Si no, la inscripción. Sin días si no juega. */
 export function effectiveDays(base, changes, week) {
   const target = String(week || "").trim();
   const custom = target && changes && typeof changes === "object" ? changes[target] : null;
+  if (isNoPlay(custom)) return {};
   if (custom && typeof custom === "object") {
     const snap = daysSnapshot(custom);
     if (Object.keys(snap).length && !daysEqual(base, snap)) return snap;
@@ -65,12 +76,16 @@ export function effectiveDays(base, changes, week) {
   return daysSnapshot(base);
 }
 
-/** Solo fechas con un horario distinto al de la inscripción. */
+/** Solo fechas con un horario distinto al de la inscripción o marcadas «No podemos jugar». */
 export function changedWeeks(base, changes) {
   const out = {};
   const map = changes && typeof changes === "object" ? changes : {};
   for (const [week, days] of Object.entries(map)) {
     if (!weekNumber(week)) continue;
+    if (isNoPlay(days)) {
+      out[week] = { noPlay: true };
+      continue;
+    }
     const snap = daysSnapshot(days);
     if (!Object.keys(snap).length || daysEqual(base, snap)) continue;
     out[week] = snap;
