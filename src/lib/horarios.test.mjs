@@ -3,7 +3,9 @@ import {
   changedWeeks,
   daysEqual,
   effectiveDays,
+  isNoPlay,
   isScheduleCode,
+  noPlayOn,
   nextScheduleWeek,
   normalizeScheduleCode,
   scheduleCodeFromBytes,
@@ -68,6 +70,15 @@ assert.deepEqual(effectiveDays(base, { "Fecha 4": base }, "Fecha 4"), base);
 assert.deepEqual(effectiveDays(base, { "Fecha 3": other }, "Fecha 4"), base);
 
 assert.deepEqual(changedWeeks(base, { "Fecha 4": other, "Fecha 3": { ...base } }), { "Fecha 4": other });
+
+// «No podemos jugar»: esa fecha sin días; las demás siguen con la inscripción.
+const noPlay = { "Fecha 4": { noPlay: true } };
+assert.equal(isNoPlay(noPlay["Fecha 4"]), true);
+assert.equal(noPlayOn(noPlay, "Fecha 4"), true);
+assert.equal(noPlayOn(noPlay, "Fecha 5"), false);
+assert.deepEqual(effectiveDays(base, noPlay, "Fecha 4"), {});
+assert.deepEqual(effectiveDays(base, noPlay, "Fecha 5"), base);
+assert.deepEqual(changedWeeks(base, { ...noPlay, "Fecha 3": { ...base } }), noPlay);
 
 assert.equal(normalizeScheduleCode(" ab-12 cd34 "), "AB12CD34");
 assert.equal(isScheduleCode("K7MP2X9Q"), true);

@@ -953,6 +953,7 @@ footer a:hover { color: var(--lime); }
 .day-row:has(.day-hours) { grid-template-columns: 160px 1fr; }
 .form .day-check { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--cream); }
 .form .day-check input { padding: 0; width: 18px; height: 18px; flex: none; }
+.form .hz-noplay { font-weight: 600; }
 .day-hours { display: flex; gap: 8px; }
 .day-hours select { flex: 1; min-width: 0; padding: 10px 12px; }
 .day-hours select:disabled { opacity: 0.4; }
@@ -996,7 +997,7 @@ footer a:hover { color: var(--lime); }
 .form-hint a { color: var(--lime); }
 .insc-done { display: grid; gap: 18px; justify-items: start; padding: 48px 0; }
 .pair-chosen[hidden], .insc-done[hidden], .insc-success[hidden], .pair-results[hidden], .form label[hidden],
-.form[hidden], .form .btn[hidden], .tag[hidden], .empty[hidden], .deadline[hidden] { display: none; }
+.form[hidden], .form .btn[hidden], .form-set[hidden], .tag[hidden], .empty[hidden], .deadline[hidden] { display: none; }
 #insc-go-fecha { justify-self: start; }
 .form-hint { display: block; color: var(--muted); font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; }
 

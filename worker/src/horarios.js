@@ -5,6 +5,7 @@ import {
   daysEqual,
   daysSnapshot,
   effectiveDays,
+  isNoPlay,
   isScheduleCode,
   nextScheduleWeek,
   normalizeScheduleCode,
@@ -144,7 +145,9 @@ function schedulePairView(pair, changes, week) {
     week,
     pair: { p1: pair.p1, p2: pair.p2, cat: pair.cat },
     baseDays: base,
+    baseDays: base,
     days: effectiveDays(base, real, week),
+    noPlay: isNoPlay(real[week]),
     changed: Boolean(real[week]),
   };
 }
@@ -207,15 +210,16 @@ export async function lookupSchedule(env, raw) {
   return schedulePairView(pair, await readPairChanges(env, pair.id), week);
 }
 
-async function writeScheduleChange(env, pair, week, days) {
+async function writeScheduleChange(env, pair, week, days, noPlay = false) {
   const next = { ...(await readPairChanges(env, pair.id)) };
-  if (daysEqual(pair.days, days)) delete next[week];
+  if (noPlay) next[week] = { noPlay: true };
+  else if (daysEqual(pair.days, days)) delete next[week];
   else next[week] = daysSnapshot(days);
   // `{}` también se graba: así tapa lo que hubiera en el registro viejo.
   await env.AUTH_KV.put(pairChangesKey(pair.id), JSON.stringify(next));
   await meterBump(env, { reads: 2, writes: 1 });
   const saved = changedWeeks(pair.days, next);
-  return { ok: true, week, changed: Boolean(saved[week]) };
+  return { ok: true, week, changed: Boolean(saved[week]), noPlay: isNoPlay(saved[week]) };
 }
 
 export async function saveSchedule(env, raw) {
@@ -225,6 +229,7 @@ export async function saveSchedule(env, raw) {
   const { week } = target;
   const pair = await pairByScheduleCode(env, raw?.code);
   if (!pair) throw new Error("Esa clave no corresponde a ninguna pareja. Pedile la clave a la organización.");
+  if (raw?.noPlay === true) return writeScheduleChange(env, pair, week, {}, true);
   const days = cleanDays(raw?.days);
   const dayError = validateDays(days);
   if (dayError) throw new Error(dayError);
@@ -239,6 +244,7 @@ export async function adminSaveSchedule(env, raw) {
   const { json } = await readPairs(env);
   const pair = (json || []).find((p) => p.id === raw?.id && !isAbandonedPair(p) && p.p1 && p.p2);
   if (!pair) throw new Error("No encontré esa pareja.");
+  if (raw?.noPlay === true) return writeScheduleChange(env, pair, week, {}, true);
   const days = cleanDays(raw?.days);
   if (!daysEqual(pair.days, days)) {
     const dayError = validateDays(days);

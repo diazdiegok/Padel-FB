@@ -11,7 +11,7 @@ import {
   sortMatchesForExport,
 } from "./csv.js";
 import { DAYS, compareCats, isAbandonedPair, pairLabel, validateDays } from "../lib/disponibilidad.js";
-import { effectiveDays } from "../lib/horarios.js";
+import { effectiveDays, noPlayOn } from "../lib/horarios.js";
 import {
   MAX_PAIR_MATCHES,
   PENDING_AWAY,
@@ -953,6 +953,37 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const len = input.value.length;
       input.setSelectionRange(len, len);
     }
+  }
+
+  /** Parejas que marcaron «No podemos jugar» en Modificación horarios para esa fecha. */
+  function scheduleSitOuts(season, week, already = []) {
+    const temp = String(season || "").toUpperCase();
+    const out = [];
+    for (const p of ctx.pairs || []) {
+      if (isAbandonedPair(p) || !p?.p1 || !p?.p2 || !p?.cat) continue;
+      if (String(p.temp || "").toUpperCase() !== temp) continue;
+      if (!noPlayOn(ctx.scheduleChanges?.[p.id], week)) continue;
+      const home = pairLabel(p);
+      if (already.some((m) => pairsMatch(m.home, home))) continue;
+      out.push(
+        cleanMatch(
+          {
+            week,
+            temp: season,
+            cat: p.cat,
+            home,
+            away: PENDING_AWAY,
+            pending: true,
+            notPlaying: true,
+            reason: "Avisó en Modificación horarios que no juega esta fecha.",
+            days: p.days,
+          },
+          {},
+          season
+        )
+      );
+    }
+    return out;
   }
 
   function markNotPlaying(label, cat) {
@@ -1947,10 +1978,12 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         (m) => seasonOf(m) === season && (m.week || "") === week && isNotPlaying(m)
       );
       await ctx.loadSchedule?.();
+      const fromSchedule = scheduleSitOuts(season, week, sittingOut);
+      sittingOut.push(...fromSchedule);
       const entries = pairEntries(season, week).map((e) => {
         const label = pairLabel({ p1: e.p1, p2: e.p2 });
         if (!sittingOut.some((m) => pairsMatch(m.home, label))) return e;
-        return { ...e, bye: true, days: {}, recover: false };
+        return { ...e, bye: true, days: {}, recover: false, _sitout: true };
       });
       const playable = entries.filter((e) => !e.bye);
       if (!playable.length) {
@@ -1960,7 +1993,14 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       }
       const warnings = [];
       const capped = entries.filter((e) => e._capped).length;
-      const withoutDays = entries.filter((e) => e.bye && !e._capped).length;
+      const withoutDays = entries.filter((e) => e.bye && !e._capped && !e._sitout).length;
+      if (fromSchedule.length) {
+        warnings.push(
+          fromSchedule.length === 1
+            ? `1 pareja avisó en Modificación horarios que no juega: va a «No juegan ${week}».`
+            : `${fromSchedule.length} parejas avisaron en Modificación horarios que no juegan: van a «No juegan ${week}».`
+        );
+      }
       if (withoutDays) warnings.push(`${withoutDays} pareja${withoutDays === 1 ? "" : "s"} sin disponibilidad quedan afuera.`);
       if (capped) warnings.push(`${capped} pareja${capped === 1 ? "" : "s"} ya llegaron a ${MAX_PAIR_MATCHES} PJ y no se fixturean.`);
       const unsaved = ctx.fixture.filter((m) => String(m.result || "").trim() !== String(m.appliedResult || "").trim());
@@ -2262,8 +2302,9 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       if (assigned.skipped && !parkedBare.parked && !parkedBad.parked) {
         parts.push(`${assigned.skipped} sin cancha compatible`);
       }
-      const byesNoCap = out.byes.filter((e) => !e._capped);
+      const byesNoCap = out.byes.filter((e) => !e._capped && !e._sitout);
       if (byesNoCap.length) parts.push(`${byesNoCap.length} sin disponibilidad`);
+      if (sittingOut.length) parts.push(`${sittingOut.length} no juegan`);
       if (capped) parts.push(`${capped} en tope ${MAX_PAIR_MATCHES} PJ`);
       if (duplicates.length) {
         parts.push(

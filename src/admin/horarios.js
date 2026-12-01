@@ -1,6 +1,6 @@
 import { SITE_PATH } from "./constants.js";
 import { DAYS, isAbandonedPair, validateDays } from "../lib/disponibilidad.js";
-import { daysEqual, effectiveDays } from "../lib/horarios.js";
+import { daysEqual, effectiveDays, isNoPlay } from "../lib/horarios.js";
 import { listSeasons, normalizeSeason, seasonLabel, weekNumber } from "../lib/liga.js";
 import { $, confirmModal, escAttr as esc, setBusy, setMsg, toast } from "./ui.js";
 
@@ -11,6 +11,7 @@ const FROM_HOURS = HOURS.slice(0, -3);
 const TO_HOURS = HOURS.slice(3);
 
 function dayLine(days) {
+  if (isNoPlay(days)) return "No pueden jugar esta fecha";
   const line = DAYS.filter((d) => days?.[d])
     .map((d) => `${d} ${days[d]}`)
     .join(" · ");
@@ -295,7 +296,11 @@ export function createHorarios(ctx, api) {
         const editor = editing
           ? `<div class="hz-edit" data-hz-editor="${esc(row.id)}">
               <p class="admin-help">Si lo dejás igual a la inscripción y guardás, ${esc(target)} no queda como modificación.</p>
-              ${editorHtml(effectiveDays(base, row.changes, target))}
+              <label class="day-check hz-noplay">
+                <input type="checkbox" data-hz-noplay${isNoPlay(row.changes?.[target]) ? " checked" : ""} />
+                <span>No pueden jugar ${esc(target)}</span>
+              </label>
+              ${editorHtml(isNoPlay(row.changes?.[target]) ? base : effectiveDays(base, row.changes, target))}
               <div class="hz-actions">
                 <button class="btn btn-lime" type="button" data-hz-save="${esc(row.id)}">Guardar ${esc(target)}</button>
                 ${changed ? `<button class="btn btn-ghost" type="button" data-hz-revert="${esc(row.id)}">Volver a la inscripción</button>` : ""}
@@ -303,7 +308,9 @@ export function createHorarios(ctx, api) {
               </div>
             </div>`
           : "";
-        const schedule = onUsers ? "" : `<p class="hz-line changed">${esc(dayLine(used))}</p>`;
+        const schedule = onUsers
+          ? ""
+          : `<p class="hz-line changed${isNoPlay(used) ? " noplay" : ""}">${esc(dayLine(used))}</p>`;
         const actions =
           onUsers || editing || !scheduleOpen
             ? ""
@@ -331,7 +338,10 @@ export function createHorarios(ctx, api) {
         </article>`;
       })
       .join("");
-    list.querySelectorAll("[data-hz-editor]").forEach(syncEditor);
+    list.querySelectorAll("[data-hz-editor]").forEach((editor) => {
+      syncEditor(editor);
+      if (editor.querySelector("[data-hz-noplay]")?.checked) editor.querySelector(".day-list")?.setAttribute("hidden", "");
+    });
   }
 
   async function reload() {
@@ -349,11 +359,20 @@ export function createHorarios(ctx, api) {
     }
   }
 
-  async function save(id, days, { revert = false } = {}) {
+  async function save(id, days, { revert = false, noPlay = false } = {}) {
     if (!scheduleOpen) return;
     const row = rows.find((item) => item.id === id);
     const target = editWeek();
     if (!row || !target) return;
+    if (noPlay) {
+      setMsg($("hz-msg"), "Guardando…", "");
+      await api.worker("/horarios", { id, week: target, noPlay: true });
+      openId = "";
+      await load();
+      setMsg($("hz-msg"), "", "");
+      toast(`${row.p1} / ${row.p2} no juegan ${target}`, "ok");
+      return;
+    }
     if (!revert) {
       const err = validateDays(days);
       if (err) {
@@ -466,7 +485,13 @@ export function createHorarios(ctx, api) {
     $("hz-list")?.addEventListener("change", (e) => {
       const box = e.target.closest("[data-day]");
       const editor = e.target.closest("[data-hz-editor]");
-      if (!box || !editor) return;
+      if (!editor) return;
+      if (e.target.closest("[data-hz-noplay]")) {
+        const off = e.target.checked;
+        editor.querySelector(".day-list")?.toggleAttribute("hidden", off);
+        return;
+      }
+      if (!box) return;
       syncEditor(editor);
     });
     $("hz-list")?.addEventListener("click", async (e) => {
@@ -509,7 +534,8 @@ export function createHorarios(ctx, api) {
       const editor = saveBtn.closest("[data-hz-editor]");
       if (!editor) return;
       try {
-        await save(saveBtn.dataset.hzSave || "", readDays(editor));
+        const noPlay = Boolean(editor.querySelector("[data-hz-noplay]")?.checked);
+        await save(saveBtn.dataset.hzSave || "", readDays(editor), { noPlay });
       } catch (err) {
         setMsg($("hz-msg"), err.message || "No pude guardar el horario.", "err");
       }

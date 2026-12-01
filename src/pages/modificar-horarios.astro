@@ -63,7 +63,11 @@ const TO_HOURS = HOURS.slice(3);
 
     <form class="form form-fecha" id="hz-edit" hidden novalidate>
       <p class="kicker" id="hz-pair"></p>
-      <fieldset class="form-set">
+      <label class="day-check hz-noplay">
+        <input type="checkbox" id="hz-noplay" />
+        <span id="hz-noplay-label">{scheduleWeek ? `No podemos jugar la ${scheduleWeek}` : "No podemos jugar esta fecha"}</span>
+      </label>
+      <fieldset class="form-set" id="hz-days">
         <legend id="hz-legend">Días que pueden jugar</legend>
         <div class="day-list">
           {DAYS.map((d) => (
@@ -151,6 +155,41 @@ const TO_HOURS = HOURS.slice(3);
       if (scope) scope.textContent = `La clave se la pasa la organización. Sirve solo para esta pareja y solo para la ${label}.`;
       const legend = document.querySelector("#hz-legend");
       if (legend) legend.textContent = `Días que pueden jugar en la ${label}`;
+      const noPlayLabel = document.querySelector("#hz-noplay-label");
+      if (noPlayLabel) noPlayLabel.textContent = `No podemos jugar la ${label}`;
+    }
+
+    const noPlayBox = document.querySelector("#hz-noplay");
+    let baseDays = {};
+    let daysNote = "";
+    let savedNoPlay = false;
+
+    function syncNoPlay() {
+      const off = Boolean(noPlayBox?.checked);
+      const note = document.querySelector("#hz-note");
+      if (note) {
+        note.textContent = off && savedNoPlay
+          ? "Ya avisaron que no juegan esta fecha. Si destildan y guardan un horario, vuelven a entrar al fixture."
+          : off
+          ? `No los fixturean en la ${week}. Quedan en «No juegan» y la recuperan en la fecha siguiente.`
+          : daysNote;
+      }
+      const set = document.querySelector("#hz-days");
+      if (set) {
+        set.disabled = off;
+        set.hidden = off;
+      }
+      const save = document.querySelector("#hz-save");
+      if (save) save.textContent = off ? "Guardar: no jugamos" : "Guardar horario";
+    }
+
+    noPlayBox?.addEventListener("change", () => {
+      if (!noPlayBox.checked && !readDaysCount()) fillDays(baseDays);
+      syncNoPlay();
+    });
+
+    function readDaysCount() {
+      return DAYS.filter((day) => row(day)?.checked).length;
     }
 
     function row(day) {
@@ -233,13 +272,14 @@ const TO_HOURS = HOURS.slice(3);
         if (data.week) paintWeek(data.week);
         const pair = data.pair || {};
         document.querySelector("#hz-pair").textContent = `${pair.p1 || ""} / ${pair.p2 || ""} · ${pair.cat || ""}`;
-        fillDays(data.days || {});
-        const note = document.querySelector("#hz-note");
-        if (note) {
-          note.textContent = data.changed
+        baseDays = data.baseDays || {};
+        fillDays(data.noPlay ? baseDays : data.days || {});
+        if (noPlayBox) noPlayBox.checked = Boolean(data.noPlay);
+        savedNoPlay = Boolean(data.noPlay);
+        daysNote = data.changed && !data.noPlay
             ? "Ya tenían un horario cargado para esta fecha. Si lo guardan igual al de la inscripción, se borra la modificación."
             : "Están viendo el horario de la inscripción. Si lo dejan igual y guardan, no queda ninguna modificación.";
-        }
+        syncNoPlay();
         gate.hidden = true;
         edit.hidden = false;
         setMsg(document.querySelector("#hz-gate-msg"), "", "");
@@ -261,8 +301,9 @@ const TO_HOURS = HOURS.slice(3);
     edit?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!scheduleOpen) return;
-      const days = readDays();
-      const dayError = validateDays(days);
+      const noPlay = Boolean(noPlayBox?.checked);
+      const days = noPlay ? {} : readDays();
+      const dayError = noPlay ? "" : validateDays(days);
       const msg = document.querySelector("#hz-edit-msg");
       if (dayError) {
         setMsg(msg, dayError, "err");
@@ -275,14 +316,17 @@ const TO_HOURS = HOURS.slice(3);
         const res = await fetch(`${apiUrl}/horarios/guardar`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code, days }),
+          body: JSON.stringify(noPlay ? { code, noPlay: true } : { code, days }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.message || "No se pudo guardar.");
         if (data.week) paintWeek(data.week);
+        savedNoPlay = Boolean(data.noPlay);
         setMsg(
           msg,
-          data.changed
+          data.noPlay
+            ? "Listo. Esta fecha no juegan: quedan en «No juegan» y la recuperan en la siguiente."
+            : data.changed
             ? "Listo. Para esta fecha queda este horario. El de la inscripción no se toca."
             : "No hubo cambio: para esta fecha sigue el horario de la inscripción.",
           "ok"
