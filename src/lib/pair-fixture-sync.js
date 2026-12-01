@@ -352,27 +352,38 @@ export function syncFixtureWithPairs({ matches = [], pairs = [], temp = "", live
   };
 }
 
-/**
- * Misma inscripción (mismo id): si cambió el nombre o un integrante, reescribe
- * home/away en fixture/pendientes. No desarma partidos: solo actualiza la etiqueta.
- * @returns {{ matches: object[], renamed: { from: string, to: string, id: string }[] }}
- */
-export function relabelPairsInMatches(matches = [], fromPairs = [], toPairs = []) {
+/** Cambios por id entre dos listas de inscripciones: integrante y/o categoría. */
+export function pairEdits(fromPairs = [], toPairs = []) {
   const prev = new Map((fromPairs || []).filter((p) => p?.id).map((p) => [p.id, p]));
-  const renames = [];
+  const out = [];
   for (const p of toPairs || []) {
     if (!p?.id) continue;
     const old = prev.get(p.id);
     if (!old?.p1 || !old?.p2 || !p.p1 || !p.p2) continue;
     const from = pairLabel(old);
     const to = pairLabel(p);
-    if (!from || !to || pairsMatch(from, to)) continue;
-    renames.push({ from, to, id: p.id });
+    if (!from || !to) continue;
+    const fromCat = old.cat || "";
+    const toCat = p.cat || fromCat;
+    if (from === to && fromCat === toCat) continue;
+    out.push({ id: p.id, from, to, fromCat, toCat, temp: String(p.temp || old.temp || "").toUpperCase() });
   }
+  return out;
+}
+
+/**
+ * Misma inscripción (mismo id): si cambió un integrante, reescribe home/away en los
+ * partidos sin resultado y en pendientes. Los jugados quedan con la pareja que los jugó.
+ * @returns {{ matches: object[], renamed: { from: string, to: string, id: string }[] }}
+ */
+export function relabelPairsInMatches(matches = [], fromPairs = [], toPairs = []) {
+  const renames = pairEdits(fromPairs, toPairs).filter((e) => !pairsMatch(e.from, e.to));
   if (!renames.length) return { matches: matches || [], renamed: [] };
 
   const next = (matches || []).map((m) => {
     if (!m || typeof m !== "object") return m;
+    // Lo ya jugado queda con la pareja que lo jugó.
+    if (hasResult(m)) return m;
     let home = m.home;
     let away = m.away;
     let hit = false;

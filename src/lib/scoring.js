@@ -163,20 +163,65 @@ export function describeResult(raw) {
   };
 }
 
+/** Nombres con los que se conoce la fila: el actual y los anteriores (`aka`, por cambio de integrante). */
+function rowNames(row) {
+  return [row.name, ...(Array.isArray(row.aka) ? row.aka : [])].filter(Boolean);
+}
+
 export function findPairIndex(rows, name, cat, temp) {
   let best = -1;
   let bestScore = 0;
+  const tokens = new Set(splitPair(name).flatMap(playerTokens));
   rows.forEach((row, i) => {
     if (row.cat !== cat || String(row.temp).toUpperCase() !== String(temp).toUpperCase()) return;
-    if (!pairsMatch(row.name, name)) return;
-    const tokens = new Set(splitPair(name).flatMap(playerTokens));
-    const score = splitPair(row.name).flatMap(playerTokens).filter((t) => tokens.has(t)).length;
-    if (score > bestScore) {
-      bestScore = score;
-      best = i;
+    for (const label of rowNames(row)) {
+      if (!pairsMatch(label, name)) continue;
+      const score = splitPair(label).flatMap(playerTokens).filter((t) => tokens.has(t)).length;
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
     }
   });
   return best;
+}
+
+/**
+ * Cambios de una inscripción (mismo id) aplicados al ranking: si cambió un integrante, la fila
+ * se renombra y conserva pts/PJ/dif (el nombre viejo queda en `aka` para los resultados ya
+ * jugados); si cambió la categoría, la fila se mueve con sus números.
+ * @param {{ from: string, to: string, fromCat: string, toCat: string, temp: string }[]} edits
+ */
+export function applyPairEdits(rows, edits = []) {
+  const changed = [];
+  for (const e of edits) {
+    const temp = String(e.temp || "").toUpperCase();
+    if (!e.from || !e.to || !e.fromCat || !temp) continue;
+    let i = findPairIndex(rows, e.from, e.fromCat, temp);
+    if (i < 0) continue;
+    if (!pairsMatch(e.from, e.to) && !pairsMatch(rows[i].name, e.to)) {
+      const row = rows[i];
+      const dup = rows.findIndex(
+        (r, j) => j !== i && r.cat === e.fromCat && String(r.temp).toUpperCase() === temp && pairsMatch(r.name, e.to)
+      );
+      if (dup >= 0) {
+        applySide(row, Number(rows[dup].pts) || 0, Number(rows[dup].dif) || 0, 1, Number(rows[dup].pj) || 0);
+        rows.splice(dup, 1);
+        i = rows.indexOf(row);
+      }
+      row.aka = [...new Set([...(Array.isArray(row.aka) ? row.aka : []), row.name])].filter((n) => n !== e.to);
+      row.name = e.to;
+      changed.push({ type: "rename", from: e.from, to: e.to, cat: e.fromCat });
+    }
+    if (e.toCat && e.toCat !== e.fromCat) {
+      const [p1, p2] = splitPair(e.to);
+      if (movePairCategory(rows, { p1, p2, cat: e.toCat, temp }, e.fromCat)) {
+        changed.push({ type: "cat", name: e.to, from: e.fromCat, to: e.toCat });
+      }
+    }
+  }
+  if (changed.length) recomputePositions(rows);
+  return changed;
 }
 
 /** Suma al ranking, con 0 puntos y al final de su categoría, las parejas inscriptas que todavía no están. */

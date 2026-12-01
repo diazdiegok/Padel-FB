@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { addPairsToRanking, applyFixtureResults, movePairCategory, syncRankingToSeasonPairs } from "./scoring.js";
+import { addPairsToRanking, applyFixtureResults, applyPairEdits, movePairCategory, syncRankingToSeasonPairs } from "./scoring.js";
 
 {
   const rows = [
@@ -234,6 +234,35 @@ import { addPairsToRanking, applyFixtureResults, movePairCategory, syncRankingTo
   assert.equal(ana.pj, 1);
   assert.equal(movePairCategory(rows, { ...pair, cat: "B Femenino" }, "B Femenino"), "");
   console.log("ok: cambio de categoría lleva pts/PJ/dif y respeta resultados viejos");
+}
+
+{
+  // Cambio de integrante: la fila se renombra con sus números; los resultados viejos la siguen encontrando.
+  const rows = [
+    { name: "Iván Perez / Fernando Munguia", cat: "A Masculina", pts: 1, pj: 2, dif: -3, pos: 11, temp: "T5" },
+    { name: "Juan Manuel Gonzalez / Fernando Munguia", cat: "A Masculina", pts: 0, pj: 0, dif: 0, pos: 13, temp: "T5" },
+    { name: "Agustin Grippo / Franco Sanchez", cat: "A Masculina", pts: 3, pj: 1, dif: 2, pos: 1, temp: "T5" },
+  ];
+  const edits = [{ from: "Iván Perez / Fernando Munguia", to: "Juan Manuel Gonzalez / Fernando Munguia", fromCat: "A Masculina", toCat: "A Masculina", temp: "T5" }];
+  const changed = applyPairEdits(rows, edits);
+  assert.equal(changed.length, 1);
+  assert.equal(rows.length, 2, "la fila en 0 se absorbe");
+  const row = rows.find((r) => r.name === "Juan Manuel Gonzalez / Fernando Munguia");
+  assert.deepEqual([row.pts, row.pj, row.dif], [1, 2, -3]);
+  assert.deepEqual(row.aka, ["Iván Perez / Fernando Munguia"]);
+  const old = { week: "Fecha 2", temp: "T5", cat: "A Masculina", home: "Agustin Grippo / Franco Sanchez", away: "Iván Perez / Fernando Munguia", result: "", appliedResult: "6/1 6/3" };
+  const report = applyFixtureResults(rows, [old]);
+  assert.deepEqual(report.created, []);
+  assert.equal(rows.length, 2, "no crea la pareja vieja de nuevo");
+  assert.equal(row.pj, 1);
+  assert.equal(applyPairEdits(rows, edits).length, 0, "aplicarlo dos veces no cambia nada");
+
+  // Integrante y categoría juntos.
+  const both = applyPairEdits(rows, [{ from: row.name, to: "Juan Manuel Gonzalez / Luis Nuevo", fromCat: "A Masculina", toCat: "B Masculina", temp: "T5" }]);
+  assert.deepEqual(both.map((c) => c.type), ["rename", "cat"]);
+  assert.equal(row.cat, "B Masculina");
+  assert.equal(row.name, "Juan Manuel Gonzalez / Luis Nuevo");
+  console.log("ok: cambio de integrante conserva pts/PJ/dif y respeta resultados viejos");
 }
 
 console.log("scoring.test.mjs passed");
