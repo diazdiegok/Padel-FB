@@ -133,6 +133,67 @@ export function choiceModal({ title, body, choices = [], cancelLabel = "Cancelar
   });
 }
 
+/** Campos numéricos en el modal. Devuelve `{ [id]: number }` o null si cancela. */
+export function numbersModal({ title, body, fields = [], confirmLabel = "Guardar" }) {
+  return new Promise((resolve) => {
+    const dialog = $("admin-modal");
+    const titleEl = $("admin-modal-title");
+    const bodyEl = $("admin-modal-body");
+    const okBtn = $("admin-modal-ok");
+    const cancelBtn = $("admin-modal-cancel");
+    if (!dialog || !titleEl || !bodyEl || !okBtn || !cancelBtn) {
+      resolve(null);
+      return;
+    }
+    titleEl.textContent = title;
+    bodyEl.innerHTML = `${body ? `<span class="admin-modal-lead">${escAttr(body)}</span>` : ""}
+      <div class="admin-modal-fields">
+        ${fields
+          .map(
+            (f) => `<label>${escAttr(f.label)}
+              <input type="number" step="1" inputmode="numeric" data-field="${escAttr(f.id)}" value="${escAttr(f.value ?? 0)}"${
+                f.min != null ? ` min="${escAttr(f.min)}"` : ""
+              } />
+            </label>`
+          )
+          .join("")}
+      </div>`;
+    okBtn.hidden = false;
+    okBtn.disabled = false;
+    okBtn.textContent = confirmLabel;
+    okBtn.className = "btn btn-lime";
+    cancelBtn.hidden = false;
+    cancelBtn.disabled = false;
+    let settled = false;
+    const cleanup = (value) => {
+      if (settled) return;
+      settled = true;
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+      dialog.onclose = null;
+      bodyEl.textContent = "";
+      if (dialog.open) dialog.close();
+      resolve(value);
+    };
+    okBtn.onclick = () => {
+      const out = {};
+      for (const f of fields) {
+        const raw = bodyEl.querySelector(`[data-field="${CSS.escape(f.id)}"]`)?.value;
+        const n = Math.trunc(Number(raw));
+        out[f.id] = Number.isFinite(n) ? (f.min != null ? Math.max(f.min, n) : n) : 0;
+      }
+      cleanup(out);
+    };
+    cancelBtn.onclick = () => cleanup(null);
+    if (!dialog.open) dialog.showModal();
+    // Si venimos de otro modal, su evento close llega después: no tiene que cancelar este.
+    setTimeout(() => {
+      if (!settled) dialog.onclose = () => cleanup(null);
+    }, 0);
+    bodyEl.querySelector("input")?.select();
+  });
+}
+
 export function noticeModal({ title, body, confirmLabel = "Listo" }) {
   return new Promise((resolve) => {
     const dialog = $("admin-modal");

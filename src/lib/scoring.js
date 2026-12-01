@@ -189,8 +189,9 @@ export function findPairIndex(rows, name, cat, temp) {
 /**
  * Cambios de una inscripción (mismo id) aplicados al ranking: si cambió un integrante, la fila
  * se renombra y conserva pts/PJ/dif (el nombre viejo queda en `aka` para los resultados ya
- * jugados); si cambió la categoría, la fila se mueve con sus números.
- * @param {{ from: string, to: string, fromCat: string, toCat: string, temp: string }[]} edits
+ * jugados); si cambió la categoría, la fila se mueve con sus números, o con `stats` si el
+ * admin los cargó a mano.
+ * @param {{ from: string, to: string, fromCat: string, toCat: string, temp: string, stats?: { pts: number, pj: number, dif: number } }[]} edits
  */
 export function applyPairEdits(rows, edits = []) {
   const changed = [];
@@ -216,12 +217,25 @@ export function applyPairEdits(rows, edits = []) {
     if (e.toCat && e.toCat !== e.fromCat) {
       const [p1, p2] = splitPair(e.to);
       if (movePairCategory(rows, { p1, p2, cat: e.toCat, temp }, e.fromCat)) {
+        if (e.stats) setPairStats(rows, e.to, e.toCat, temp, e.stats);
         changed.push({ type: "cat", name: e.to, from: e.fromCat, to: e.toCat });
       }
     }
   }
   if (changed.length) recomputePositions(rows);
   return changed;
+}
+
+/** Pisa pts/PJ/dif de la fila de la pareja en `cat` (cambio de categoría con puntaje a mano). */
+export function setPairStats(rows, name, cat, temp, stats) {
+  const i = findPairIndex(rows, name, cat, temp);
+  if (i < 0 || !stats) return false;
+  const n = (v) => (Number.isFinite(Number(v)) ? Math.trunc(Number(v)) : 0);
+  rows[i].pts = Math.max(0, n(stats.pts));
+  rows[i].pj = Math.max(0, n(stats.pj));
+  rows[i].dif = n(stats.dif);
+  recomputePositions(rows);
+  return true;
 }
 
 /** Suma al ranking, con 0 puntos y al final de su categoría, las parejas inscriptas que todavía no están. */

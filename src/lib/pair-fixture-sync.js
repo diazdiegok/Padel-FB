@@ -366,7 +366,9 @@ export function pairEdits(fromPairs = [], toPairs = []) {
     const fromCat = old.cat || "";
     const toCat = p.cat || fromCat;
     if (from === to && fromCat === toCat) continue;
-    out.push({ id: p.id, from, to, fromCat, toCat, temp: String(p.temp || old.temp || "").toUpperCase() });
+    const edit = { id: p.id, from, to, fromCat, toCat, temp: String(p.temp || old.temp || "").toUpperCase() };
+    if (toCat !== fromCat && p.catStats && typeof p.catStats === "object") edit.stats = p.catStats;
+    out.push(edit);
   }
   return out;
 }
