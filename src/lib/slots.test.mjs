@@ -1050,6 +1050,13 @@ assert.ok(filled.matches.every((m) => m.time !== "15:00 - 16:30"));
   assert.ok(parked.matches.every((m) => !m.venue));
   assert.ok(parked.details?.length >= 1, "explica por qué se aparcó");
   assert.match(parked.details[0], /Stefania|19:00/i);
+
+  // Un partido jugado no vuelve a pendientes aunque hoy no entre en la inscripción.
+  const played = { ...attached, result: "4/6 5/7", appliedResult: "4/6 5/7" };
+  assert.equal(matchViolatesAvailability(played), false);
+  const kept = parkAvailabilityViolations([played]);
+  assert.equal(kept.parked, 0);
+  assert.deepEqual(kept.matches, [played]);
 }
 
 // Espacios / tildes en nombres y horarios NO disparan falso park.

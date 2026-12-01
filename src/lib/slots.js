@@ -643,6 +643,8 @@ export function availabilityMissDetail(match) {
 /** True si el partido tiene sede/horario y alguna punta no puede jugar ahí. */
 export function matchViolatesAvailability(match) {
   if (!match || !isRealPairMatch(match)) return false;
+  // Lo jugado ya está en el ranking: no se vuelve a pendientes aunque la inscripción haya cambiado.
+  if (String(match.result || "").trim() || String(match.appliedResult || "").trim()) return false;
   // Admin eligió a propósito un turno “cercano” (afloja inscripción).
   if (match.flexAvail) return false;
   if (!String(match.day || "").trim() || !String(match.time || "").trim()) return false;

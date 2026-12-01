@@ -543,6 +543,20 @@
     "flexAvail": true
   },
   {
+    "week": "Fecha 1",
+    "day": "Miércoles",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "20:30 - 22:00",
+    "venue": "Open Padel",
+    "court": "Cancha 1",
+    "home": "Juan Leban / German Truffer",
+    "away": "Luciano Loizate / Carlos Dinamo",
+    "result": "4/6 5/7",
+    "appliedResult": "4/6 5/7"
+  },
+  {
     "week": "Fecha 2",
     "day": "Jueves",
     "date": "",
