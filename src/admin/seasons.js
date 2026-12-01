@@ -200,15 +200,18 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
         seasonPhase: currentPhase(),
         seasonVenues: { ...(remote.seasonVenues || {}), ...seasonVenues },
       };
-      if (String(remote.seasonPhase || "").toLowerCase() !== nextSite.seasonPhase) {
+      const phaseChanged = String(remote.seasonPhase || "").toLowerCase() !== nextSite.seasonPhase;
+      if (phaseChanged) {
         nextSite.scheduleOpen = nextSite.seasonPhase === "live";
       }
       const files = [{ path: SITE_PATH, content: JSON.stringify(nextSite, null, 2) + "\n" }];
-      if (nextSite.seasonPhase === "live" || nextSite.seasonPhase === "done") {
+      // Solo al pasar a En juego/Finalizada: si después se abrió a mano, republicar no la cierra.
+      if (phaseChanged && (nextSite.seasonPhase === "live" || nextSite.seasonPhase === "done")) {
         const remoteConfig = await api.readRemoteJson(PAIRS_CONFIG_PATH, ctx.pairsConfig || {});
         const nextConfig = {
           ...(remoteConfig && typeof remoteConfig === "object" ? remoteConfig : {}),
           open: false,
+          manualOpen: false,
         };
         files.push({ path: PAIRS_CONFIG_PATH, content: JSON.stringify(nextConfig, null, 2) + "\n" });
         ctx.pairsConfig = { ...(ctx.pairsConfig || {}), ...nextConfig, open: false };
@@ -248,7 +251,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
   }
 
   function closePairsLocal() {
-    ctx.pairsConfig = { ...(ctx.pairsConfig || {}), open: false };
+    ctx.pairsConfig = { ...(ctx.pairsConfig || {}), open: false, manualOpen: false };
     const box = $("pairs-open");
     if (box) box.checked = false;
     const status = $("pairs-status");
@@ -292,6 +295,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
       const nextConfig = {
         ...(remoteConfig && typeof remoteConfig === "object" ? remoteConfig : {}),
         open: false,
+        manualOpen: false,
       };
       await api.publishFiles(
         [

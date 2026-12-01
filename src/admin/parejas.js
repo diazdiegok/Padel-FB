@@ -277,6 +277,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     ].join("");
   }
 
+  /** Con la temporada En juego o Finalizada, la inscripción solo queda abierta si se abrió a mano. */
   function inscriptionLocked() {
     const phase = String(ctx.siteData.seasonPhase || "").toLowerCase();
     return phase === "live" || phase === "done";
@@ -284,7 +285,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
 
   function fillConfig() {
     const cfg = ctx.pairsConfig;
-    $("pairs-open").checked = !inscriptionLocked() && cfg.open !== false;
+    $("pairs-open").checked = cfg.open !== false && (!inscriptionLocked() || cfg.manualOpen === true);
     $("pairs-deadline").value = validDeadline(cfg.deadline);
     $("pairs-title").value = cfg.title || COPY.title;
     $("pairs-intro").value = cfg.intro || COPY.intro;
@@ -299,7 +300,8 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
   function readConfig() {
     const text = (id, max, fallback) => $(id).value.trim().slice(0, max) || fallback;
     return {
-      open: inscriptionLocked() ? false : $("pairs-open").checked,
+      open: $("pairs-open").checked,
+      manualOpen: inscriptionLocked() && $("pairs-open").checked,
       deadline: validDeadline($("pairs-deadline").value),
       title: text("pairs-title", 80, COPY.title),
       intro: text("pairs-intro", 400, COPY.intro),
