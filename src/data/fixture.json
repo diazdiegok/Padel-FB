@@ -1642,17 +1642,18 @@
   },
   {
     "week": "Fecha 3",
-    "day": "Sábado",
+    "day": "Viernes",
     "date": "",
     "temp": "T5",
     "cat": "C Masculina",
-    "time": "16:30 - 18:00",
+    "time": "21:30 - 23:00",
     "venue": "Open Padel",
-    "court": "Cancha 2",
+    "court": "Cancha 1",
     "home": "Nelson Fernando Montorfano / Jonatan Gaston Jerez",
     "away": "Gaston Enrique / Abel Alejandro Flematti",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 3",
