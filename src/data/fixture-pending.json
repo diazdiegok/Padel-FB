@@ -1033,5 +1033,27 @@
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
+    "avail": "Martes 18:00 - 21:00 · Viernes 18:30 - 22:00 · Sábado 09:00 - 22:00",
+    "days": {
+      "Martes": "18:00 - 21:00",
+      "Viernes": "18:30 - 22:00",
+      "Sábado": "09:00 - 22:00"
+    },
+    "week": "Fecha 3",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Agostina Florencia Ava / Johanna Melina Albornoz",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
   }
 ]

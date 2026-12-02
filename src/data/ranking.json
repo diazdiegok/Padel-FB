@@ -8843,7 +8843,7 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 23,
+    "pos": 24,
     "temp": "T5"
   },
   {
@@ -9152,7 +9152,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 27,
+    "pos": 28,
     "temp": "T5"
   },
   {
@@ -9206,7 +9206,7 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 24,
+    "pos": 25,
     "temp": "T5"
   },
   {
@@ -9425,7 +9425,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 26,
+    "pos": 27,
     "temp": "T5"
   },
   {
@@ -9578,7 +9578,7 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 25,
+    "pos": 26,
     "temp": "T5"
   },
   {
@@ -9641,16 +9641,16 @@
     "pts": 0,
     "pj": 0,
     "dif": 0,
-    "pos": 22,
+    "pos": 23,
     "temp": "T5"
   },
   {
-    "name": "Ava Agostina Florencia / Johanna Melina Albornoz",
+    "name": "Agostina Florencia Ava / Johanna Melina Albornoz",
     "cat": "C Femenino",
     "pts": 0,
     "pj": 0,
     "dif": 0,
-    "pos": 28,
+    "pos": 22,
     "temp": "T5"
   }
 ]
