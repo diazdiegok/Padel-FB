@@ -1421,8 +1421,8 @@
     "temp": "T5",
     "cat": "B Masculina",
     "time": "20:30 - 22:00",
-    "venue": "Open Padel",
-    "court": "Cancha 1",
+    "venue": "Palermo Padel",
+    "court": "Cancha 2",
     "home": "Claudio Roldán / Joaquin Roldán",
     "away": "Francisco Espinoza / Joaquin Rodriguez",
     "result": "",
@@ -1463,8 +1463,8 @@
     "temp": "T5",
     "cat": "B Masculina",
     "time": "22:00 - 23:30",
-    "venue": "Open Padel",
-    "court": "Cancha 1",
+    "venue": "Palermo Padel",
+    "court": "Cancha 2",
     "home": "Alexis Sostersich / José Sagasta",
     "away": "Milton Reatto / Joaquín Lucero",
     "result": "",
@@ -1773,5 +1773,19 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "week": "Fecha 3",
+    "day": "Sábado",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Femenino",
+    "time": "10:30 - 12:00",
+    "venue": "La manzana Padel",
+    "court": "Cancha 1",
+    "home": "Priscila Oroño / Melanie Rivero",
+    "away": "Valentina Laikan / Bernardita Cuello",
+    "result": "",
+    "appliedResult": ""
   }
 ]

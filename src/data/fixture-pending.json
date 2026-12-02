@@ -688,30 +688,6 @@
   },
   {
     "pending": true,
-    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 15:00 - 18:00 · Martes 09:00 - 18:00 · Jueves 09:00 - 17:00 · Viernes 15:00 - 19:00 · Sábado 09:00 - 12:00",
-    "days": {
-      "Lunes": "15:00 - 18:00",
-      "Martes": "09:00 - 18:00",
-      "Jueves": "09:00 - 17:00",
-      "Viernes": "15:00 - 19:00",
-      "Sábado": "09:00 - 12:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Valentina Laikan / Bernardita Cuello",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
     "avail": "Lunes 20:00 - 22:30 · Martes 20:00 - 22:30 · Viernes 20:00 - 23:00",
     "days": {
@@ -778,30 +754,6 @@
     "venue": "",
     "court": "",
     "home": "Juan Leban / German Truffer",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
-    "avail": "Lunes 22:00 - 23:30 · Martes 19:00 - 00:00 · Miércoles 22:00 - 23:30 · Viernes 22:00 - 23:30 · Sábado 10:00 - 22:00",
-    "days": {
-      "Lunes": "22:00 - 23:30",
-      "Martes": "19:00 - 00:00",
-      "Miércoles": "22:00 - 23:30",
-      "Viernes": "22:00 - 23:30",
-      "Sábado": "10:00 - 22:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Priscila Oroño / Melanie Rivero",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
@@ -1021,52 +973,6 @@
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
     "days": {
-      "Lunes": "20:00 - 23:00",
-      "Martes": "20:00 - 22:00",
-      "Viernes": "20:00 - 00:00"
-    },
-    "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 3",
-    "week": "Fecha 1",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Juan Manuel Gonzalez / Fernando Munguia",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
-    "days": {
-      "Lunes": "20:00 - 23:00",
-      "Martes": "20:00 - 22:00",
-      "Viernes": "20:00 - 00:00"
-    },
-    "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 3",
-    "week": "Fecha 2",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Juan Manuel Gonzalez / Fernando Munguia",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
-    "days": {
       "Martes": "18:00 - 21:00",
       "Viernes": "18:30 - 22:00",
       "Sábado": "09:00 - 22:00"
@@ -1105,52 +1011,6 @@
     "venue": "",
     "court": "",
     "home": "Agostina Florencia Ava / Johanna Melina Albornoz",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
-    "days": {
-      "Lunes": "13:00 - 22:00",
-      "Martes": "13:00 - 22:00",
-      "Miércoles": "13:00 - 22:00"
-    },
-    "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 3",
-    "week": "Fecha 1",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Andrés Gasparrini / Luca Del Porto Lacorazza",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
-    "days": {
-      "Lunes": "13:00 - 22:00",
-      "Martes": "13:00 - 22:00",
-      "Miércoles": "13:00 - 22:00"
-    },
-    "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 3",
-    "week": "Fecha 2",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Andrés Gasparrini / Luca Del Porto Lacorazza",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
