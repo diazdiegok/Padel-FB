@@ -23,6 +23,7 @@ import {
   fileOwedRecoveries,
   importRecoveryDebts,
   isMakeupPending,
+  renamedPairAlreadyPlayed,
   isNotPlaying,
   normalizeRecoveryWeeks,
   isPendingMatch,
@@ -830,6 +831,16 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       .map((m, i) => ({ m, i }))
       .filter(({ m }) => {
         if (seasonOf(m) !== filterTemp || !isMakeupPending(m) || isNotPlaying(m)) return false;
+        if (
+          renamedPairAlreadyPlayed(m, {
+            week: filterWeek,
+            aliases: ctx.rows || [],
+            pools: [ctx.results || [], ctx.fixture || []],
+            pairs: ctx.pairs || [],
+          })
+        ) {
+          return false;
+        }
         if ((m.recoveredIn || "") === filterWeek) return true;
         return !m.recoveredIn && (m.week || "") === filterWeek;
       });
@@ -2599,6 +2610,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
 
     async function recoverRowsForWeek() {
       await ensureContactsLoaded();
+      syncRecoveries();
       const list = recoverRows().map(({ m }) => m);
       return recoverDriveRows(
         list,

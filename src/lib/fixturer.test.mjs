@@ -14,6 +14,7 @@ import {
   groupRecoverRows,
   importRecoveryDebts,
   isMakeupPending,
+  renamedPairAlreadyPlayed,
   isNotPlaying,
   adminFixtureRows,
   isPendingMatch,
@@ -687,6 +688,156 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   const out = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 2", history: matches, pairs, aliases });
   const debts = out.matches.filter((x) => x.recoverFrom);
   assert.deepEqual(debts.map((x) => x.home), [], "nadie debe Fecha 1");
+}
+
+// Reemplazo: si ya jugaron esas fechas con el compañero anterior, no van a recuperar
+// aunque el recupero se haya armado con el nombre nuevo.
+{
+  const played = (week, home, away, result = "6/3 6/3") => ({
+    week,
+    temp: "T5",
+    cat: "C Masculina",
+    home,
+    away,
+    result,
+    appliedResult: result,
+  });
+  const gasparrini = "Andrés Gasparrini / Luca Del Porto Lacorazza";
+  const viejo = "Andrés Gasparrini / Tomas Zabala";
+  const matches = [
+    played("Fecha 1", viejo, "Choco Muñoz / Felipe Muñoz"),
+    played("Fecha 2", viejo, "Tomás Rodríguez / Sergio Alem"),
+    played("Fecha 3", gasparrini, "Luis Roberto Herrera / Carlos Cantagallo"),
+    {
+      pending: true,
+      recoverFrom: "Fecha 1",
+      recoveredIn: "Fecha 3",
+      week: "Fecha 1",
+      temp: "T5",
+      cat: "C Masculina",
+      home: gasparrini,
+      away: PENDING_AWAY,
+      reason: "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    },
+  ];
+  const pairs = [
+    { id: "ag", temp: "T5", cat: "C Masculina", p1: "Andrés Gasparrini", p2: "Luca Del Porto Lacorazza" },
+    { id: "lh", temp: "T5", cat: "C Masculina", p1: "Luis Roberto Herrera", p2: "Carlos Cantagallo" },
+  ];
+  const aliases = [{ name: gasparrini, aka: [viejo], temp: "T5", cat: "C Masculina" }];
+  const out = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 4", history: matches, pairs, aliases });
+  assert.equal(
+    out.matches.some((m) => isMakeupPending(m) && m.home === gasparrini),
+    false,
+    "el reemplazo que ya tiene las fechas no recupera"
+  );
+}
+
+// Sin aka en el ranking: el compañero reemplazado igual cuenta, y si falta una fecha sí recupera.
+{
+  const cat = "A Masculina";
+  const nuevo = "Juan Manuel Gonzalez / Fernando Munguia";
+  const viejo = "Iván Perez / Fernando Munguia";
+  const rival = "Ariel Enrique / Marcelo Enrique";
+  const otro = "Agustin Grippo / Franco Sanchez";
+  const row = (week, home, away, result = "6/1 6/3") => ({
+    week,
+    temp: "T5",
+    cat,
+    home,
+    away,
+    result,
+    appliedResult: result,
+  });
+  const pairs = [
+    { id: "pm", temp: "T5", cat, p1: "Juan Manuel Gonzalez", p2: "Fernando Munguia" },
+    { id: "ae", temp: "T5", cat, p1: "Ariel Enrique", p2: "Marcelo Enrique" },
+    { id: "ag", temp: "T5", cat, p1: "Agustin Grippo", p2: "Franco Sanchez" },
+  ];
+  const alDia = [
+    row("Fecha 1", rival, viejo),
+    row("Fecha 1", otro, "Imanol Agnoli / Hernan Masine"),
+    row("Fecha 2", otro, viejo),
+    row("Fecha 2", rival, "Imanol Agnoli / Hernan Masine"),
+  ];
+  const completo = importRecoveryDebts(alDia, { temp: "T5", week: "Fecha 3", history: alDia, pairs });
+  assert.equal(
+    completo.matches.some((m) => isMakeupPending(m) && m.home === nuevo),
+    false,
+    "con los dos partidos del compañero anterior no recupera"
+  );
+  const corto = [
+    row("Fecha 1", rival, viejo),
+    row("Fecha 1", otro, "Imanol Agnoli / Hernan Masine"),
+    row("Fecha 2", otro, "Imanol Agnoli / Hernan Masine"),
+    {
+      pending: true,
+      recoverFrom: "Fecha 2",
+      recoveredIn: "Fecha 3",
+      week: "Fecha 2",
+      temp: "T5",
+      cat,
+      home: nuevo,
+      away: PENDING_AWAY,
+      reason: "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
+    },
+  ];
+  const debe = importRecoveryDebts(corto, { temp: "T5", week: "Fecha 3", history: corto, pairs });
+  const deuda = debe.matches.filter((m) => isMakeupPending(m) && m.home === nuevo);
+  assert.equal(deuda.length, 1, "si el total no cierra, recupera la fecha que falta");
+  assert.equal(deuda[0].recoverFrom, "Fecha 2");
+}
+
+// El pegado a Drive usa el PJ del ranking: sin el partido viejo en el fixture, igual no recupera.
+{
+  const nuevo = "Juan Manuel Gonzalez / Fernando Munguia";
+  const cat = "A Masculina";
+  const played = (week, home, away) => ({
+    week,
+    temp: "T5",
+    cat,
+    home,
+    away,
+    result: "6/3 6/3",
+    appliedResult: "6/3 6/3",
+  });
+  const debt = {
+    pending: true,
+    recoverFrom: "Fecha 2",
+    recoveredIn: "Fecha 3",
+    week: "Fecha 2",
+    temp: "T5",
+    cat,
+    home: nuevo,
+    away: PENDING_AWAY,
+    reason: "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
+  };
+  const matches = [
+    played("Fecha 1", "Ariel Enrique / Marcelo Enrique", "Agustin Grippo / Franco Sanchez"),
+    played("Fecha 2", "Ariel Enrique / Marcelo Enrique", "Imanol Agnoli / Hernan Masine"),
+    debt,
+  ];
+  const aliases = [{ name: nuevo, aka: ["Iván Perez / Fernando Munguia"], pj: 2, cat, temp: "T5" }];
+  const pairs = [{ temp: "T5", cat, p1: "Juan Manuel Gonzalez", p2: "Fernando Munguia" }];
+  const out = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 3", history: matches, pairs, aliases });
+  assert.equal(out.matches.includes(debt), false, "el total de PJ ya está, no recupera");
+  assert.equal(
+    renamedPairAlreadyPlayed(debt, { week: "Fecha 3", aliases, pools: [matches] }),
+    true,
+    "con el total completo no se muestra en Recuperan"
+  );
+  const short = { ...aliases[0], pj: 1 };
+  const missing = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 3", history: matches, pairs, aliases: [short] });
+  assert.equal(
+    missing.matches.some((m) => isMakeupPending(m) && m.home === nuevo && m.recoverFrom === "Fecha 2"),
+    true,
+    "con el total corto sí recupera la fecha que falta"
+  );
+  assert.equal(
+    renamedPairAlreadyPlayed(debt, { week: "Fecha 3", aliases: [], pools: [matches], pairs }),
+    false,
+    "sin nombre anterior no se esconde una deuda real"
+  );
 }
 
 console.log("ok");

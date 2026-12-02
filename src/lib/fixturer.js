@@ -1,6 +1,6 @@
 import { DAYS, isAbandonedPair, pairLabel } from "./disponibilidad.js";
 import { weekKey, weekNumber } from "./liga.js";
-import { findPairIndex, fold, pairsMatch, parseWalkover } from "./scoring.js";
+import { findPairIndex, fold, pairsMatch, parseWalkover, playersMatch, splitPair } from "./scoring.js";
 
 export const MATCH_MINUTES = 90;
 export const PENDING_AWAY = "Pendiente / Pendiente";
@@ -197,6 +197,33 @@ function involvesPair(m, name) {
   return !isPendingMatch(m) && pairsMatch(m.away, name);
 }
 
+/** Un solo jugador en común: la ficha siguió, con el compañero reemplazado. */
+function onePlayerContinues(oldLabel, newLabel) {
+  if (!oldLabel || !newLabel || pairsMatch(oldLabel, newLabel)) return false;
+  const oldP = splitPair(oldLabel);
+  const newP = splitPair(newLabel);
+  if (oldP.length < 2 || newP.length < 2) return false;
+  const shared = newP.filter((player) => oldP.some((other) => playersMatch(player, other))).length;
+  return shared === 1;
+}
+
+function uniquePairNames(labels) {
+  const out = [];
+  for (const label of labels || []) {
+    const name = String(label || "").trim();
+    if (!name || out.some((other) => pairsMatch(other, name))) continue;
+    out.push(name);
+  }
+  return out;
+}
+
+/** Deuda explícita (no se presentó / no juega). No se cancela por el conteo de la pareja nueva. */
+function keepsExplicitDebt(m) {
+  if (m?.woKey) return true;
+  const reason = String(m?.reason || "");
+  return /no se presentó/i.test(reason) || /^no jugó/i.test(reason);
+}
+
 /** Partido de la fecha, no el que se está recuperando. */
 function isWeekMatch(m) {
   return isRealPairMatch(m) && !m.recoverFrom;
@@ -307,7 +334,9 @@ export function fileOwedRecoveries({ published = [], results = [], owed = [] } =
  * En Fecha 2, quien tiene 0 partidos jugados recupera Fecha 1.
  * El partido queda en la fecha que falta: no se copia como un segundo partido de esta fecha.
  * Lo jugado cuenta en cualquier categoría de la temporada (ascensos) y con nombres anteriores
- * (`aliases`: filas del ranking con `aka`).
+ * (`aliases`: filas del ranking con `aka`, o el compañero que se reemplazó en la misma ficha).
+ * Si cambió un integrante, esos PJ se mantienen. Con el total completo no va a Recuperan;
+ * si le falta alguno, recupera solo esa fecha.
  */
 export function importRecoveryDebts(matches = [], { temp = "", week = "", history = null, pairs = [], aliases = [] } = {}) {
   const season = String(temp || "").toUpperCase();
@@ -324,10 +353,6 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
   const akaRows = (aliases || []).filter(
     (r) => r?.name && Array.isArray(r.aka) && r.aka.length && String(r.temp || season).toUpperCase() === season
   );
-  const namesOf = (label) => {
-    const row = akaRows.find((r) => pairsMatch(r.name, label) || r.aka.some((a) => pairsMatch(a, label)));
-    return row ? [row.name, ...row.aka] : [label];
-  };
 
   // Sacá pendientes de recupero/normal de parejas que abandonaron.
   const beforePrune = list.length;
@@ -338,6 +363,90 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
   let added = normalized.changed + (beforePrune - list.length);
 
   const seasonRows = pool.filter((m) => sameSeason(m, season));
+  const activePairs = (pairs || [])
+    .filter((p) => !isAbandonedPair(p) && String(p?.temp || "").toUpperCase() === season && p?.p1 && p?.p2 && p?.cat)
+    .map((p) => ({ label: pairLabel(p), cat: p.cat || "" }));
+  const groups = [];
+  const groupOf = (label) => groups.find((g) => g.names.some((n) => pairsMatch(n, label)));
+  for (const row of akaRows) {
+    if (!groupOf(row.name)) groups.push({ names: uniquePairNames([row.name, ...row.aka]) });
+  }
+  for (const active of activePairs) {
+    if (!groupOf(active.label)) groups.push({ names: [active.label] });
+  }
+  const historical = [];
+  const remember = (label) => {
+    const name = String(label || "").trim();
+    if (!name || isPlaceholderPair(name) || isAbandonedName(name)) return;
+    if (historical.some((other) => pairsMatch(other, name))) return;
+    historical.push(name);
+  };
+  for (const m of seasonRows) {
+    remember(m.home);
+    if (!isPendingMatch(m)) remember(m.away);
+  }
+  const catsOfLabel = (label) => {
+    const cats = new Set();
+    for (const m of seasonRows) {
+      if (!m?.cat) continue;
+      if (pairsMatch(m.home, label) || (!isPendingMatch(m) && pairsMatch(m.away, label))) cats.add(m.cat);
+    }
+    return cats;
+  };
+  for (const oldLabel of historical) {
+    if (groupOf(oldLabel)) continue;
+    const oldCats = catsOfLabel(oldLabel);
+    const hits = activePairs.filter((a) => oldCats.has(a.cat) && onePlayerContinues(oldLabel, a.label));
+    if (hits.length !== 1) continue;
+    const group = groupOf(hits[0].label);
+    if (group) group.names.push(oldLabel);
+    else groups.push({ names: [hits[0].label, oldLabel] });
+  }
+  const namesOf = (label) => {
+    const group = groupOf(label);
+    return group ? group.names.slice() : [String(label || "").trim()];
+  };
+  const weekCoveredForNames = (names, week) =>
+    names.some((n) => weekCoveredForPair(pool, n, week, season) || weekCoveredForPair(list, n, week, season));
+  const rankedPj = (names, cat) => {
+    let n = 0;
+    for (const row of akaRows) {
+      if (cat && row.cat && row.cat !== cat) continue;
+      const labels = [row.name, ...(Array.isArray(row.aka) ? row.aka : [])];
+      if (!names.some((name) => labels.some((label) => pairsMatch(label, name)))) continue;
+      n = Math.max(n, Number(row.pj) || 0);
+    }
+    return n;
+  };
+  const playedCount = (names, weeks) => {
+    const want = new Set(weeks || []);
+    const seen = new Set();
+    let n = 0;
+    for (const m of seasonRows) {
+      if (!want.has(m.week || "")) continue;
+      if (!isRealPairMatch(m) || isPendingMatch(m) || m.dupHold) continue;
+      if (!names.some((name) => involvesPair(m, name))) continue;
+      const result = String(m.appliedResult || m.result || "").trim();
+      if (result) {
+        const wo = parseWalkover(result);
+        if (wo) {
+          const home = names.some((name) => pairsMatch(m.home, name));
+          if (wo.homeWin ? !home : home) continue;
+        }
+      }
+      const key = `${m.week || ""}|${fold(m.home)}|${fold(m.away)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      n += 1;
+    }
+    return n;
+  };
+  // Total de la pareja renombrada (nombre nuevo + anterior, o el PJ que ya guardó el ranking).
+  const totalOk = (names, cat, playedWeeks) => {
+    const listNames = uniquePairNames(names);
+    if (listNames.length < 2 || !playedWeeks?.length) return false;
+    return Math.max(playedCount(listNames, playedWeeks), rankedPj(listNames, cat)) >= playedWeeks.length;
+  };
   const cats = [
     ...new Set(
       [
@@ -349,6 +458,7 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
     ),
   ];
   let waiting = 0;
+  const weeksByCat = new Map();
 
   for (const cat of cats) {
     const catRows = seasonRows.filter((m) => (m.cat || "") === cat);
@@ -360,6 +470,7 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
       ),
     ].sort((a, b) => weekNumber(a) - weekNumber(b));
     if (!playedWeeks.length) continue;
+    weeksByCat.set(cat, playedWeeks);
 
     const people = [];
     const pushPerson = (label, extra = {}) => {
@@ -380,7 +491,9 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
     }
 
     for (const person of people) {
-      const names = namesOf(person.name);
+      const names = uniquePairNames(namesOf(person.name));
+      // Cambió el integrante y el total de partidos ya cierra: no se arma recupero.
+      if (totalOk(names, cat, playedWeeks)) continue;
       const missed = playedWeeks.filter((from) => {
         const inWeek = seasonRows.filter((m) => (m.week || "") === from);
         return !inWeek.some((m) => isWeekMatch(m) && names.some((n) => involvesPair(m, n)));
@@ -388,14 +501,14 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
       if (!missed.length) continue;
       for (const from of missed) {
         waiting += 1;
-        if (recoverySettled(list, person.name, from, season) || recoverySettled(pool, person.name, from, season)) continue;
+        if (names.some((n) => recoverySettled(list, n, from, season) || recoverySettled(pool, n, from, season))) continue;
         const parked = list.some(
           (m) =>
             sameSeason(m, season) &&
             (m.week || "") === from &&
             (m.cat || "") === cat &&
             isRecoverLater(m) &&
-            pairsMatch(m.home, person.name)
+            names.some((n) => pairsMatch(m.home, n))
         );
         if (parked) continue;
         const src = list.find(
@@ -407,7 +520,7 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
             !m.recoverFrom &&
             !m.recoverLater &&
             !m.notPlaying &&
-            pairsMatch(m.home, person.name)
+            names.some((n) => pairsMatch(m.home, n))
         );
         const remembered = catRows.find((m) => (m.week || "") === from && isPendingMatch(m) && pairsMatch(m.home, person.name));
         const days =
@@ -416,6 +529,7 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
           (person.days && typeof person.days === "object" && person.days) ||
           null;
         if (src) {
+          src.home = person.name;
           src.recoverFrom = from;
           src.recoveredIn = week;
           src.pending = true;
@@ -448,6 +562,19 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
       }
     }
   }
+
+  // Reemplazo que ya completó las fechas: el recupero viejo (armado con el nombre nuevo
+  // o antes de enlazar al compañero anterior) no se queda.
+  const beforeQuota = list.length;
+  list = list.filter((m) => {
+    if (!sameSeason(m, season) || !isMakeupPending(m) || keepsExplicitDebt(m)) return true;
+    const names = uniquePairNames(namesOf(m.home));
+    const from = String(m.recoverFrom || m.week || "").trim();
+    if (from && weekCoveredForNames(names, from)) return false;
+    if (totalOk(names, m.cat || "", weeksByCat.get(m.cat || "") || [])) return false;
+    return true;
+  });
+  added += beforeQuota - list.length;
 
   // «No juegan Fecha N» recupera en la siguiente aunque esa fecha todavía no tenga otros partidos.
   for (const m of list) {
@@ -482,8 +609,8 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
   for (const m of list) {
     if (!sameSeason(m, season) || !isMakeupPending(m)) continue;
     const debtWeek = String(m.recoverFrom || m.week || "").trim();
-    // La fecha ya tiene PJ o partido armado: no se arrastra como otra recuperación.
-    if (weekCoveredForPair(list, m.home, debtWeek, season)) continue;
+    // La fecha ya tiene PJ o partido armado (también con el compañero anterior): no se arrastra.
+    if (weekCoveredForNames(uniquePairNames(namesOf(m.home)), debtWeek)) continue;
     const shown = weekNumber(m.recoveredIn || "");
     if (shown > 0 && shown < here) {
       m.recoveredIn = week;
@@ -496,6 +623,81 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
     }
   }
   return { matches: list, added, waiting };
+}
+
+/**
+ * Pareja con integrante cambiado que ya tiene el total de partidos de las fechas jugadas.
+ * Esas no se listan en Recuperan ni se pegan en Drive. Si el total no cierra, la fecha
+ * que de verdad falta sigue. Un W.O. o un «no juega» no se toca.
+ */
+export function renamedPairAlreadyPlayed(match, { week = "", aliases = [], pools = [], pairs = [] } = {}) {
+  if (!isMakeupPending(match) || keepsExplicitDebt(match)) return false;
+  const season = String(match.temp || "").toUpperCase();
+  const cat = match.cat || "";
+  const home = String(match.home || "").trim();
+  if (!home) return false;
+  const names = [home];
+  let ranked = 0;
+  for (const r of aliases || []) {
+    if (!r?.name || !Array.isArray(r.aka) || !r.aka.length) continue;
+    if (String(r.temp || season).toUpperCase() !== season) continue;
+    if (cat && r.cat && r.cat !== cat) continue;
+    const labels = [r.name, ...r.aka];
+    if (!labels.some((label) => pairsMatch(label, home))) continue;
+    for (const label of labels) {
+      if (!names.some((name) => pairsMatch(name, label))) names.push(label);
+    }
+    ranked = Math.max(ranked, Number(r.pj) || 0);
+  }
+  const active = (pairs || []).filter(
+    (p) => !isAbandonedPair(p) && String(p?.temp || "").toUpperCase() === season && p?.p1 && p?.p2 && (!cat || p.cat === cat)
+  );
+  for (const pool of pools || []) {
+    for (const row of Array.isArray(pool) ? pool : []) {
+      if (String(row?.temp || "").toUpperCase() !== season) continue;
+      if (cat && row.cat && row.cat !== cat) continue;
+      const sides = [row.home];
+      if (!isPendingMatch(row)) sides.push(row.away);
+      for (const label of sides) {
+        const name = String(label || "").trim();
+        if (!name || isPlaceholderPair(name) || names.some((known) => pairsMatch(known, name))) continue;
+        if (!onePlayerContinues(name, home)) continue;
+        if (active.some((p) => pairsMatch(pairLabel(p), name))) continue;
+        names.push(name);
+      }
+    }
+  }
+  if (names.length < 2) return false;
+  const here = weekNumber(week || match.recoveredIn || "");
+  const played = new Set();
+  let got = 0;
+  const seen = new Set();
+  for (const pool of pools || []) {
+    for (const row of Array.isArray(pool) ? pool : []) {
+      if (String(row?.temp || "").toUpperCase() !== season || (row.cat || "") !== cat) continue;
+      if (!isWeekMatch(row)) continue;
+      const n = weekNumber(row.week);
+      if (!(n > 0 && here && n < here)) continue;
+      played.add(row.week);
+      if (!names.some((name) => involvesPair(row, name))) continue;
+      const result = String(row.appliedResult || row.result || "").trim();
+      if (result) {
+        const wo = parseWalkover(result);
+        if (wo) {
+          const homeSide = names.some((name) => pairsMatch(row.home, name));
+          if (wo.homeWin ? !homeSide : homeSide) continue;
+        }
+      }
+      const key = `${row.week || ""}|${fold(row.home)}|${fold(row.away)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      got += 1;
+    }
+  }
+  if (played.size && Math.max(got, ranked) >= played.size) return true;
+  const from = String(match.recoverFrom || match.week || "").trim();
+  if (from && names.some((name) => (pools || []).some((pool) => weekCoveredForPair(pool, name, from, season)))) return true;
+  return false;
 }
 
 /** Si se quita el pendiente de recupero, la deuda vuelve a estar libre para otra fecha. */
