@@ -1758,5 +1758,20 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "week": "Fecha 3",
+    "day": "Jueves",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "21:00 - 22:30",
+    "venue": "La manzana Padel",
+    "court": "Cancha 1",
+    "home": "Romina Parra / Clarisa Bluotto",
+    "away": "Agostina Florencia Ava / Johanna Melina Albornoz",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]
