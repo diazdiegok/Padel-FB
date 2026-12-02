@@ -1,5 +1,5 @@
 import { isPendingMatch } from "./fixturer.js";
-import { fold, pairsMatch } from "./scoring.js";
+import { fold, pairsMatch, playersMatch, splitPair } from "./scoring.js";
 
 export const DRIVE_FIELDS = [
   "fecha",
@@ -64,17 +64,61 @@ export function driveRowHasResult(row) {
   return String(row?.resultado || "").trim().length > 0;
 }
 
+/** Un solo jugador en común: cambió el integrante, es la misma ficha. */
+function onePlayerContinues(oldLabel, newLabel) {
+  if (!oldLabel || !newLabel || pairsMatch(oldLabel, newLabel)) return false;
+  const oldP = splitPair(oldLabel);
+  const newP = splitPair(newLabel);
+  if (oldP.length < 2 || newP.length < 2) return false;
+  const shared = newP.filter((player) => oldP.some((other) => playersMatch(player, other))).length;
+  return shared === 1;
+}
+
+function sameCategory(a, b) {
+  const catA = fold(a?.categoria);
+  const catB = fold(b?.categoria);
+  return !catA || !catB || catA === catB;
+}
+
 /** Mismo partido: misma categoría y las dos parejas (aunque cambien de lado). */
 export function sameDriveMatch(a, b) {
   if (!a || !b) return false;
   if (!String(a.pareja1 || "").trim() || !String(b.pareja1 || "").trim()) return false;
   if (!String(a.pareja2 || "").trim() || !String(b.pareja2 || "").trim()) return false;
-  const catA = fold(a.categoria);
-  const catB = fold(b.categoria);
-  if (catA && catB && catA !== catB) return false;
+  if (!sameCategory(a, b)) return false;
   const direct = pairsMatch(a.pareja1, b.pareja1) && pairsMatch(a.pareja2, b.pareja2);
   const swap = pairsMatch(a.pareja1, b.pareja2) && pairsMatch(a.pareja2, b.pareja1);
   return direct || swap;
+}
+
+/**
+ * El mismo cruce después de cambiar un integrante: el rival coincide y la otra punta
+ * sigue con un solo jugador. La pareja vieja no es un partido aparte.
+ */
+export function renamedDriveMatch(a, b) {
+  if (!a || !b || sameDriveMatch(a, b)) return false;
+  if (!String(a.pareja1 || "").trim() || !String(b.pareja1 || "").trim()) return false;
+  if (!String(a.pareja2 || "").trim() || !String(b.pareja2 || "").trim()) return false;
+  if (!sameCategory(a, b)) return false;
+  const side = (left, right) => (pairsMatch(left, right) ? "same" : onePlayerContinues(left, right) ? "renamed" : "");
+  const direct = side(a.pareja1, b.pareja1) === "same" && side(a.pareja2, b.pareja2) === "renamed";
+  const directSwap = side(a.pareja1, b.pareja1) === "renamed" && side(a.pareja2, b.pareja2) === "same";
+  const crossed = side(a.pareja1, b.pareja2) === "same" && side(a.pareja2, b.pareja1) === "renamed";
+  const crossedSwap = side(a.pareja1, b.pareja2) === "renamed" && side(a.pareja2, b.pareja1) === "same";
+  return direct || directSwap || crossed || crossedSwap;
+}
+
+function withRenamedPair(lockedRow, incoming) {
+  const next = { ...lockedRow };
+  const align = (lockedSide, incomingSide) => (onePlayerContinues(lockedSide, incomingSide) ? incomingSide : lockedSide);
+  if (pairsMatch(lockedRow.pareja1, incoming.pareja1) || onePlayerContinues(lockedRow.pareja1, incoming.pareja1)) {
+    next.pareja1 = align(lockedRow.pareja1, incoming.pareja1);
+    next.pareja2 = align(lockedRow.pareja2, incoming.pareja2);
+  } else {
+    next.pareja1 = align(lockedRow.pareja1, incoming.pareja2);
+    next.pareja2 = align(lockedRow.pareja2, incoming.pareja1);
+  }
+  return next;
 }
 
 /**
@@ -90,13 +134,20 @@ export function mergeDriveFixtureRows(existingRows = [], incomingRows = []) {
     if (hit >= 0) {
       used.add(hit);
       out.push({ ...locked[hit] });
-    } else {
-      out.push({ ...row });
+      continue;
     }
+    const renamed = locked.findIndex((prev, i) => !used.has(i) && renamedDriveMatch(prev, row));
+    if (renamed >= 0) {
+      used.add(renamed);
+      out.push(withRenamedPair(locked[renamed], row));
+      continue;
+    }
+    out.push({ ...row });
   }
   let keptExtra = 0;
   locked.forEach((row, i) => {
     if (used.has(i)) return;
+    if (out.some((kept) => renamedDriveMatch(row, kept))) return;
     out.push({ ...row });
     keptExtra += 1;
   });

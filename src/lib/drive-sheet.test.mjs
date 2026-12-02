@@ -91,6 +91,34 @@ const withOtherScore = mergeDriveFixtureRows(existing, [{ ...incoming[0], result
 assert.equal(withOtherScore.rows[0].resultado, "2/6 5/7", "un score ya cargado no se pisa");
 assert.equal(withOtherScore.rows[0].horario, "17:00 - 18:30");
 
+const gasparriniViejo = {
+  fecha: "Fecha 3",
+  dia: "Lunes",
+  horario: "16:30 - 18:00",
+  categoria: "C Masculina",
+  complejo: "Open Padel",
+  cancha: "Cancha 2",
+  pareja1: "Andrés Gasparrini / Tomas Zabala",
+  pareja2: "Luis Roberto Herrera / Carlos Cantagallo",
+  resultado: "2/6 0/6",
+};
+const gasparriniNuevo = {
+  ...gasparriniViejo,
+  pareja1: "Andrés Gasparrini / Luca Del Porto Lacorazza",
+  resultado: "",
+};
+const renamed = mergeDriveFixtureRows([gasparriniViejo], [gasparriniNuevo]);
+assert.equal(renamed.rows.length, 1, "el cambio de integrante no duplica el partido");
+assert.equal(renamed.rows[0].pareja1, "Andrés Gasparrini / Luca Del Porto Lacorazza");
+assert.equal(renamed.rows[0].resultado, "2/6 0/6", "el score de la pareja vieja queda en la nueva");
+assert.equal(renamed.keptExtra, 0);
+const bothNames = mergeDriveFixtureRows(
+  [gasparriniViejo, { ...gasparriniNuevo, resultado: "2/6 0/6" }],
+  [gasparriniNuevo]
+);
+assert.equal(bothNames.rows.length, 1, "si la hoja ya tenía los dos nombres, queda el nuevo");
+assert.equal(bothNames.rows[0].pareja1, "Andrés Gasparrini / Luca Del Porto Lacorazza");
+
 const pending = pendingDriveRows(
   [
     {
