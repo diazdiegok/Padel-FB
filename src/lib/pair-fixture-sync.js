@@ -1,7 +1,7 @@
 import { DAYS, isAbandonedPair, pairLabel } from "./disponibilidad.js";
 import { PENDING_AWAY, isPendingMatch, isPlaceholderPair, isRealPairMatch } from "./fixturer.js";
 import { weekNumber } from "./liga.js";
-import { describeResult, fold, pairsMatch } from "./scoring.js";
+import { describeResult, fold, pairsMatch, playersMatch, splitPair } from "./scoring.js";
 
 export const WALKOVER_PENDING_REASON = "No se presentó (W.O.).";
 
@@ -135,6 +135,52 @@ function hasResult(m) {
   return String(m?.result || "").trim().length > 0;
 }
 
+/** Un solo jugador en común y el compañero distinto: la misma ficha, con el integrante nuevo. */
+function continuingPartner(oldLabel, newLabel) {
+  if (!oldLabel || !newLabel || pairsMatch(oldLabel, newLabel)) return false;
+  const oldP = splitPair(oldLabel);
+  const newP = splitPair(newLabel);
+  if (oldP.length < 2 || newP.length < 2) return false;
+  const shared = newP.filter((player) => oldP.some((other) => playersMatch(player, other))).length;
+  return shared === 1;
+}
+
+function claimRenamedSide(sideName, cat, inscribed) {
+  if (!sideName || isPlaceholderPair(sideName)) return null;
+  const hits = inscribed.filter((p) => {
+    if (cat && p.cat && p.cat !== cat) return false;
+    return continuingPartner(sideName, pairLabel(p));
+  });
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/** Fecha en curso o futura: el lado que ya no coincide con la ficha pasa al nombre nuevo. */
+function withRenamedPartners(m, { homeOk, awayOk, inscribed }) {
+  if (homeOk && awayOk) return null;
+  let home = m.home;
+  let away = m.away;
+  if (!homeOk) {
+    const claim = claimRenamedSide(home, m.cat, inscribed);
+    if (!claim) return null;
+    home = pairLabel(claim);
+  }
+  if (!awayOk) {
+    const claim = claimRenamedSide(away, m.cat, inscribed);
+    if (!claim) return null;
+    away = pairLabel(claim);
+  }
+  return { ...m, home, away };
+}
+
+function hasRealMatch(list, name, week, season) {
+  return list.some((row) => {
+    if (isPendingMatch(row) || !isRealPairMatch(row)) return false;
+    if ((row.week || "") !== week) return false;
+    if (String(row.temp || "").toUpperCase() !== season) return false;
+    return pairsMatch(row.home, name) || pairsMatch(row.away, name);
+  });
+}
+
 /** Fechas anteriores a la que se está armando: el partido ya es historial. */
 function isPastWeek(week, liveWeek) {
   const live = weekNumber(liveWeek);
@@ -151,6 +197,9 @@ function isPastWeek(week, liveWeek) {
  * - Pareja con partidos jugados: la fecha en curso y las siguientes, sin resultado, se
  *   desarman y el rival queda pendiente. Ella no queda pendiente ni vuelve a entrar.
  * - Fechas anteriores de una pareja que ya jugó, y cualquier partido con resultado, se conservan.
+ * - Cambio de integrante (mismo id): las fechas anteriores quedan con quien jugó. La fecha en
+ *   curso y las siguientes toman el nombre nuevo, aunque el partido ya tenga resultado.
+ *   No se crea otra pareja pendiente.
  * - Cambio de categoría: un partido con resultado queda como está; sin resultado, ambas puntas
  *   pasan a pendiente en su cat actual.
  * - Pareja nueva: entra como pendiente en `liveWeek` (si se indica).
@@ -262,6 +311,16 @@ export function syncFixtureWithPairs({ matches = [], pairs = [], temp = "", live
       continue;
     }
 
+    // Misma ficha, compañero nuevo: la fecha en curso (y las siguientes) toma el nombre nuevo.
+    // Las anteriores quedan con quien las jugó.
+    if (!isPastWeek(m.week, cutoff)) {
+      const renamed = withRenamedPartners(m, { homeOk, awayOk, inscribed });
+      if (renamed) {
+        out.push(renamed);
+        continue;
+      }
+    }
+
     // Sin partidos jugados no queda historial: se desarma en cualquier fecha.
     // Con historial, se conservan las fechas anteriores y el partido que ya tiene resultado.
     const missingPlayed =
@@ -325,6 +384,12 @@ export function syncFixtureWithPairs({ matches = [], pairs = [], temp = "", live
       );
       pendingFromRemoved += 1;
     }
+  }
+
+  for (let i = out.length - 1; i >= 0; i -= 1) {
+    const row = out[i];
+    if (!isPendingMatch(row) || row.notPlaying || row.recoverFrom || isMakeup(row)) continue;
+    if (hasRealMatch(out, row.home, row.week || "", season)) out.splice(i, 1);
   }
 
   const week = String(liveWeek || "").trim();

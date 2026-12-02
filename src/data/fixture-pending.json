@@ -1033,27 +1033,5 @@
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
-    "avail": "Lunes 13:00 - 22:00 · Martes 13:00 - 22:00 · Miércoles 13:00 - 22:00",
-    "days": {
-      "Lunes": "13:00 - 22:00",
-      "Martes": "13:00 - 22:00",
-      "Miércoles": "13:00 - 22:00"
-    },
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Andrés Gasparrini / Luca Del Porto Lacorazza",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
   }
 ]

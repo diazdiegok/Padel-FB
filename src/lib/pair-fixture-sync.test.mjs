@@ -407,4 +407,61 @@ const pairs = [
   console.log("ok: cambio de integrante conserva lo jugado y actualiza lo que falta");
 }
 
+{
+  // La fecha en curso ya tiene resultado con el compañero viejo: no es una pareja nueva.
+  const pairs = [
+    { id: "ag", temp, cat: "C Masculina", p1: "Andrés Gasparrini", p2: "Luca Del Porto Lacorazza" },
+    { id: "lh", temp, cat: "C Masculina", p1: "Luis Roberto Herrera", p2: "Carlos Cantagallo" },
+  ];
+  const matches = [
+    {
+      week: "Fecha 1",
+      temp,
+      cat: "C Masculina",
+      home: "Andrés Gasparrini / Tomas Zabala",
+      away: "Choco Muñoz / Felipe Muñoz",
+      result: "0/6 1/6",
+    },
+    {
+      week: "Fecha 3",
+      temp,
+      cat: "C Masculina",
+      time: "16:30 - 18:00",
+      venue: "Open Padel",
+      home: "Andrés Gasparrini / Tomas Zabala",
+      away: "Luis Roberto Herrera / Carlos Cantagallo",
+      result: "2/6 0/6",
+    },
+    {
+      week: "Fecha 3",
+      temp,
+      cat: "C Masculina",
+      home: "Andrés Gasparrini / Luca Del Porto Lacorazza",
+      away: PENDING_AWAY,
+      pending: true,
+      reason: "Pareja inscripta: todavía no tiene rival en esta fecha.",
+    },
+  ];
+  const synced = syncFixtureWithPairs({
+    matches,
+    pairs,
+    temp,
+    liveWeek: "Fecha 3",
+    historyWeek: "Fecha 3",
+  });
+  const fecha1 = synced.matches.find((m) => m.week === "Fecha 1");
+  assert.equal(fecha1.home, "Andrés Gasparrini / Tomas Zabala", "las fechas anteriores quedan con Tomas");
+  const fecha3 = synced.matches.find((m) => m.week === "Fecha 3" && !isPendingMatch(m));
+  assert.ok(pairsMatch(fecha3.home, "Andrés Gasparrini / Luca Del Porto Lacorazza"), "la fecha en curso pasa a Luca");
+  assert.ok(pairsMatch(fecha3.away, "Luis Roberto Herrera / Carlos Cantagallo"));
+  assert.equal(fecha3.result, "2/6 0/6");
+  assert.equal(fecha3.time, "16:30 - 18:00");
+  assert.equal(
+    synced.matches.filter((m) => isPendingMatch(m) && pairsMatch(m.home, "Andrés Gasparrini / Luca Del Porto Lacorazza")).length,
+    0,
+    "no se carga como pareja nueva"
+  );
+  console.log("ok: cambio de integrante en la fecha en curso no duplica pendiente");
+}
+
 console.log("pair-fixture-sync ok");
