@@ -8789,7 +8789,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -8816,7 +8816,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -8825,7 +8825,7 @@
     "pts": 4,
     "pj": 2,
     "dif": 0,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -8906,7 +8906,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 1,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -8915,7 +8915,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 15,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -8933,7 +8933,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -8951,7 +8951,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -8978,7 +8978,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -8987,7 +8987,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 6,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -8996,7 +8996,7 @@
     "pts": 1,
     "pj": 2,
     "dif": -3,
-    "pos": 20,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -9011,10 +9011,10 @@
   {
     "name": "Francisco Martinez / Lucas Lanzi",
     "cat": "B Masculina",
-    "pts": 3,
-    "pj": 2,
-    "dif": 0,
-    "pos": 14,
+    "pts": 6,
+    "pj": 3,
+    "dif": 1,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9032,7 +9032,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 16,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9041,7 +9041,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 1,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9051,10 +9051,7 @@
     "pj": 3,
     "dif": -6,
     "pos": 20,
-    "temp": "T5",
-    "aka": [
-      "Andrés Gasparrini / Tomas Zabala"
-    ]
+    "temp": "T5"
   },
   {
     "name": "Gaston Enrique / Abel Alejandro Flematti",
@@ -9062,16 +9059,16 @@
     "pts": 1,
     "pj": 1,
     "dif": -1,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
     "name": "Sebastian Bregant / Luis Valla",
     "cat": "B Masculina",
     "pts": 6,
-    "pj": 2,
-    "dif": 2,
-    "pos": 7,
+    "pj": 3,
+    "dif": 0,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9095,10 +9092,10 @@
   {
     "name": "Yanina Pecker / Sandra Ripari",
     "cat": "C Femenino",
-    "pts": 3,
-    "pj": 2,
-    "dif": -1,
-    "pos": 17,
+    "pts": 6,
+    "pj": 3,
+    "dif": 1,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9107,7 +9104,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9116,7 +9113,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9161,7 +9158,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9197,7 +9194,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 3,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9251,7 +9248,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 1,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9260,7 +9257,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 9,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9270,10 +9267,7 @@
     "pj": 2,
     "dif": -3,
     "pos": 12,
-    "temp": "T5",
-    "aka": [
-      "Iván Perez / Fernando Munguia"
-    ]
+    "temp": "T5"
   },
   {
     "name": "Guillermo Andrini / Dario Diaz",
@@ -9281,16 +9275,16 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 8,
+    "pos": 7,
     "temp": "T5"
   },
   {
     "name": "Maximiliano Satler / Daniel Grinovero",
     "cat": "C Masculina",
-    "pts": 6,
-    "pj": 2,
-    "dif": 3,
-    "pos": 5,
+    "pts": 9,
+    "pj": 3,
+    "dif": 5,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9299,7 +9293,7 @@
     "pts": 1,
     "pj": 2,
     "dif": -3,
-    "pos": 20,
+    "pos": 19,
     "temp": "T5"
   },
   {
@@ -9314,28 +9308,28 @@
   {
     "name": "Choco Muñoz / Felipe Muñoz",
     "cat": "C Masculina",
-    "pts": 6,
-    "pj": 2,
-    "dif": 3,
-    "pos": 3,
+    "pts": 9,
+    "pj": 3,
+    "dif": 5,
+    "pos": 1,
     "temp": "T5"
   },
   {
     "name": "Joaquin Alberto Ijalba / Felipe Ijalba",
     "cat": "C Masculina",
     "pts": 6,
-    "pj": 2,
-    "dif": 3,
-    "pos": 4,
+    "pj": 3,
+    "dif": 1,
+    "pos": 7,
     "temp": "T5"
   },
   {
     "name": "Sebastian Rodriguez / Gonzalo Barbero",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 2,
-    "dif": 4,
-    "pos": 6,
+    "pts": 9,
+    "pj": 3,
+    "dif": 6,
+    "pos": 1,
     "temp": "T5"
   },
   {
@@ -9362,7 +9356,7 @@
     "pts": 7,
     "pj": 3,
     "dif": 3,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9389,7 +9383,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 14,
+    "pos": 15,
     "temp": "T5"
   },
   {
@@ -9398,7 +9392,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9407,7 +9401,7 @@
     "pts": 1,
     "pj": 2,
     "dif": -3,
-    "pos": 21,
+    "pos": 20,
     "temp": "T5"
   },
   {
@@ -9452,7 +9446,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 7,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9461,16 +9455,16 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
     "name": "Tomás Rodríguez / Sergio Alem",
     "cat": "C Masculina",
     "pts": 6,
-    "pj": 2,
-    "dif": 4,
-    "pos": 2,
+    "pj": 3,
+    "dif": 2,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9486,9 +9480,9 @@
     "name": "Agustin Alfonso / Ricardo Martin Ramirez",
     "cat": "C Masculina",
     "pts": 0,
-    "pj": 1,
-    "dif": -2,
-    "pos": 15,
+    "pj": 2,
+    "dif": -4,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -9506,16 +9500,16 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
     "name": "Marcos Saavedra / Luis Alberto Albornoz",
     "cat": "B Masculina",
-    "pts": 1,
-    "pj": 2,
-    "dif": -3,
-    "pos": 21,
+    "pts": 2,
+    "pj": 3,
+    "dif": -4,
+    "pos": 20,
     "temp": "T5"
   },
   {
@@ -9551,7 +9545,7 @@
     "pts": 7,
     "pj": 3,
     "dif": 3,
-    "pos": 1,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9567,9 +9561,9 @@
     "name": "Melina Drabble / Cecilia García Formenti",
     "cat": "C Femenino",
     "pts": 1,
-    "pj": 2,
-    "dif": -3,
-    "pos": 19,
+    "pj": 3,
+    "dif": -5,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -9587,7 +9581,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9596,16 +9590,16 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 16,
+    "pos": 15,
     "temp": "T5"
   },
   {
     "name": "Hernan Alem / Alejandro Rios",
     "cat": "C Masculina",
-    "pts": 0,
-    "pj": 0,
-    "dif": 0,
-    "pos": 14,
+    "pts": 3,
+    "pj": 1,
+    "dif": 2,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9614,7 +9608,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
