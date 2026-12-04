@@ -89,6 +89,11 @@ export function createLive(ctx, api, modules) {
       jobs.push(() => modules.ascensos.render());
     }
 
+    if (!editing(ctx, "tienda") && files?.tienda && !same(ctx.tienda, files.tienda)) {
+      ctx.tienda = structuredClone(files.tienda);
+      jobs.push(() => modules.tienda?.render());
+    }
+
     if (!editing(ctx, "parejas") && modules.parejas.adoptRemote(files?.pairs, files?.pairsConfig)) {
       jobs.push(() => modules.parejas.render());
     }

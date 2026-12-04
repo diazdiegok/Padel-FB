@@ -37,6 +37,8 @@ function capture(ctx, id) {
       return { playoffs: clone(ctx.playoffs) };
     case "ascensos":
       return { ascensos: clone(ctx.ascensos || []) };
+    case "tienda":
+      return { tienda: clone(ctx.tienda || { pickup: {}, products: [] }) };
     case "sitio":
     case "academia":
     case "infantiles":
@@ -97,6 +99,10 @@ function apply(ctx, id, data) {
     case "ascensos":
       if (!Array.isArray(data.ascensos)) return false;
       ctx.ascensos = clone(data.ascensos);
+      return true;
+    case "tienda":
+      if (!data.tienda || typeof data.tienda !== "object") return false;
+      ctx.tienda = clone(data.tienda);
       return true;
     case "sitio":
     case "academia":

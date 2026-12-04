@@ -29,6 +29,7 @@ export const LIVE_FILES = [
   ["pairs", PAIRS_PATH],
   ["pairsConfig", PAIRS_CONFIG_PATH],
   ["ascensos", "src/data/ascensos.json"],
+  ["tienda", "src/data/tienda.json"],
 ];
 
 export const DATA_FILE = /^src\/data\/[a-z0-9_-]+\.json$/;

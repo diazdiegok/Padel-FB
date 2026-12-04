@@ -37,6 +37,7 @@ import {
   writeFreeCourtsDriveSheet,
   writePendingDriveSheet,
 } from "./sheets.js";
+import { listOrders, placeOrder } from "./shop.js";
 import { hitRateOk, readStats, recordHit } from "./stats.js";
 import { VERCEL_DEPLOY_LIMIT_DAY, VERCEL_STORAGE_LIMIT_GB, readUsage, readVercelUsage } from "./usage.js";
 
@@ -349,6 +350,24 @@ export default {
           return response(request, env, { message: "Llegaste al límite de inscripciones por hoy. Probá mañana." }, 429);
         }
         return response(request, env, await registerPair(env, body));
+      }
+
+      if (url.pathname === "/shop/order" && request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        if (body.website) return response(request, env, { ok: true });
+        if (!(await allowed(env.FORM_LIMITER, request, "form"))) {
+          return response(request, env, { message: "Muchos envíos seguidos. Esperá un minuto y probá de nuevo." }, 429);
+        }
+        try {
+          return response(request, env, await placeOrder(env, body));
+        } catch (err) {
+          return response(request, env, { message: err.message || "No se pudo registrar la compra." }, err.status || 400);
+        }
+      }
+
+      if (url.pathname === "/shop/orders" && request.method === "GET") {
+        if (!(await validSession(request, env))) return response(request, env, { message: "Sesión vencida." }, 401);
+        return response(request, env, { orders: await listOrders(env) });
       }
 
       if (url.pathname === "/hit" && request.method === "POST") {

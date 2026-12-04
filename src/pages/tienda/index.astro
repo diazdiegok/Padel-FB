@@ -1,0 +1,209 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BackNav from "../../components/BackNav.astro";
+import { site } from "../../data/site";
+import tienda from "../../data/tienda.json";
+import pairsConfig from "../../data/inscripcion-parejas.json";
+import { asset } from "../../lib/paths";
+
+const products = (Array.isArray(tienda.products) ? tienda.products : []).filter(
+  (item) => item && item.active !== false && item.title && Number(item.price) > 0
+);
+const groups = [
+  { id: "indumentaria", title: "Indumentaria", items: products.filter((item) => item.kind === "indumentaria") },
+  { id: "accesorio", title: "Accesorios", items: products.filter((item) => item.kind !== "indumentaria") },
+];
+const alias = String(pairsConfig.alias || "ligafbpadel");
+const waNumber = "5493434767996";
+const pickup = tienda.pickup || {};
+const apiUrl = String(site.apiUrl || "").replace(/\/$/, "");
+const catalog = products.map((item) => ({
+  id: item.id,
+  kind: item.kind === "indumentaria" ? "indumentaria" : "accesorio",
+  title: item.title,
+  description: item.description || "",
+  price: Number(item.price) || 0,
+  image: item.image ? asset(item.image) : "",
+}));
+---
+<Layout title="Tienda | Padel FB" description="Remeras, grips, cubregrips y pelotas de Padel FB.">
+  <div class="wrap shop">
+    <header class="page-hero">
+      <BackNav crumbs={[{ label: "Inicio", href: "" }]} />
+      <p class="kicker">Tienda</p>
+      <h1>Indumentaria y accesorios</h1>
+      <p>Elegí lo que necesitás, transferí al alias y mandá el comprobante por WhatsApp. El envío lo paga quien compra. También podés retirar en el punto de la organización.</p>
+    </header>
+
+    {products.length ? (
+      groups.filter((group) => group.items.length).map((group) => (
+        <section class="shop-block" id={group.id}>
+          <h2>{group.title}</h2>
+          <div class="shop-grid">
+            {group.items.map((item) => (
+              <article class="shop-card">
+                {item.image ? <img src={asset(item.image)} alt={item.title} /> : <div class="shop-photo-empty">Sin foto</div>}
+                <div class="shop-card-body">
+                  <h3>{item.title}</h3>
+                  {item.description && <p>{item.description}</p>}
+                  <strong>{Number(item.price || 0).toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 })}</strong>
+                  <div class="shop-add">
+                    <label>Cantidad
+                      <input type="number" min="1" max="10" value="1" data-qty={item.id} />
+                    </label>
+                    <button class="btn btn-lime" type="button" data-add={item.id}>Sumar</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    ) : (
+      <div class="coming">
+        <p class="kicker">En preparación</p>
+        <h2>Todavía no hay productos</h2>
+        <p>Cuando la organización los cargue, aparecen acá.</p>
+      </div>
+    )}
+
+    <section class="shop-checkout" id="shop-checkout" hidden>
+      <h2>Tu compra</h2>
+      <ul class="shop-lines" id="shop-lines"></ul>
+      <p class="shop-total">Total <b id="shop-total"></b></p>
+      <form class="form" id="shop-form" novalidate>
+        <div class="shop-person">
+          <label>Apellido
+            <input name="apellido" required maxlength="60" autocomplete="family-name" />
+          </label>
+          <label>Nombre
+            <input name="nombre" required maxlength="60" autocomplete="given-name" />
+          </label>
+          <label>Correo
+            <input name="email" type="email" required maxlength="120" autocomplete="email" />
+          </label>
+        </div>
+        <fieldset class="shop-delivery">
+          <legend>Entrega</legend>
+          <label class="day-check"><input type="radio" name="delivery" value="envio" checked /> <span>Envío <em>(a cargo del comprador)</em></span></label>
+          <label class="day-check"><input type="radio" name="delivery" value="retiro" /> <span>Punto de retiro</span></label>
+        </fieldset>
+        <p class="form-hint" id="shop-pickup" hidden>
+          {pickup.place || "Punto de retiro"}{pickup.address ? ` · ${pickup.address}` : ""}{pickup.hours ? ` · ${pickup.hours}` : ""}
+        </p>
+        <div class="insc-alias">
+          <p class="insc-alias-label">Transferí al alias</p>
+          <div class="insc-alias-row">
+            <code class="insc-alias-value" id="shop-alias">{alias}</code>
+            <button class="btn btn-lime insc-alias-copy" type="button" id="shop-copy">Copiar alias</button>
+          </div>
+          <p class="insc-alias-hint">Es el mismo alias que el de la inscripción.</p>
+        </div>
+        <p class="form-hint">Enviá el comprobante de pago al WhatsApp <b>3434767996</b>.</p>
+        <div class="insc-actions">
+          <a class="btn btn-ghost" id="shop-wa" href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
+          <button class="btn btn-lime" type="submit" id="shop-confirm">Confirmar compra</button>
+        </div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" />
+        <p class="form-msg" id="shop-msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+  <script define:vars={{ catalog, apiUrl, waNumber, alias, pickup }}>
+    const lines = new Map();
+    const checkout = document.querySelector("#shop-checkout");
+    const list = document.querySelector("#shop-lines");
+    const totalEl = document.querySelector("#shop-total");
+    const form = document.querySelector("#shop-form");
+    const msg = document.querySelector("#shop-msg");
+    const wa = document.querySelector("#shop-wa");
+    const pickupNote = document.querySelector("#shop-pickup");
+    const money = (n) => `$ ${Number(n || 0).toLocaleString("es-AR")}`;
+    const byId = new Map(catalog.map((item) => [item.id, item]));
+
+    function cartItems() {
+      return [...lines.entries()].map(([id, qty]) => ({ ...byId.get(id), qty })).filter((item) => item.id && item.qty);
+    }
+    function total() {
+      return cartItems().reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+    function waText() {
+      const person = new FormData(form);
+      const who = [person.get("nombre"), person.get("apellido")].filter(Boolean).join(" ");
+      const mode = form.querySelector("[name=delivery]:checked")?.value === "retiro" ? "Retiro" : "Envío a cargo del comprador";
+      const detail = cartItems().map((item) => `${item.qty} × ${item.title}`).join(", ");
+      return `Hola, soy ${who || "un comprador"}. Compré en la tienda de Padel FB: ${detail}. Total ${money(total())}. Entrega: ${mode}. Adjunto el comprobante. Alias: ${alias}.`;
+    }
+    function paint() {
+      const items = cartItems();
+      checkout.hidden = !items.length;
+      list.innerHTML = items
+        .map((item) => `<li><span>${item.qty} × ${item.title}</span><b>${money(item.price * item.qty)}</b> <button type="button" data-drop="${item.id}">Quitar</button></li>`)
+        .join("");
+      totalEl.textContent = money(total());
+      wa.href = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(waText());
+    }
+    document.querySelectorAll("[data-add]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.add;
+        const qty = Math.min(10, Math.max(1, Number(document.querySelector(`[data-qty="${id}"]`)?.value) || 1));
+        lines.set(id, Math.min(10, (lines.get(id) || 0) + qty));
+        paint();
+        checkout.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    list.addEventListener("click", (event) => {
+      const drop = event.target.closest("[data-drop]");
+      if (!drop) return;
+      lines.delete(drop.dataset.drop);
+      paint();
+    });
+    form.querySelectorAll("[name=delivery], input").forEach((el) => el.addEventListener("input", () => {
+      const retiro = form.querySelector("[name=delivery]:checked")?.value === "retiro";
+      pickupNote.hidden = !retiro;
+      paint();
+    }));
+    document.querySelector("#shop-copy")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(alias);
+        document.querySelector("#shop-copy").textContent = "Copiado";
+      } catch {
+        document.querySelector("#shop-copy").textContent = alias;
+      }
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      msg.textContent = "Registrando la compra…";
+      msg.className = "form-msg";
+      const button = document.querySelector("#shop-confirm");
+      button.disabled = true;
+      try {
+        const res = await fetch(apiUrl + "/shop/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            apellido: data.get("apellido"),
+            nombre: data.get("nombre"),
+            email: data.get("email"),
+            delivery: data.get("delivery"),
+            items: cartItems().map((item) => ({ id: item.id, qty: item.qty })),
+            website: data.get("website") || "",
+          }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.message || "No se pudo registrar la compra.");
+        const mailed = body.mailed ? "Te mandamos el detalle al correo." : "La compra quedó registrada. El mail no salió: " + (body.mailError || "reintentá más tarde.");
+        msg.textContent = `Compra ${body.id} confirmada. ${mailed} Ahora enviá el comprobante por WhatsApp.`;
+        msg.className = "form-msg ok";
+        wa.href = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(waText() + " Pedido " + body.id + ".");
+        window.open(wa.href, "_blank", "noopener");
+      } catch (err) {
+        msg.textContent = err.message || "No se pudo registrar la compra.";
+        msg.className = "form-msg err";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</Layout>

@@ -14,7 +14,9 @@ import { normalizePlayoffs } from "../lib/playoff.js";
 import { createRanking } from "./ranking.js";
 import { createResults } from "./results.js";
 import { createSeasons } from "./seasons.js";
+import { createTienda } from "./tienda.js";
 import { createShell } from "./shell.js";
+import { createCompras } from "./compras.js";
 import { createConsumos } from "./consumos.js";
 import { createDrafts } from "./drafts.js";
 import { createVisitas } from "./visitas.js";
@@ -32,6 +34,7 @@ export function bootAdmin({
   pairsJson,
   pairsConfigJson,
   ascensosJson,
+  tiendaJson,
 }) {
   const publishedLive = structuredClone(Array.isArray(fixtureJson) ? fixtureJson : []);
   const pendingOnly = structuredClone(Array.isArray(fixturePendingJson) ? fixturePendingJson : []);
@@ -49,6 +52,7 @@ export function bootAdmin({
     contacts: {},
     playoffs: normalizePlayoffs(playoffJson),
     ascensos: structuredClone(Array.isArray(ascensosJson) ? ascensosJson : []),
+    tienda: structuredClone(tiendaJson && typeof tiendaJson === "object" ? tiendaJson : { pickup: {}, products: [] }),
     owner: siteJson.githubOwner,
     repo: siteJson.githubRepo,
     API_URL: String(siteJson.apiUrl || "").replace(/\/$/, ""),
@@ -73,6 +77,8 @@ export function bootAdmin({
   let acadinsc;
   let visitas;
   let consumos;
+  let tienda;
+  let compras;
 
   const shell = createShell(ctx, {
     onDirtyChange() {
@@ -91,6 +97,8 @@ export function bootAdmin({
       if (id === "acadinsc") acadinsc?.reload();
       if (id === "visitas") visitas?.reload();
       if (id === "consumos") consumos?.reload();
+      if (id === "compras") compras?.reload();
+      if (id === "tienda") tienda?.render();
     },
     async onDiscardSection(id) {
       if (id === "fixture") {
@@ -125,6 +133,16 @@ export function bootAdmin({
       }
       if (id === "playoff") {
         await playoff?.reload?.({ force: true });
+        return;
+      }
+      if (id === "tienda") {
+        try {
+          const remote = await api.readRemoteJson("src/data/tienda.json", ctx.tienda);
+          if (remote && typeof remote === "object") ctx.tienda = remote;
+        } catch {
+          /* keep local */
+        }
+        tienda?.render();
         return;
       }
       if (id === "ascensos") {
@@ -174,6 +192,8 @@ export function bootAdmin({
   acadinsc = createAcademiaInscripciones(ctx, api);
   visitas = createVisitas(ctx, api);
   consumos = createConsumos(ctx, api);
+  tienda = createTienda(ctx, api, shell);
+  compras = createCompras(ctx, api);
   horarios = createHorarios(ctx, api);
   parejas = createParejas(ctx, api, shell, {
     onRankingChanged() {
@@ -193,6 +213,7 @@ export function bootAdmin({
     cms,
     playoff,
     ascensos,
+    tienda,
     parejas,
     acadinsc,
     visitas,
@@ -257,6 +278,9 @@ export function bootAdmin({
   acadinsc.bind();
   visitas.bind();
   consumos.bind();
+  tienda.bind();
+  compras.bind();
+  tienda.render();
 
   if (auth.isLoggedIn()) showApp();
 }

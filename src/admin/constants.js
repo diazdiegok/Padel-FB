@@ -8,6 +8,7 @@ export const FIXTURE_PENDING_PATH = "src/data/fixture-pending.json";
 export const RESULTS_PATH = "src/data/results.json";
 export const PLAYOFF_PATH = "src/data/playoff.json";
 export const ASCENSOS_PATH = "src/data/ascensos.json";
+export const TIENDA_PATH = "src/data/tienda.json";
 export const PAIRS_CONFIG_PATH = "src/data/inscripcion-parejas.json";
 export const PAIRS_PATH = "src/data/parejas.json";
 export const RANK_COLS = ["name", "cat", "pts", "pj", "dif", "pos", "temp"];
@@ -86,6 +87,16 @@ export const SECTIONS = {
   academia: { group: "Academia", title: "Adultos", help: "Profes, programas y textos de las clases de adultos." },
   infantiles: { group: "Academia", title: "Infantiles", help: "Textos, sedes y horarios de las clases infantiles." },
   torneos: { group: "Torneos", title: "Torneos", help: "Listado de torneos. Si está vacío, la web muestra el aviso." },
+  tienda: {
+    group: "Tienda",
+    title: "Tienda",
+    help: "Productos con foto, título, descripción y precio. También el punto de retiro. El alias de pago es el de la inscripción.",
+  },
+  compras: {
+    group: "Tienda",
+    title: "Compras",
+    help: "Pedidos que confirman en la tienda. El mail sale al correo que carga el comprador.",
+  },
   visitas: {
     group: "Sistema",
     title: "Visitas",

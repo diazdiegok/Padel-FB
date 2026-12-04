@@ -32,6 +32,7 @@ const inLiga =
   path.includes("/liga/");
 const inAcademia = path.includes("/academia");
 const inTorneos = path.includes("/torneos");
+const inTienda = path.includes("/tienda");
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -128,6 +129,7 @@ const inTorneos = path.includes("/torneos");
               </div>
             </li>
             <li><a href={page("torneos/")} class:list={[{ on: inTorneos }]} aria-current={inTorneos ? "page" : undefined}>Torneos</a></li>
+            <li><a href={page("tienda/")} class:list={[{ on: inTienda }]} aria-current={inTienda ? "page" : undefined}>Tienda</a></li>
           </ul>
           <div class="nav-actions">
             <button class="nav-cta nav-cta-ghost" type="button" id="nav-logout" hidden>Salir</button>

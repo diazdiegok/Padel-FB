@@ -104,6 +104,11 @@ import "../styles/admin.css";
         <div class="admin-nav-label">Torneos</div>
         <button class="admin-nav-btn" type="button" data-nav="torneos">Torneos</button>
       </div>
+      <div class="admin-nav-group">
+        <div class="admin-nav-label">Tienda</div>
+        <button class="admin-nav-btn" type="button" data-nav="tienda">Tienda</button>
+        <button class="admin-nav-btn" type="button" data-nav="compras">Compras</button>
+      </div>
     </aside>
 
     <div class="admin-main">
@@ -690,6 +695,45 @@ import "../styles/admin.css";
           </div>
         </section>
 
+        <section data-section="tienda" hidden>
+          <form class="form cms-form" id="shop-form">
+            <h3>Punto de retiro</h3>
+            <label>Lugar
+              <input id="shop-place" maxlength="80" placeholder="Sede o nombre del punto" />
+            </label>
+            <label>Dirección
+              <input id="shop-address" maxlength="140" placeholder="Calle y número" />
+            </label>
+            <label>Horario
+              <input id="shop-hours" maxlength="80" placeholder="Lunes a viernes 18 a 21" />
+            </label>
+          </form>
+          <div class="cms-head">
+            <h3>Productos</h3>
+            <button class="btn btn-ghost" type="button" id="shop-add">+ Agregar producto</button>
+          </div>
+          <div class="admin-empty" id="shop-empty">
+            <p>Todavía no hay productos. Indumentaria para remeras y Accesorio para grips, cubregrips o pelotas.</p>
+          </div>
+          <div class="cms-list" id="shop-list"></div>
+          <p class="admin-msg" id="shop-msg"></p>
+          <div class="admin-sticky-bar">
+            <p class="admin-sticky-note">El alias que ve el comprador es el de la inscripción. El comprobante se manda al WhatsApp de la academia.</p>
+            <div class="admin-sticky-actions">
+              <button class="btn btn-lime" type="button" id="shop-save">Publicar tienda</button>
+            </div>
+          </div>
+        </section>
+
+        <section data-section="compras" hidden>
+          <div class="cms-head">
+            <h3>Compras</h3>
+            <button class="btn btn-ghost" type="button" id="orders-reload">Actualizar</button>
+          </div>
+          <div class="cms-list" id="orders-list"></div>
+          <p class="admin-msg" id="orders-msg"></p>
+        </section>
+
         <!-- Torneos -->
         <section data-section="torneos" hidden>
           <form class="form cms-form" id="tn-copy">
@@ -795,6 +839,8 @@ import "../styles/admin.css";
         infantiles: "Infantiles",
         sedes: "Sedes",
         torneos: "Torneos",
+        tienda: "Tienda",
+        compras: "Compras",
         visitas: "Visitas",
         consumos: "Consumos",
       };
@@ -829,6 +875,7 @@ import "../styles/admin.css";
     import pairsJson from "../data/parejas.json";
     import pairsConfigJson from "../data/inscripcion-parejas.json";
     import ascensosJson from "../data/ascensos.json";
+    import tiendaJson from "../data/tienda.json";
     import { bootAdmin } from "../admin/main.js";
 
     bootAdmin({
@@ -842,6 +889,7 @@ import "../styles/admin.css";
       pairsJson,
       pairsConfigJson,
       ascensosJson,
+      tiendaJson,
     });
   </script>
 </Layout>
