@@ -224,7 +224,7 @@ export async function readMainSha(env) {
   if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("No se encontró el commit actual.");
   await caches.default.put(
     LIVE_SHA_CACHE,
-    new Response(sha, { headers: { "Cache-Control": "max-age=2" } })
+    new Response(sha, { headers: { "Cache-Control": "max-age=20" } })
   );
   return sha;
 }

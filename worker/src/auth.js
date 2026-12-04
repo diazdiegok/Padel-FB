@@ -54,15 +54,40 @@ async function parseSession(request, env) {
   }
 }
 
+const SESSION_OK_SECONDS = 45;
+const sessionCacheUrl = (jti) => `https://padel-fb-api.cache/sess/${jti}`;
+
 export async function validSession(request, env) {
   const json = await parseSession(request, env);
   if (!json || !env.AUTH_KV) return false;
-  return Boolean(await env.AUTH_KV.get(`sess:${json.jti}`));
+  const url = sessionCacheUrl(json.jti);
+  try {
+    if (await caches.default.match(url)) return true;
+  } catch {
+    /* sin caché: se lee KV */
+  }
+  const ok = Boolean(await env.AUTH_KV.get(`sess:${json.jti}`));
+  if (!ok) return false;
+  try {
+    await caches.default.put(
+      url,
+      new Response("1", { headers: { "Cache-Control": `max-age=${SESSION_OK_SECONDS}` } })
+    );
+  } catch {
+    /* la próxima vez vuelve a leer KV */
+  }
+  return true;
 }
 
 export async function revokeSession(request, env) {
   const json = await parseSession(request, env);
-  if (json?.jti && env.AUTH_KV) await env.AUTH_KV.delete(`sess:${json.jti}`);
+  if (!json?.jti || !env.AUTH_KV) return;
+  await env.AUTH_KV.delete(`sess:${json.jti}`);
+  try {
+    await caches.default.delete(sessionCacheUrl(json.jti));
+  } catch {
+    /* el cache de la sesión vence solo */
+  }
 }
 
 function base32Decode(input) {

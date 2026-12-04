@@ -1,7 +1,7 @@
 import { HIDDEN_CATS, SITE_FIELDS } from "./constants.js";
 import { normalizePlayoffs } from "../lib/playoff.js";
 
-const POLL_MS = 4000;
+const POLL_MS = 15000;
 // Cada refresco de Visitas lee ~15 claves de KV.
 const VISITS_MS = 60 * 1000;
 // El refresco solo mira el repo. Listar KV queda para cuando se abre Parejas,
