@@ -8870,7 +8870,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 17,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9059,7 +9059,7 @@
     "pts": 1,
     "pj": 1,
     "dif": -1,
-    "pos": 14,
+    "pos": 15,
     "temp": "T5"
   },
   {
@@ -9173,10 +9173,10 @@
   {
     "name": "Juan Ignacio Oldani / Lo Cascio Jose Carlos",
     "cat": "C Masculina",
-    "pts": 0,
-    "pj": 2,
-    "dif": -4,
-    "pos": 18,
+    "pts": 3,
+    "pj": 3,
+    "dif": -3,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9482,7 +9482,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 16,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9587,10 +9587,10 @@
   {
     "name": "Alejandro Abrego / Valentin Vukonich",
     "cat": "C Masculina",
-    "pts": 0,
-    "pj": 1,
-    "dif": -2,
-    "pos": 15,
+    "pts": 1,
+    "pj": 2,
+    "dif": -3,
+    "pos": 16,
     "temp": "T5"
   },
   {
