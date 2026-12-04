@@ -42,9 +42,9 @@ export function createTienda(ctx, api, shell) {
   function photo(item) {
     const src = item._preview || (item.image ? `${BASE}${String(item.image).replace(/^\//, "")}` : "");
     const face = src
-      ? `<img src="${escAttr(src)}" alt="" />`
+      ? `<img src="${escAttr(src)}" alt="" /><span class="shop-edit-cap">Cambiar foto</span>`
       : `<span class="shop-edit-empty">Subí una foto</span>`;
-    return `<label class="shop-edit-media">${face}<input data-shop-photo type="file" accept="image/*" hidden /><span>Cambiar foto</span></label>`;
+    return `<label class="shop-edit-media"><span class="shop-edit-frame">${face}</span><input data-shop-photo type="file" accept="image/*" hidden /></label>`;
   }
 
   function readFromDom() {
