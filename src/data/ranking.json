@@ -8924,7 +8924,7 @@
     "pts": 9,
     "pj": 3,
     "dif": 5,
-    "pos": 1,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9147,8 +9147,8 @@
     "name": "Laura Martínez / Dalila Sosa",
     "cat": "C Femenino",
     "pts": 0,
-    "pj": 2,
-    "dif": -4,
+    "pj": 3,
+    "dif": -6,
     "pos": 28,
     "temp": "T5"
   },
@@ -9470,10 +9470,10 @@
   {
     "name": "Araceli Ferreyra / Agostina Bonilla",
     "cat": "C Femenino",
-    "pts": 6,
-    "pj": 2,
-    "dif": 4,
-    "pos": 2,
+    "pts": 9,
+    "pj": 3,
+    "dif": 6,
+    "pos": 1,
     "temp": "T5"
   },
   {
