@@ -3481,6 +3481,92 @@ body.is-admin .chk input[type="checkbox"] {
   margin-bottom: 16px;
 }
 
+.shop-edit {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid rgba(214, 255, 47, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #1b221b 0%, #101510 70%);
+}
+.shop-edit-media {
+  display: grid;
+  gap: 8px;
+  cursor: pointer;
+}
+.shop-edit-media img,
+.shop-edit-empty {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #0b0f0b;
+}
+.shop-edit-empty {
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(214, 255, 47, 0.45);
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px;
+}
+.shop-edit-media > span {
+  justify-self: center;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+}
+.shop-edit-fields { display: grid; gap: 10px; min-width: 0; }
+.shop-edit-top { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.shop-edit-foot { display: flex; gap: 16px; align-items: end; flex-wrap: wrap; }
+.shop-edit label {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.shop-edit-foot label:first-child { width: 140px; }
+.shop-edit input,
+.shop-edit select,
+.shop-edit textarea {
+  width: 100%;
+  background: #0b0f0b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: var(--cream);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.shop-edit input:focus,
+.shop-edit select:focus,
+.shop-edit textarea:focus { border-color: var(--lime); outline: none; }
+.shop-edit-remove {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 90, 60, 0.45);
+  background: transparent;
+  color: #ff8d78;
+  cursor: pointer;
+}
+.shop-edit-visible {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-bottom: 2px;
+  color: var(--cream) !important;
+}
+.shop-edit-visible input { width: 16px; height: 16px; accent-color: var(--lime); }
+@media (max-width: 720px) {
+  .shop-edit, .shop-edit-top { grid-template-columns: 1fr; }
+}
 .cms-card {
   display: flex;
   flex-direction: column;

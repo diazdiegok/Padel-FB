@@ -41,7 +41,10 @@ export function createTienda(ctx, api, shell) {
 
   function photo(item) {
     const src = item._preview || (item.image ? `${BASE}${String(item.image).replace(/^\//, "")}` : "");
-    return src ? `<img src="${escAttr(src)}" alt="" />` : `<div class="cms-photo-empty">Sin foto</div>`;
+    const face = src
+      ? `<img src="${escAttr(src)}" alt="" />`
+      : `<span class="shop-edit-empty">Subí una foto</span>`;
+    return `<label class="shop-edit-media">${face}<input data-shop-photo type="file" accept="image/*" hidden /><span>Cambiar foto</span></label>`;
   }
 
   function readFromDom() {
@@ -76,16 +79,10 @@ export function createTienda(ctx, api, shell) {
     if (empty) empty.hidden = shop.products.length > 0;
     list.innerHTML = shop.products
       .map(
-        (item, i) => `<article class="cms-card" data-shop="${i}">
-          <div class="cms-card-actions">
-            <label class="btn btn-ghost cms-btn" style="cursor:pointer">Foto
-              <input data-shop-photo type="file" accept="image/*" hidden />
-            </label>
-            <button class="btn cms-btn cms-btn-del" type="button" data-shop-del="${i}">Quitar</button>
-          </div>
-          <div class="cms-card-main">
-            <div class="cms-media">${photo(item)}</div>
-            <div class="cms-fields">
+        (item, i) => `<article class="shop-edit" data-shop="${i}">
+          ${photo(item)}
+          <div class="shop-edit-fields">
+            <div class="shop-edit-top">
               <label>Tipo
                 <select data-k="kind">
                   <option value="indumentaria"${item.kind === "indumentaria" ? " selected" : ""}>Indumentaria</option>
@@ -95,13 +92,16 @@ export function createTienda(ctx, api, shell) {
               <label>Título
                 <input data-k="title" value="${escAttr(item.title || "")}" maxlength="120" placeholder="Remera negra" />
               </label>
-              <label class="cms-span">Descripción
-                <textarea data-k="description" rows="3" maxlength="500">${escAttr(item.description || "")}</textarea>
-              </label>
+              <button class="shop-edit-remove" type="button" data-shop-del="${i}">Quitar</button>
+            </div>
+            <label>Descripción
+              <textarea data-k="description" rows="2" maxlength="500" placeholder="Talle, color o qué incluye">${escAttr(item.description || "")}</textarea>
+            </label>
+            <div class="shop-edit-foot">
               <label>Precio
                 <input data-k="price" type="number" min="0" step="1" value="${Number(item.price) || 0}" />
               </label>
-              <label class="day-check"><input data-k="active" type="checkbox"${item.active === false ? "" : " checked"} /> <span>Visible en la tienda</span></label>
+              <label class="shop-edit-visible"><input data-k="active" type="checkbox"${item.active === false ? "" : " checked"} /> Visible en la tienda</label>
             </div>
           </div>
         </article>`
