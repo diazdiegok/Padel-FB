@@ -527,33 +527,6 @@
   },
   {
     "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
-    "avail": "Lunes 21:00 - 23:30 · Martes 21:00 - 23:30 · Miércoles 21:00 - 23:30 · Jueves 21:00 - 23:30 · Viernes 21:00 - 23:30 · Sábado 21:00 - 23:30",
-    "days": {
-      "Lunes": "21:00 - 23:30",
-      "Martes": "21:00 - 23:30",
-      "Miércoles": "21:00 - 23:30",
-      "Jueves": "21:00 - 23:30",
-      "Viernes": "21:00 - 23:30",
-      "Sábado": "21:00 - 23:30"
-    },
-    "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 3",
-    "week": "Fecha 1",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Alejandro Abrego / Valentin Vukonich",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
     "avail": "Lunes 18:00 - 00:00 · Martes 18:00 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 18:00 - 00:00 · Viernes 18:00 - 00:00 · Sábado 18:00 - 00:00",
     "days": {
@@ -575,33 +548,6 @@
     "venue": "",
     "court": "",
     "home": "Milagros Luna / Gisela Corona",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
-    "avail": "Lunes 18:00 - 00:00 · Martes 18:00 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 18:00 - 00:00 · Viernes 18:00 - 00:00 · Sábado 18:00 - 00:00",
-    "days": {
-      "Lunes": "18:00 - 00:00",
-      "Martes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00",
-      "Jueves": "18:00 - 00:00",
-      "Viernes": "18:00 - 00:00",
-      "Sábado": "18:00 - 00:00"
-    },
-    "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 3",
-    "week": "Fecha 2",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Hernan Alem / Alejandro Rios",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
@@ -920,6 +866,7 @@
       "Sábado": "15:00 - 20:00"
     },
     "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 3",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -970,6 +917,7 @@
       "Sábado": "09:30 - 20:00"
     },
     "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 3",
     "week": "Fecha 2",
     "day": "",
     "date": "",

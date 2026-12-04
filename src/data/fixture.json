@@ -1787,5 +1787,22 @@
     "away": "Valentina Laikan / Bernardita Cuello",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "recoverFrom": "Fecha 2",
+    "recoverFromAway": "Fecha 1",
+    "recoveredIn": "Fecha 3",
+    "week": "Fecha 3",
+    "day": "Viernes",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Masculina",
+    "time": "21:30 - 23:00",
+    "venue": "Open Padel",
+    "court": "Cancha 2",
+    "home": "Hernan Alem / Alejandro Rios",
+    "away": "Alejandro Abrego / Valentin Vukonich",
+    "result": "",
+    "appliedResult": ""
   }
 ]
