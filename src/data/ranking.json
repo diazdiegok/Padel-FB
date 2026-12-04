@@ -8876,10 +8876,10 @@
   {
     "name": "Nahuel Mayor / Exequiel Lyardet",
     "cat": "C Masculina",
-    "pts": 4,
-    "pj": 2,
-    "dif": 1,
-    "pos": 9,
+    "pts": 7,
+    "pj": 3,
+    "dif": 2,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -8987,7 +8987,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9320,7 +9320,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9446,7 +9446,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9464,7 +9464,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9524,10 +9524,10 @@
   {
     "name": "Gonzalo Fabian Bircher / Leonardo Javier Maggioni",
     "cat": "C Masculina",
-    "pts": 4,
-    "pj": 2,
-    "dif": 1,
-    "pos": 8,
+    "pts": 5,
+    "pj": 3,
+    "dif": 0,
+    "pos": 9,
     "temp": "T5"
   },
   {
