@@ -129,7 +129,7 @@ const inTienda = path.includes("/tienda");
               </div>
             </li>
             <li><a href={page("torneos/")} class:list={[{ on: inTorneos }]} aria-current={inTorneos ? "page" : undefined}>Torneos</a></li>
-            <li><a href={page("tienda/")} class:list={[{ on: inTienda }]} aria-current={inTienda ? "page" : undefined}>Tienda</a></li>
+            <li><a href={page("tienda/")} class:list={["nav-cart", { on: inTienda }]} aria-current={inTienda ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6.2 6l.4 2h13.1l-1.6 7.2a1 1 0 0 1-1 .8H8.3a1 1 0 0 1-1-.8L5.2 4.8 3 4.2V2h3.2L6.2 6z"/></svg>Tienda</a></li>
           </ul>
           <div class="nav-actions">
             <button class="nav-cta nav-cta-ghost" type="button" id="nav-logout" hidden>Salir</button>
