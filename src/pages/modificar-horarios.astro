@@ -16,6 +16,13 @@ const scheduleWeek = season.open
   : "";
 const closedLead = "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.";
 const apiUrl = String(site.apiUrl || "").replace(/\/$/, "");
+const claveWa = "5493435508586";
+const claveWaHref = (label: string) =>
+  `https://wa.me/${claveWa}?text=${encodeURIComponent(
+    label
+      ? `Hola, necesito la clave para cambiar el horario de mi pareja en la ${label}.`
+      : "Hola, necesito la clave para cambiar el horario de mi pareja."
+  )}`;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const HOURS: string[] = [];
@@ -53,7 +60,11 @@ const TO_HOURS = HOURS.slice(3);
           placeholder="Ej. K7MP2X9Q"
         />
       </label>
-      <p class="form-hint" id="hz-scope">{scheduleWeek ? `La clave se la pasa la organización. Sirve solo para esta pareja y solo para la ${scheduleWeek}.` : "La clave se la pasa la organización. Sirve solo para esta pareja."}</p>
+      <p class="form-hint" id="hz-scope">
+        <span id="hz-scope-text">{scheduleWeek ? `Sirve solo para esta pareja y solo para la ${scheduleWeek}.` : "Sirve solo para esta pareja."}</span>
+        {" "}
+        <a id="hz-scope-wa" href={claveWaHref(scheduleWeek)} target="_blank" rel="noopener">Solicitar clave por WhatsApp</a>
+      </p>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" />
       <div class="insc-actions">
         <button class="btn btn-lime" type="submit" id="hz-enter">Entrar</button>
@@ -151,8 +162,13 @@ const TO_HOURS = HOURS.slice(3);
       if (lead) {
         lead.textContent = `Si esta semana no pueden jugar en el horario con el que se inscribieron, cámbienlo acá. Si no cargan nada, se mantiene ese horario. Esto es solo para la ${label}.`;
       }
-      const scope = document.querySelector("#hz-scope");
-      if (scope) scope.textContent = `La clave se la pasa la organización. Sirve solo para esta pareja y solo para la ${label}.`;
+      const scopeText = document.querySelector("#hz-scope-text");
+      if (scopeText) scopeText.textContent = `Sirve solo para esta pareja y solo para la ${label}.`;
+      const scopeWa = document.querySelector("#hz-scope-wa");
+      if (scopeWa) {
+        const text = `Hola, necesito la clave para cambiar el horario de mi pareja en la ${label}.`;
+        scopeWa.href = "https://wa.me/5493435508586?text=" + encodeURIComponent(text);
+      }
       const legend = document.querySelector("#hz-legend");
       if (legend) legend.textContent = `Días que pueden jugar en la ${label}`;
       const noPlayLabel = document.querySelector("#hz-noplay-label");

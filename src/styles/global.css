@@ -995,6 +995,7 @@ footer a:hover { color: var(--lime); }
 .pair-chosen div { display: grid; gap: 2px; }
 .pair-chosen span { color: var(--muted); font-size: 13px; }
 .form-hint a { color: var(--lime); }
+#hz-scope a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .insc-done { display: grid; gap: 18px; justify-items: start; padding: 48px 0; }
 .pair-chosen[hidden], .insc-done[hidden], .insc-success[hidden], .pair-results[hidden], .form label[hidden],
 .form[hidden], .form .btn[hidden], .form-set[hidden], .tag[hidden], .empty[hidden], .deadline[hidden] { display: none; }
