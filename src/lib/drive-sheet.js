@@ -118,40 +118,50 @@ function withRenamedPair(lockedRow, incoming) {
     next.pareja1 = align(lockedRow.pareja1, incoming.pareja2);
     next.pareja2 = align(lockedRow.pareja2, incoming.pareja1);
   }
+  next.resultado = lockedRow.resultado;
   return next;
 }
 
 /**
- * El pegado reemplaza los partidos sin resultado.
- * Los que ya tienen resultado vuelven tal cual, aunque el fixture nuevo los traiga distinto o ya no los traiga.
+ * Una fila que ya tiene resultado queda igual, en su lugar.
+ * El partido nuevo no se escribe ahí: ocupa otra fila.
+ * A una fila sin resultado sí se le actualizan horario y parejas, con Resultado vacío.
  */
 export function mergeDriveFixtureRows(existingRows = [], incomingRows = []) {
-  const locked = (existingRows || []).filter(driveRowHasResult);
+  const existing = existingRows || [];
+  const incoming = incomingRows || [];
   const used = new Set();
   const out = [];
-  for (const row of incomingRows || []) {
-    const hit = locked.findIndex((prev, i) => !used.has(i) && sameDriveMatch(prev, row));
-    if (hit >= 0) {
-      used.add(hit);
-      out.push({ ...locked[hit] });
-      continue;
-    }
-    const renamed = locked.findIndex((prev, i) => !used.has(i) && renamedDriveMatch(prev, row));
-    if (renamed >= 0) {
-      used.add(renamed);
-      out.push(withRenamedPair(locked[renamed], row));
-      continue;
-    }
-    out.push({ ...row });
-  }
   let keptExtra = 0;
-  locked.forEach((row, i) => {
+
+  const claim = (prev) => {
+    const idx = incoming.findIndex(
+      (row, i) => !used.has(i) && (sameDriveMatch(prev, row) || renamedDriveMatch(prev, row))
+    );
+    if (idx >= 0) used.add(idx);
+    return idx;
+  };
+
+  for (const prev of existing) {
+    if (driveRowHasResult(prev)) {
+      out.push({ ...prev });
+      // El mismo partido, aunque haya cambiado un integrante, ya tiene su fila. No se agrega otra.
+      if (claim(prev) < 0) keptExtra += 1;
+      continue;
+    }
+    const idx = claim(prev);
+    if (idx < 0) continue;
+    const row = incoming[idx];
+    if (renamedDriveMatch(prev, row)) out.push({ ...withRenamedPair(prev, row), resultado: "" });
+    else out.push({ ...row, resultado: "" });
+  }
+
+  incoming.forEach((row, i) => {
     if (used.has(i)) return;
-    if (out.some((kept) => renamedDriveMatch(row, kept))) return;
-    out.push({ ...row });
-    keptExtra += 1;
+    out.push({ ...row, resultado: "" });
   });
-  return { rows: out, kept: locked.length, keptExtra };
+
+  return { rows: out, kept: existing.filter(driveRowHasResult).length, keptExtra };
 }
 
 function driveContactRows(matches, { includeRecover = false } = {}, puedeOf = () => "", phonesOf = () => ({})) {

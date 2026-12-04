@@ -81,10 +81,26 @@ assert.equal(merged.rows[0].resultado, "2/6 5/7");
 assert.equal(merged.rows[1].horario, "19:00 - 20:30", "sin resultado se actualiza");
 assert.equal(merged.rows[1].cancha, "Cancha 2");
 assert.equal(merged.rows[2].pareja1, "Nueva Uno / Nueva Dos");
+assert.equal(merged.rows[2].resultado, "", "un partido nuevo no lleva resultado");
+
+const parked = mergeDriveFixtureRows(existing, [incoming[2], incoming[0], incoming[1]]);
+assert.equal(parked.rows[0].resultado, "2/6 5/7");
+assert.equal(parked.rows[0].horario, "17:00 - 18:30", "aunque el partido nuevo venga primero, no ocupa la fila con score");
+assert.equal(parked.rows[2].pareja1, "Nueva Uno / Nueva Dos");
+
+const invented = mergeDriveFixtureRows(existing, [
+  { ...incoming[1], resultado: "6/1 6/2" },
+  { ...incoming[2], resultado: "6/0 6/0" },
+]);
+assert.equal(invented.rows[0].resultado, "2/6 5/7", "la fila con score queda primera y intacta");
+assert.equal(invented.rows[1].resultado, "", "si la celda estaba vacía, no se le carga un score");
+assert.equal(invented.rows[2].resultado, "", "un partido agregado no hereda un score del fixture");
+assert.equal(invented.rows[2].pareja1, "Nueva Uno / Nueva Dos", "el partido nuevo ocupa otra fila");
 
 const orphan = mergeDriveFixtureRows(existing, [incoming[1]]);
 assert.equal(orphan.rows.length, 2);
-assert.equal(orphan.rows[1].resultado, "2/6 5/7", "si el pegado no lo trae, el resultado igual queda");
+assert.equal(orphan.rows[0].resultado, "2/6 5/7", "si el pegado no lo trae, el resultado igual queda");
+assert.equal(orphan.rows[0].pareja1, "Jeronimo Acuña / Lucio Acuña");
 assert.equal(orphan.keptExtra, 1);
 
 const withOtherScore = mergeDriveFixtureRows(existing, [{ ...incoming[0], resultado: "6/0 6/0" }]);
@@ -108,16 +124,33 @@ const gasparriniNuevo = {
   resultado: "",
 };
 const renamed = mergeDriveFixtureRows([gasparriniViejo], [gasparriniNuevo]);
-assert.equal(renamed.rows.length, 1, "el cambio de integrante no duplica el partido");
-assert.equal(renamed.rows[0].pareja1, "Andrés Gasparrini / Luca Del Porto Lacorazza");
-assert.equal(renamed.rows[0].resultado, "2/6 0/6", "el score de la pareja vieja queda en la nueva");
+assert.equal(renamed.rows.length, 1, "el cambio de integrante no se mete en la fila que ya tiene score ni se duplica");
+assert.equal(renamed.rows[0].pareja1, "Andrés Gasparrini / Tomas Zabala");
+assert.equal(renamed.rows[0].horario, "16:30 - 18:00");
+assert.equal(renamed.rows[0].resultado, "2/6 0/6");
 assert.equal(renamed.keptExtra, 0);
 const bothNames = mergeDriveFixtureRows(
   [gasparriniViejo, { ...gasparriniNuevo, resultado: "2/6 0/6" }],
   [gasparriniNuevo]
 );
-assert.equal(bothNames.rows.length, 1, "si la hoja ya tenía los dos nombres, queda el nuevo");
-assert.equal(bothNames.rows[0].pareja1, "Andrés Gasparrini / Luca Del Porto Lacorazza");
+assert.equal(bothNames.rows.length, 2, "las dos filas con score quedan como están");
+assert.equal(bothNames.rows[0].pareja1, "Andrés Gasparrini / Tomas Zabala");
+assert.equal(bothNames.rows[0].resultado, "2/6 0/6");
+assert.equal(bothNames.rows[1].pareja1, "Andrés Gasparrini / Luca Del Porto Lacorazza");
+assert.equal(bothNames.rows[1].resultado, "2/6 0/6");
+
+const distinctScores = mergeDriveFixtureRows(
+  [gasparriniViejo, { ...gasparriniNuevo, resultado: "6/4 6/3 y nota" }],
+  [{ ...gasparriniNuevo, resultado: "6/0 6/0" }]
+);
+assert.ok(
+  distinctScores.rows.some((row) => row.resultado === "2/6 0/6"),
+  "el score de la fila vieja no se pierde"
+);
+assert.ok(
+  distinctScores.rows.some((row) => row.resultado === "6/4 6/3 y nota"),
+  "el score distinto de la fila nueva tampoco se pisa"
+);
 
 const pending = pendingDriveRows(
   [
