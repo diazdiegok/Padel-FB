@@ -110,7 +110,7 @@ main {
 }
 .nav-links a:hover, .nav-links a.active, .nav-links a.on, .nav-trigger:hover, .nav-trigger.on { color: var(--cream); }
 .nav-cart { display: inline-flex; align-items: center; gap: 6px; }
-.nav-cart svg { width: 15px; height: 15px; flex: none; }
+.nav-cart svg { width: 18px; height: 18px; flex: none; }
 .nav-item { position: relative; }
 .nav-trigger {
   background: none;
