@@ -19,7 +19,11 @@ import {
   adminFixtureRows,
   isPendingMatch,
   isRealPairMatch,
+  normalizeRecoveryWeeks,
+  recoveryFixtureNote,
+  takeOpponentRecovery,
 } from "./fixturer.js";
+import { fixtureExportRows } from "../admin/csv.js";
 
 const published = [{ week: "Fecha 3", home: "A / B", away: "C / D" }];
 const pendingFile = [
@@ -838,6 +842,72 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
     false,
     "sin nombre anterior no se esconde una deuda real"
   );
+}
+
+{
+  const alem = "Sergio Hernán Alem / Alejandro Ríos";
+  const abrego = "Alejandro Abrego / Valentín Vukonich";
+  const scheduled = {
+    week: "Fecha 2",
+    recoveredIn: "Fecha 4",
+    recoverFrom: "Fecha 2",
+    temp: "T5",
+    cat: "C Masculina",
+    home: alem,
+    away: abrego,
+    day: "Viernes",
+    time: "21:30 - 23:00",
+    venue: "Open Padel",
+    court: "Cancha 1",
+  };
+  const norm = normalizeRecoveryWeeks([{ ...scheduled }]);
+  assert.equal(norm.matches[0].week, "Fecha 4", "el recupero armado se ve en la fecha en que se juega");
+  assert.equal(recoveryFixtureNote(scheduled), "Recupera Fecha 2");
+  const awayDebt = {
+    pending: true,
+    recoverFrom: "Fecha 1",
+    recoveredIn: "Fecha 4",
+    week: "Fecha 1",
+    temp: "T5",
+    cat: "C Masculina",
+    home: abrego,
+    away: PENDING_AWAY,
+  };
+  const covered = { ...scheduled, week: "Fecha 4" };
+  const taken = takeOpponentRecovery([awayDebt, covered], covered, abrego);
+  assert.equal(taken.debt, "Fecha 1");
+  assert.equal(taken.matches.includes(awayDebt), false, "la otra pareja sale de Recuperan");
+  const both = { ...covered, recoverFromAway: "Fecha 1" };
+  assert.equal(recoveryFixtureNote(both), "Recupera Fecha 2 y Fecha 1");
+  assert.equal(recoveryFixtureNote({ ...covered, recoverFromAway: "Fecha 2" }), "Recupera Fecha 2");
+  const row = fixtureExportRows([{ ...both, week: "Fecha 4" }])[0];
+  assert.equal(row.fecha, "Fecha 4");
+  assert.match(row.categoria, /Recupera Fecha 2 y Fecha 1/);
+
+  const f1 = { week: "Fecha 1", temp: "T5", cat: "C Masculina", home: alem, away: "Otra / Pareja" };
+  const f2 = { week: "Fecha 2", temp: "T5", cat: "C Masculina", home: "Otra / A", away: "Otra / B" };
+  const f4 = { week: "Fecha 4", temp: "T5", cat: "C Masculina", home: "Otra / C", away: "Otra / D" };
+  const history = [f1, f2, f4, { ...both, week: "Fecha 4" }];
+  const later = importRecoveryDebts(history, { temp: "T5", week: "Fecha 5", history });
+  assert.equal(
+    later.matches.some((m) => isMakeupPending(m) && m.home === alem && m.recoverFrom === "Fecha 2"),
+    false,
+    "la fecha recuperada no vuelve a Recuperan"
+  );
+  assert.equal(
+    later.matches.some((m) => isMakeupPending(m) && m.home === abrego && m.recoverFrom === "Fecha 1"),
+    false,
+    "la fecha de la otra pareja tampoco vuelve"
+  );
+  assert.equal(
+    later.matches.some((m) => isMakeupPending(m) && pairsMatchSafe(m.home, alem) && m.recoverFrom === "Fecha 4"),
+    true,
+    "jugar el recupero en Fecha 4 no les cuenta el partido de Fecha 4"
+  );
+}
+
+function pairsMatchSafe(a, b) {
+  return String(a || "") === String(b || "");
 }
 
 console.log("ok");

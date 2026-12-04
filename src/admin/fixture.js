@@ -29,8 +29,10 @@ import {
   isPendingMatch,
   isPlaceholderPair,
   isRealPairMatch,
+  recoveryFixtureNote,
   releaseRecoveryDebt,
   rematchWeeks,
+  takeOpponentRecovery,
 } from "../lib/fixturer.js";
 import { isOpenWeek, latestWeek, listSeasons, mergeArchivedMatches, seasonLabel, weekKey, weekNumber } from "../lib/liga.js";
 import {
@@ -1587,7 +1589,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         ? filtered.shown
             .map(
               (m) => `<tr>
-          <td>${escAttr(m.cat || "—")}</td>
+          <td>${escAttr(m.cat || "—")}${recoveryFixtureNote(m) ? ` · ${escAttr(recoveryFixtureNote(m))}` : ""}</td>
           <td>${escAttr(m.day || "—")}</td>
           <td>${escAttr(m.time || "—")}</td>
           <td>${escAttr(m.venue || "—")}</td>
@@ -1686,7 +1688,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           .filter(Boolean)
           .join(" ");
         return `<tr data-i="${i}"${cls ? ` class="${cls}"` : ""}${titles.length ? ` title="${escAttr(titles.join(" "))}"` : ""}>
-          <td>${on ? field("cat", "A Masculina") : `${escAttr(m.cat || "—")}${m.recoverFrom ? ` · recupera ${escAttr(m.recoverFrom)}` : ""}`}</td>
+          <td>${on ? field("cat", "A Masculina") : `${escAttr(m.cat || "—")}${recoveryFixtureNote(m) ? ` · ${escAttr(recoveryFixtureNote(m))}` : ""}`}</td>
           <td>${field("day", "Jueves")}</td>
           <td>${field("time", "19:00 - 20:30")}</td>
           ${
@@ -2639,7 +2641,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       return loadedSlots.length > 0;
     }
 
-    $("fx-drive-paste")?.addEventListener("click", async () => {
+    async function pasteDrives({ ask = true, openSheets = true } = {}) {
       const unique = exportableMatches({ includePending: false });
       const pendingRows = await pendingRowsForWeek();
       const recoverRowsPayload = await recoverRowsForWeek();
@@ -2692,7 +2694,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const kept = merged?.kept || 0;
       const pendingN = pendingRows.length;
       const recoverN = recoverRowsPayload.length;
-      const ok = await confirmModal({
+      const ok = ask
+        ? await confirmModal({
         title: "Pegar en Drive",
         body:
           (merged
@@ -2714,7 +2717,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
               ? `En Complejos libres se pegan ${freeN} turno${freeN === 1 ? "" : "s"} libre${freeN === 1 ? "" : "s"}.`
               : `Complejos libres «${filterWeek}» queda sin turnos.`),
         confirmLabel: "Pegar en Drive",
-      });
+      })
+        : true;
       if (!ok) return;
       setBusy(btn, true, "Pegando…");
       try {
@@ -2806,11 +2810,11 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         const openUrl = merged
           ? res?.url || `${DEFAULT_FIXTURE_DRIVE_SHEET_URL}${res?.gid != null ? `#gid=${res.gid}` : ""}`
           : recoverUrl || freeUrl || res?.pending?.url || DEFAULT_PENDING_DRIVE_SHEET_URL;
-        if (openUrl) window.open(openUrl, "_blank", "noopener,noreferrer");
-        if (merged && recoverUrl && recoverWrote > 0) {
+        if (openSheets && openUrl) window.open(openUrl, "_blank", "noopener,noreferrer");
+        if (openSheets && merged && recoverUrl && recoverWrote > 0) {
           window.open(recoverUrl, "_blank", "noopener,noreferrer");
         }
-        if ((merged || recoverWrote > 0) && freeUrl && freeWrote > 0) {
+        if (openSheets && (merged || recoverWrote > 0) && freeUrl && freeWrote > 0) {
           window.open(freeUrl, "_blank", "noopener,noreferrer");
         }
       } catch (err) {
@@ -2819,7 +2823,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       } finally {
         setBusy(btn, false);
       }
-    });
+    }
+    $("fx-drive-paste")?.addEventListener("click", () => pasteDrives());
 
     $("fx-dupes")?.addEventListener("click", () => reviewCourtDuplicates());
 
@@ -3045,10 +3050,13 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           toast(`Horario del duplicado · ${courtOptionText(opt)}`, "ok");
           return;
         }
+        const wasMakeup = !!slot.recoverFrom;
+        const playingWeek = wasMakeup ? filterWeek || slot.recoveredIn || slot.week : slot.week;
         const next = cleanMatch(
           {
             ...slot,
             away: cover,
+            week: playingWeek,
             day: opt.day,
             time: opt.time,
             venue: opt.venue,
@@ -3059,7 +3067,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
             note: slot.note || "",
             result: "",
             recoverFrom: slot.recoverFrom || "",
-            recoveredIn: slot.recoveredIn || "",
+            recoveredIn: wasMakeup ? playingWeek : slot.recoveredIn || "",
             ...(opt.near ? { flexAvail: true } : {}),
           },
           {},
@@ -3069,9 +3077,16 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         delete next.reason;
         delete next.avail;
         if (!opt.near) delete next.flexAvail;
+        if (!wasMakeup) delete next.recoverFromAway;
         // Si el cruce ya se jugó → Duplicados (no entra al fixture hasta Autorizar).
         const rematch = holdIfRematch(next);
         ctx.fixture[i] = next;
+        if (wasMakeup) {
+          const taken = takeOpponentRecovery(ctx.fixture, next, cover);
+          ctx.fixture = taken.matches;
+          if (taken.debt) next.recoverFromAway = taken.debt;
+          else delete next.recoverFromAway;
+        }
         // Si quien cubre también estaba pendiente, sale de la lista (ambas van al partido).
         const before = ctx.fixture.length;
         ctx.fixture = absorbCoveredPending(ctx.fixture, next, cover);
@@ -3084,6 +3099,15 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
             `Cruce repetido (ya jugaron en ${rematch.join(", ")}) · quedó en Duplicados · ${courtOptionText(opt)}`,
             "ok"
           );
+          return;
+        }
+        const madeNote = wasMakeup ? recoveryFixtureNote(next) : "";
+        if (wasMakeup) {
+          toast(
+            `${madeNote ? `${madeNote} · ` : ""}queda en el fixture de ${playingWeek} · ${courtOptionText(opt)}`,
+            "ok"
+          );
+          pasteDrives({ ask: false, openSheets: false });
           return;
         }
         toast(
@@ -3409,8 +3433,10 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         ]
           .map((m) => cleanMatch(m, {}, season))
           .filter((m) => m.home || m.away);
-        const owedLive = draftLive.filter((m) => m.recoverFrom);
-        const regularLive = draftLive.filter((m) => !m.recoverFrom);
+        const playsWhereScheduled = (m) =>
+          !!m.recoverFrom && !!m.recoveredIn && (m.week || "") === m.recoveredIn && isRealPairMatch(m);
+        const owedLive = draftLive.filter((m) => m.recoverFrom && !playsWhereScheduled(m));
+        const regularLive = draftLive.filter((m) => !m.recoverFrom || playsWhereScheduled(m));
         const replacing = new Set([
           ...regularLive.map(weekKey),
           ...draftPending.filter((m) => !m.recoverFrom).map(weekKey),

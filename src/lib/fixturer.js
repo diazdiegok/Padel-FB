@@ -239,9 +239,15 @@ function weekCoveredForPair(pool, name, week, season) {
   const target = String(week || "").trim();
   if (!target || !name) return false;
   return (pool || []).some((m) => {
-    if (!sameSeason(m, season) || (m.week || "") !== target) return false;
+    if (!sameSeason(m, season)) return false;
     if (!isRealPairMatch(m) || isPendingMatch(m) || m.dupHold) return false;
     if (!involvesPair(m, name)) return false;
+    const homeDebt = String(m.recoverFrom || "").trim();
+    const awayDebt = String(m.recoverFromAway || "").trim();
+    if (homeDebt || awayDebt) {
+      const owed = pairsMatch(m.home, name) ? homeDebt : awayDebt;
+      if (owed !== target) return false;
+    } else if ((m.week || "") !== target) return false;
     const result = String(m.appliedResult || m.result || "").trim();
     if (!result) return true;
     const wo = parseWalkover(result);
@@ -252,13 +258,46 @@ function weekCoveredForPair(pool, name, week, season) {
 }
 
 function recoverySettled(pool, name, from, season) {
-  return pool.some(
-    (m) =>
-      sameSeason(m, season) &&
-      String(m.recoverFrom || "") === from &&
-      involvesPair(m, name) &&
-      (isRealPairMatch(m) || isMakeupPending(m))
-  );
+  return pool.some((m) => {
+    if (!sameSeason(m, season)) return false;
+    if (!(isRealPairMatch(m) || isMakeupPending(m))) return false;
+    if (isPendingMatch(m)) return String(m.recoverFrom || "") === from && pairsMatch(m.home, name);
+    if (pairsMatch(m.home, name) && String(m.recoverFrom || "") === from) return true;
+    return pairsMatch(m.away, name) && String(m.recoverFromAway || "") === from;
+  });
+}
+
+/** Texto del fixture: la fecha que no pudieron jugar. Si no coinciden, van las dos. */
+export function recoveryFixtureNote(m) {
+  const home = String(m?.recoverFrom || "").trim();
+  const away = String(m?.recoverFromAway || "").trim();
+  if (!home && !away) return "";
+  if (!away || away === home) return `Recupera ${home || away}`;
+  return `Recupera ${home} y ${away}`;
+}
+
+/**
+ * Si quien cubre también está en Recuperan de esta fecha, consume una sola deuda
+ * (la misma fecha si existe; si no, la más vieja) y la devuelve para anotarla en el partido.
+ */
+export function takeOpponentRecovery(matches = [], covered, coverLabel = "") {
+  const list = Array.isArray(matches) ? matches.slice() : [];
+  const playing = covered?.recoveredIn || covered?.week || "";
+  const prefer = String(covered?.recoverFrom || "").trim();
+  const rows = list.filter((m) => {
+    if (!covered || m === covered || !isMakeupPending(m)) return false;
+    if (!pairsMatch(m.home, coverLabel)) return false;
+    if ((m.recoveredIn || "") === playing) return true;
+    return !m.recoveredIn && (m.week || "") === playing;
+  });
+  if (!rows.length) return { matches: list, debt: "" };
+  const pick =
+    rows.find((m) => String(m.recoverFrom || m.week || "").trim() === prefer) ||
+    rows.slice().sort((a, b) => weekNumber(a.recoverFrom || a.week) - weekNumber(b.recoverFrom || b.week))[0];
+  return {
+    matches: list.filter((m) => m !== pick),
+    debt: String(pick.recoverFrom || pick.week || "").trim(),
+  };
 }
 
 function sameTeams(a, b) {
@@ -270,9 +309,8 @@ function sameTeams(a, b) {
 }
 
 /**
- * El recupero pertenece a la fecha que falta (`recoverFrom`), no a la fecha
- * en la que se está armando. Si no, esa pareja queda con dos partidos en una fecha.
- * `recoveredIn` marca la fecha desde la que se lo agenda.
+ * El pendiente de recupero sigue en la fecha que falta (`recoverFrom`).
+ * El partido ya armado se ve en la fecha en que se juega (`recoveredIn`).
  */
 export function normalizeRecoveryWeeks(matches = []) {
   const list = Array.isArray(matches) ? matches.slice() : [];
@@ -280,6 +318,15 @@ export function normalizeRecoveryWeeks(matches = []) {
   for (const m of list) {
     const owed = String(m?.recoverFrom || "").trim();
     if (!owed || m.recoverLater) continue;
+    const playing = String(m?.recoveredIn || "").trim();
+    const scheduled = playing && !isPendingMatch(m) && isRealPairMatch(m);
+    if (scheduled) {
+      if ((m.week || "") !== playing) {
+        m.week = playing;
+        changed += 1;
+      }
+      continue;
+    }
     if ((m.week || "") === owed) continue;
     if (!m.recoveredIn) m.recoveredIn = m.week || "";
     m.week = owed;

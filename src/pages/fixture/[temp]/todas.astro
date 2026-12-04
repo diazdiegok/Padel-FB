@@ -4,7 +4,7 @@ import BackNav from "../../../components/BackNav.astro";
 import fixture from "../../../data/fixture.json";
 import results from "../../../data/results.json";
 import { site } from "../../../data/site";
-import { isPendingMatch, isRealPairMatch } from "../../../lib/fixturer.js";
+import { isPendingMatch, isRealPairMatch, recoveryFixtureNote } from "../../../lib/fixturer.js";
 import { combineResults, matchAnchor, seasonLabel, seasonSlug, weekNumber, weekSlug } from "../../../lib/liga.js";
 import { sortCats } from "../../../lib/disponibilidad.js";
 import { page } from "../../../lib/paths";
@@ -46,6 +46,7 @@ const list = combineResults(results, fxVisible)
     court: m.court || "",
     home: m.home || "",
     away: m.away || "",
+    recoverNote: recoveryFixtureNote(m),
     played: !!String(m.result || "").trim(),
     resultHref: page(
       `resultados/${seasonSlug(tempCode)}/${weekSlug(m.week || "Sin fecha")}/#${matchAnchor(m)}`
@@ -143,6 +144,7 @@ const openCount = list.filter((m) => !m.played).length;
           <span>${esc(m.day || "Sin día")}</span>
           <span>${esc(m.time || "—")}</span>
           <span>${esc(m.cat)}</span>
+          ${m.recoverNote ? `<span>${esc(m.recoverNote)}</span>` : ""}
         </div>
         <div class="fixture-vs">
           <div class="pair pair-a">

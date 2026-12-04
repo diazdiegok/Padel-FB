@@ -1,4 +1,4 @@
-import { PENDING_AWAY, isPendingMatch, isPlaceholderPair } from "../lib/fixturer.js";
+import { PENDING_AWAY, isPendingMatch, isPlaceholderPair, recoveryFixtureNote } from "../lib/fixturer.js";
 import { parseCourtSlotRows } from "../lib/slots.js";
 import { CAT_MAP, CATS, RANK_COLS, VENUE_MAP } from "./constants.js";
 import { num } from "./ui.js";
@@ -79,7 +79,7 @@ export function fixtureExportRows(matches = []) {
       // Pendiente sin rival: no lleva día/horario/sede (aunque el admin haya reservado cancha).
       dia: pending ? "" : m.day || "",
       horario: pending ? "" : m.time || "",
-      categoria: m.cat || "",
+      categoria: recoveryFixtureNote(m) ? `${m.cat || ""} · ${recoveryFixtureNote(m)}` : m.cat || "",
       complejo: pending ? "" : m.venue || "",
       cancha: pending ? "" : m.court || "",
       pareja1: m.home || "",
@@ -183,6 +183,7 @@ export function cleanMatch(m, defaults = {}, currentSeason = "T4") {
     if (m.woWinner) extra.woWinner = String(m.woWinner).trim();
   }
   if (m.recoverFrom) extra.recoverFrom = String(m.recoverFrom).trim();
+  if (m.recoverFromAway) extra.recoverFromAway = String(m.recoverFromAway).trim();
   // recoveredIn también en cruces ya cubiertos (Duplicados / publicar recupero).
   if (m.recoveredIn) extra.recoveredIn = String(m.recoveredIn).trim();
   if (m.dupHold) extra.dupHold = true;
