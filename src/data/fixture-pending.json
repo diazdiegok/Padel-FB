@@ -1038,5 +1038,32 @@
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "No se presentó (W.O.).",
+    "avail": "Lunes 19:30 - 22:30 · Martes 19:30 - 22:30 · Miércoles 19:30 - 22:30 · Jueves 19:30 - 22:30 · Viernes 19:30 - 22:30",
+    "days": {
+      "Lunes": "19:30 - 22:30",
+      "Martes": "19:30 - 22:30",
+      "Miércoles": "19:30 - 22:30",
+      "Jueves": "19:30 - 22:30",
+      "Viernes": "19:30 - 22:30"
+    },
+    "woKey": "T5|ramiro romero angelica alcaraz|Fecha 3|wo",
+    "woWinner": "Valentino Sánchez / Thiago Rivera",
+    "recoverFrom": "Fecha 3",
+    "week": "Fecha 3",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Ramiro Romero / Angelica Alcaraz",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
   }
 ]
