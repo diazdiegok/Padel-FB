@@ -8789,7 +8789,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 10,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -8825,7 +8825,7 @@
     "pts": 4,
     "pj": 2,
     "dif": 0,
-    "pos": 7,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -8912,10 +8912,10 @@
   {
     "name": "Manuela Vinuales / Delfina Vinuales",
     "cat": "C Femenino",
-    "pts": 3,
-    "pj": 2,
-    "dif": 0,
-    "pos": 16,
+    "pts": 6,
+    "pj": 3,
+    "dif": 2,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -8951,7 +8951,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 8,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9029,19 +9029,19 @@
   {
     "name": "Rocio Feltes / Sofia Kamlopky",
     "cat": "C Femenino",
-    "pts": 3,
-    "pj": 2,
-    "dif": 0,
-    "pos": 17,
+    "pts": 6,
+    "pj": 3,
+    "dif": 2,
+    "pos": 7,
     "temp": "T5"
   },
   {
     "name": "Melina Soledad / Karen Hillairet",
     "cat": "C Femenino",
     "pts": 3,
-    "pj": 1,
-    "dif": 1,
-    "pos": 14,
+    "pj": 2,
+    "dif": -1,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9095,7 +9095,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 6,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9158,7 +9158,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 11,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9248,7 +9248,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 1,
-    "pos": 13,
+    "pos": 15,
     "temp": "T5"
   },
   {
@@ -9383,7 +9383,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 15,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -9455,7 +9455,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 9,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9581,7 +9581,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 12,
+    "pos": 14,
     "temp": "T5"
   },
   {
