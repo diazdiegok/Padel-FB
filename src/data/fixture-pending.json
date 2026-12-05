@@ -893,8 +893,6 @@
       "Viernes": "16:00 - 21:00",
       "Sábado": "15:00 - 20:00"
     },
-    "woKey": "T5|jeronimo acuna lucio acuna|Fecha 2|wo",
-    "woWinner": "Diego Ramirez / Martin Rondan",
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 4",
     "week": "Fecha 2",
@@ -922,8 +920,6 @@
       "Viernes": "18:00 - 00:00",
       "Sábado": "18:00 - 00:00"
     },
-    "woKey": "T5|soraya campostrini labour catalina otamendi|Fecha 2|wo",
-    "woWinner": "Milagros Solaro / Ana Paula Croce",
     "recoverFrom": "Fecha 2",
     "week": "Fecha 2",
     "day": "",
@@ -948,8 +944,6 @@
       "Viernes": "18:30 - 23:00",
       "Sábado": "09:30 - 20:00"
     },
-    "woKey": "T5|florencia gabriela esquivel natalia ivana frickel|Fecha 2|wo",
-    "woWinner": "Lucia Rausch / Luciana Marconi",
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 4",
     "week": "Fecha 2",
@@ -973,8 +967,6 @@
       "Lunes": "19:00 - 21:30",
       "Viernes": "19:30 - 21:30"
     },
-    "woKey": "T5|bruno baarts thomas pereira|Fecha 3|wo",
-    "woWinner": "Miguel Darío Screpis / Facundo Roberto Capatto",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 4",
     "week": "Fecha 3",
@@ -1000,8 +992,6 @@
       "Jueves": "18:00 - 23:00",
       "Viernes": "18:00 - 23:00"
     },
-    "woKey": "T5|morena jaureguiberry mariela jaureguiberry|Fecha 3|wo",
-    "woWinner": "Rocio Feltes / Sofia Kamlopky",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 4",
     "week": "Fecha 3",
@@ -1028,8 +1018,6 @@
       "Jueves": "19:30 - 22:30",
       "Viernes": "19:30 - 22:30"
     },
-    "woKey": "T5|ramiro romero angelica alcaraz|Fecha 3|wo",
-    "woWinner": "Valentino Sánchez / Thiago Rivera",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 4",
     "week": "Fecha 3",
@@ -1048,6 +1036,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 00:00 · Martes 18:00 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 18:00 - 00:00 · Viernes 18:00 - 00:00 · Sábado 18:00 - 00:00",
     "days": {
       "Lunes": "18:00 - 00:00",
       "Martes": "18:00 - 00:00",
@@ -1074,6 +1063,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
+    "avail": "Lunes 19:00 - 22:00 · Martes 19:00 - 22:00 · Jueves 19:00 - 22:00 · Viernes 19:00 - 22:00",
     "days": {
       "Lunes": "19:00 - 22:00",
       "Martes": "19:00 - 22:00",
@@ -1106,21 +1096,14 @@
       "Viernes": "15:00 - 19:00",
       "Sábado": "09:00 - 12:00"
     },
-    "homeDays": {
-      "Lunes": "15:00 - 18:00",
-      "Martes": "09:00 - 18:00",
-      "Jueves": "09:00 - 17:00",
-      "Viernes": "15:00 - 19:00",
-      "Sábado": "09:00 - 12:00"
-    },
     "week": "Fecha 4",
-    "day": "Martes",
+    "day": "",
     "date": "",
     "temp": "T5",
     "cat": "B Femenino",
-    "time": "13:00 - 14:30",
-    "venue": "Terrazas Padel",
-    "court": "Cancha 1",
+    "time": "",
+    "venue": "",
+    "court": "",
     "home": "Valentina Laikan / Bernardita Cuello",
     "away": "Pendiente / Pendiente",
     "result": "",
@@ -1129,26 +1112,22 @@
   {
     "pending": true,
     "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
-    "avail": "Miércoles 17:00 - 22:00 · Jueves 17:00 - 22:00 · Viernes 18:00 - 22:00",
-    "note": "Los fin de semanas largos(viernes y sabado) no nos encontramos en Parana, por lo que es preferible jugarlo en la semana.",
+    "avail": "Lunes 18:00 - 22:00 · Martes 17:00 - 22:00 · Jueves 17:00 - 22:00 · Viernes 18:00 - 22:00 · Sábado 09:00 - 17:00",
     "days": {
-      "Miércoles": "17:00 - 22:00",
+      "Lunes": "18:00 - 22:00",
+      "Martes": "17:00 - 22:00",
       "Jueves": "17:00 - 22:00",
-      "Viernes": "18:00 - 22:00"
-    },
-    "homeDays": {
-      "Miércoles": "17:00 - 22:00",
-      "Jueves": "17:00 - 22:00",
-      "Viernes": "18:00 - 22:00"
+      "Viernes": "18:00 - 22:00",
+      "Sábado": "09:00 - 17:00"
     },
     "week": "Fecha 4",
-    "day": "Jueves",
+    "day": "",
     "date": "",
     "temp": "T5",
     "cat": "B Femenino",
-    "time": "17:00 - 18:30",
-    "venue": "Americas Padel",
-    "court": "Cancha 2",
+    "time": "",
+    "venue": "",
+    "court": "",
     "home": "Abril Diamela Migueles / Yamila Bertotti",
     "away": "Pendiente / Pendiente",
     "result": "",
@@ -1159,11 +1138,6 @@
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
     "avail": "Lunes 19:00 - 22:00 · Miércoles 19:00 - 22:00 · Viernes 19:30 - 22:00",
     "days": {
-      "Lunes": "19:00 - 22:00",
-      "Miércoles": "19:00 - 22:00",
-      "Viernes": "19:30 - 22:00"
-    },
-    "homeDays": {
       "Lunes": "19:00 - 22:00",
       "Miércoles": "19:00 - 22:00",
       "Viernes": "19:30 - 22:00"
@@ -1184,18 +1158,11 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Martes 20:00 - 21:30 · Miércoles 20:00 - 21:30 · Jueves 17:00 - 21:30 · Viernes 20:00 - 21:30",
+    "avail": "Jueves 18:00 - 20:00 · Viernes 20:00 - 22:30 · Sábado 09:00 - 13:00",
     "days": {
-      "Martes": "20:00 - 21:30",
-      "Miércoles": "20:00 - 21:30",
-      "Jueves": "17:00 - 21:30",
-      "Viernes": "20:00 - 21:30"
-    },
-    "homeDays": {
-      "Martes": "20:00 - 21:30",
-      "Miércoles": "20:00 - 21:30",
-      "Jueves": "17:00 - 21:30",
-      "Viernes": "20:00 - 21:30"
+      "Jueves": "18:00 - 20:00",
+      "Viernes": "20:00 - 22:30",
+      "Sábado": "09:00 - 13:00"
     },
     "week": "Fecha 4",
     "day": "",
@@ -1213,16 +1180,11 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Jueves 19:00 - 22:00 · Viernes 19:00 - 22:00 · Sábado 18:00 - 21:00",
+    "avail": "Lunes 18:00 - 21:00 · Miércoles 18:00 - 21:00 · Sábado 17:00 - 20:00",
     "days": {
-      "Jueves": "19:00 - 22:00",
-      "Viernes": "19:00 - 22:00",
-      "Sábado": "18:00 - 21:00"
-    },
-    "homeDays": {
-      "Jueves": "19:00 - 22:00",
-      "Viernes": "19:00 - 22:00",
-      "Sábado": "18:00 - 21:00"
+      "Lunes": "18:00 - 21:00",
+      "Miércoles": "18:00 - 21:00",
+      "Sábado": "17:00 - 20:00"
     },
     "week": "Fecha 4",
     "day": "",
@@ -1242,11 +1204,6 @@
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
     "avail": "Martes 19:00 - 22:00 · Miércoles 19:00 - 22:00 · Jueves 19:00 - 22:00",
     "days": {
-      "Martes": "19:00 - 22:00",
-      "Miércoles": "19:00 - 22:00",
-      "Jueves": "19:00 - 22:00"
-    },
-    "homeDays": {
       "Martes": "19:00 - 22:00",
       "Miércoles": "19:00 - 22:00",
       "Jueves": "19:00 - 22:00"
@@ -1272,10 +1229,6 @@
       "Lunes": "19:00 - 21:00",
       "Viernes": "19:00 - 21:00"
     },
-    "homeDays": {
-      "Lunes": "19:00 - 21:00",
-      "Viernes": "19:00 - 21:00"
-    },
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1292,12 +1245,12 @@
   {
     "pending": true,
     "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 18:30 - 20:30",
+    "avail": "Lunes 18:30 - 21:30 · Martes 18:30 - 21:30 · Miércoles 18:30 - 21:30 · Viernes 18:30 - 21:30",
     "days": {
-      "Lunes": "18:30 - 20:30"
-    },
-    "homeDays": {
-      "Lunes": "18:30 - 20:30"
+      "Lunes": "18:30 - 21:30",
+      "Martes": "18:30 - 21:30",
+      "Miércoles": "18:30 - 21:30",
+      "Viernes": "18:30 - 21:30"
     },
     "week": "Fecha 4",
     "day": "",
@@ -1308,6 +1261,112 @@
     "venue": "",
     "court": "",
     "home": "Rocio Martinez / Candelaria Villarraza Girard",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    "avail": "Lunes 14:00 - 18:00 · Martes 14:00 - 18:00 · Miércoles 14:00 - 18:00 · Jueves 14:00 - 18:00 · Viernes 14:00 - 18:00 · Sábado 09:00 - 12:00",
+    "days": {
+      "Lunes": "14:00 - 18:00",
+      "Martes": "14:00 - 18:00",
+      "Miércoles": "14:00 - 18:00",
+      "Jueves": "14:00 - 18:00",
+      "Viernes": "14:00 - 18:00",
+      "Sábado": "09:00 - 12:00"
+    },
+    "recoverFrom": "Fecha 1",
+    "recoveredIn": "Fecha 4",
+    "week": "Fecha 1",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Martina Benedetich / Belen Aruga",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
+    "avail": "Lunes 14:00 - 18:00 · Martes 14:00 - 18:00 · Miércoles 14:00 - 18:00 · Jueves 14:00 - 18:00 · Viernes 14:00 - 18:00 · Sábado 09:00 - 12:00",
+    "days": {
+      "Lunes": "14:00 - 18:00",
+      "Martes": "14:00 - 18:00",
+      "Miércoles": "14:00 - 18:00",
+      "Jueves": "14:00 - 18:00",
+      "Viernes": "14:00 - 18:00",
+      "Sábado": "09:00 - 12:00"
+    },
+    "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 4",
+    "week": "Fecha 2",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Martina Benedetich / Belen Aruga",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
+    "avail": "Lunes 14:00 - 18:00 · Martes 14:00 - 18:00 · Miércoles 14:00 - 18:00 · Jueves 14:00 - 18:00 · Viernes 14:00 - 18:00 · Sábado 09:00 - 12:00",
+    "days": {
+      "Lunes": "14:00 - 18:00",
+      "Martes": "14:00 - 18:00",
+      "Miércoles": "14:00 - 18:00",
+      "Jueves": "14:00 - 18:00",
+      "Viernes": "14:00 - 18:00",
+      "Sábado": "09:00 - 12:00"
+    },
+    "recoverFrom": "Fecha 3",
+    "recoveredIn": "Fecha 4",
+    "week": "Fecha 3",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Martina Benedetich / Belen Aruga",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
+    "avail": "Lunes 14:00 - 18:00 · Martes 14:00 - 18:00 · Miércoles 14:00 - 18:00 · Jueves 14:00 - 18:00 · Viernes 14:00 - 18:00 · Sábado 09:00 - 12:00",
+    "days": {
+      "Lunes": "14:00 - 18:00",
+      "Martes": "14:00 - 18:00",
+      "Miércoles": "14:00 - 18:00",
+      "Jueves": "14:00 - 18:00",
+      "Viernes": "14:00 - 18:00",
+      "Sábado": "09:00 - 12:00"
+    },
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Martina Benedetich / Belen Aruga",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
