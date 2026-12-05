@@ -8822,10 +8822,10 @@
   {
     "name": "Stefania Benedetich / Florencia Benedetich",
     "cat": "C Femenino",
-    "pts": 4,
-    "pj": 2,
-    "dif": 0,
-    "pos": 11,
+    "pts": 7,
+    "pj": 3,
+    "dif": 1,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -8843,7 +8843,7 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 25,
+    "pos": 26,
     "temp": "T5"
   },
   {
@@ -8915,7 +8915,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9032,7 +9032,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9095,7 +9095,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9140,7 +9140,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9200,10 +9200,10 @@
   {
     "name": "Marien Robledo / Valeria Joubert",
     "cat": "C Femenino",
-    "pts": 0,
-    "pj": 1,
-    "dif": -2,
-    "pos": 26,
+    "pts": 1,
+    "pj": 2,
+    "dif": -3,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -9248,7 +9248,7 @@
     "pts": 4,
     "pj": 2,
     "dif": 0,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9293,7 +9293,7 @@
     "pts": 1,
     "pj": 2,
     "dif": -3,
-    "pos": 21,
+    "pos": 22,
     "temp": "T5"
   },
   {
@@ -9302,7 +9302,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9401,7 +9401,7 @@
     "pts": 1,
     "pj": 2,
     "dif": -3,
-    "pos": 22,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9563,7 +9563,7 @@
     "pts": 1,
     "pj": 3,
     "dif": -5,
-    "pos": 23,
+    "pos": 24,
     "temp": "T5"
   },
   {
@@ -9581,7 +9581,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 3,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9644,7 +9644,7 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 24,
+    "pos": 25,
     "temp": "T5"
   }
 ]
