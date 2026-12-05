@@ -4,6 +4,7 @@ import {
   parseDriveSheetValues,
   pendingDriveRows,
   recoverDriveRows,
+  sortDriveFixtureRows,
 } from "./drive-sheet.js";
 import { pairsMatch } from "./scoring.js";
 
@@ -231,5 +232,80 @@ const recoverMoved = recoverDriveRows([
 ]);
 assert.equal(recoverMoved[0].fecha, "Fecha 2", "fecha = recoveredIn cuando recupera en otra fecha");
 assert.match(recoverMoved[0].nota, /Le falta 1 partido en Fecha 1/);
+
+const messy = [
+  {
+    fecha: "Fecha 4",
+    dia: "Jueves",
+    horario: "20:00 - 21:30",
+    categoria: "A Masculina",
+    complejo: "Open Padel",
+    cancha: "Cancha 2",
+    pareja1: "Imanol Agnoli / Hernan Masine",
+    pareja2: "Pamela Velazques / Santino Sayes",
+    resultado: "6/4 6/3",
+  },
+  {
+    fecha: "Fecha 4",
+    dia: "Martes",
+    horario: "21:30 - 23:00",
+    categoria: "C Femenino",
+    complejo: "Palermo Padel",
+    cancha: "Cancha 1",
+    pareja1: "Jorgelina Garbarino / Lara Ramirez Kunzi",
+    pareja2: "Brenda Cauvet / Valeria Santamaria",
+    resultado: "",
+  },
+  {
+    fecha: "Fecha 4",
+    dia: "Viernes",
+    horario: "22:30 - 00:00",
+    categoria: "C Femenino",
+    complejo: "Terrazas Padel",
+    cancha: "Cancha 1",
+    pareja1: "Araceli Ferreyra / Agostina Bonilla",
+    pareja2: "Florencia Lell / Erica Aguilar",
+    resultado: "",
+  },
+  {
+    fecha: "Fecha 4",
+    dia: "Martes",
+    horario: "20:30 - 22:00",
+    categoria: "A Masculina",
+    complejo: "Open Padel",
+    cancha: "Cancha 1",
+    pareja1: "Martin Mendez / Diego Godoy",
+    pareja2: "Matias Mingutti / Omar Izza",
+    resultado: "",
+  },
+  {
+    fecha: "Fecha 4",
+    dia: "Miércoles",
+    horario: "20:00 - 21:30",
+    categoria: "C Femenino",
+    complejo: "Open Padel",
+    cancha: "Cancha 2",
+    pareja1: "Yanina Pecker / Sandra Ripari",
+    pareja2: "Lucia Rausch / Luciana Marconi",
+    resultado: "",
+  },
+];
+const byComplejo = sortDriveFixtureRows(messy, "complejo");
+assert.deepEqual(
+  byComplejo.map((row) => `${row.complejo}|${row.dia}|${row.pareja1}`),
+  [
+    "Open Padel|Martes|Martin Mendez / Diego Godoy",
+    "Open Padel|Miércoles|Yanina Pecker / Sandra Ripari",
+    "Open Padel|Jueves|Imanol Agnoli / Hernan Masine",
+    "Palermo Padel|Martes|Jorgelina Garbarino / Lara Ramirez Kunzi",
+    "Terrazas Padel|Viernes|Araceli Ferreyra / Agostina Bonilla",
+  ],
+  "por complejos no deja Open Padel al final"
+);
+assert.equal(byComplejo[2].resultado, "6/4 6/3", "al reordenar, el resultado sigue en su partido");
+const byFecha = sortDriveFixtureRows(messy, "fecha");
+assert.equal(byFecha[0].dia, "Martes");
+assert.equal(byFecha[0].horario, "20:30 - 22:00", "por fecha, el martes más temprano va primero");
+assert.equal(byFecha[1].complejo, "Palermo Padel");
 
 console.log("drive-sheet.test.mjs passed");

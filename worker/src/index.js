@@ -164,6 +164,7 @@ export default {
               sheetId: body.sheetId || env.FIXTURE_DRIVE_SHEET_ID || FIXED_FIXTURE_DRIVE_SHEET,
               week,
               rows,
+              mode: body.mode || "complejo",
             });
           }
           let pending = null;
