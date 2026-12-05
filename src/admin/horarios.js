@@ -75,7 +75,6 @@ export function createHorarios(ctx, api) {
   let rows = [];
   let week = "";
   let scheduleOpen = false;
-  let closedNote = "";
   let seasonLabelText = "";
   let painting = false;
   let selected = "usuarios";
@@ -143,9 +142,8 @@ export function createHorarios(ctx, api) {
     const data = await api.worker(archive ? `/horarios?temp=${encodeURIComponent(viewTemp)}` : "/horarios");
     archiveView = Boolean(data.archive);
     scheduleOpen = Boolean(data.open);
-    closedNote = scheduleOpen ? "" : String(data.message || "");
     seasonLabelText = String(data.label || seasonLabel(viewTemp));
-    week = scheduleOpen ? String(data.week || "") : "";
+    week = String(data.week || "");
     rows = Array.isArray(data.pairs) ? data.pairs : [];
     if (!archiveView) rememberLive(data);
     const names = ["usuarios", ...weekList()];
@@ -265,19 +263,6 @@ export function createHorarios(ctx, api) {
       openBox.checked = scheduleOpen;
       painting = false;
     }
-    if (!scheduleOpen && !archiveView) {
-      if (weeks) weeks.innerHTML = "";
-      if (tools) tools.hidden = true;
-      const count = $("hz-count");
-      if (count) count.textContent = "";
-      const focus = $("hz-focus");
-      if (focus) {
-        focus.textContent = closedNote || "No hay temporada en juego. Cuando la marques En juego y publiques, acá vuelven las claves y los cambios.";
-      }
-      if (list) list.innerHTML = "";
-      paintNav();
-      return;
-    }
     if (tools) tools.hidden = false;
     renderWeeks();
     if (!list) return;
@@ -289,6 +274,8 @@ export function createHorarios(ctx, api) {
     if (count) count.textContent = onUsers ? `${rows.length} parejas` : "";
     const focus = $("hz-focus");
     if (focus) {
+      const closed = !scheduleOpen && !archiveView;
+      const closedBit = closed ? " La modificación está cerrada: las parejas no pueden cambiar." : "";
       focus.textContent = archiveView
         ? onUsers
           ? "Claves de esta temporada. La modificación abierta es la de la temporada en juego."
@@ -296,10 +283,10 @@ export function createHorarios(ctx, api) {
             ? `Parejas que cambiaron el horario de ${selected}.`
             : `Nadie cambió el horario de ${selected}.`
         : onUsers
-          ? "Clave de cada pareja. Se la pasás por WhatsApp."
+          ? `Clave de cada pareja. Se la pasás por WhatsApp.${closedBit}`
           : changedN
-            ? `Parejas que cambiaron el horario de ${selected}.`
-            : `Nadie cambió el horario de ${selected}. Si una pareja te avisó por WhatsApp, agregala con el selector.`;
+            ? `Parejas que cambiaron el horario de ${selected}.${closedBit}`
+            : `Nadie cambió el horario de ${selected}.${closed ? "" : " Si una pareja te avisó por WhatsApp, agregala con el selector."}${closedBit}`;
     }
     const shown = visible();
     if (!shown.length) {

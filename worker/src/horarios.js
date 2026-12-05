@@ -21,33 +21,30 @@ export async function scheduleTarget(env) {
   const { json } = await readPublicData(env, "src/data/site.json", {});
   const site = json && typeof json === "object" ? json : {};
   const season = scheduleSeason(site);
-  if (!season.open) {
-    return {
-      open: false,
-      temp: season.temp,
-      label: season.label,
-      week: "",
-      manual: season.manual,
-      message:
-        season.manual === false
-          ? "La modificación de horarios está cerrada."
-          : "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.",
-    };
+  const message = season.open
+    ? ""
+    : season.manual === false
+      ? "La modificación de horarios está cerrada."
+      : "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.";
+  let week = "";
+  if (season.temp) {
+    const [fixture, results] = await Promise.all([
+      readPublicData(env, FIXTURE_PATH, []),
+      readPublicData(env, RESULTS_PATH, []),
+    ]);
+    const matches = [
+      ...(Array.isArray(fixture.json) ? fixture.json : []),
+      ...(Array.isArray(results.json) ? results.json : []),
+    ];
+    week = nextScheduleWeek(matches, season.temp);
   }
-  const [fixture, results] = await Promise.all([
-    readPublicData(env, FIXTURE_PATH, []),
-    readPublicData(env, RESULTS_PATH, []),
-  ]);
-  const matches = [
-    ...(Array.isArray(fixture.json) ? fixture.json : []),
-    ...(Array.isArray(results.json) ? results.json : []),
-  ];
   return {
-    open: true,
+    open: season.open,
     temp: season.temp,
     label: season.label,
-    week: nextScheduleWeek(matches, season.temp),
+    week,
     manual: season.manual,
+    message,
   };
 }
 
@@ -157,17 +154,6 @@ export async function adminSchedule(env, requestedTemp = "") {
   const target = await scheduleTarget(env);
   const asked = normalizeSeason(requestedTemp);
   const archive = Boolean(asked) && asked !== target.temp;
-  if (!archive && !target.open) {
-    return {
-      open: false,
-      archive: false,
-      week: "",
-      temp: target.temp,
-      label: target.label,
-      message: target.message || "",
-      pairs: [],
-    };
-  }
   const temp = archive ? asked : target.temp;
   if (!temp) {
     return { open: false, archive: false, week: "", temp: "", label: "", message: target.message || "", pairs: [] };
@@ -197,7 +183,15 @@ export async function adminSchedule(env, requestedTemp = "") {
       String(a.cat || "").localeCompare(String(b.cat || ""), "es") ||
       `${a.p1} ${a.p2}`.localeCompare(`${b.p1} ${b.p2}`, "es")
   );
-  return { open: !archive, archive, week, temp, label, pairs: rows };
+  return {
+    open: archive ? false : Boolean(target.open),
+    archive,
+    week,
+    temp,
+    label,
+    message: archive ? "" : target.message || "",
+    pairs: rows,
+  };
 }
 
 export async function lookupSchedule(env, raw) {
