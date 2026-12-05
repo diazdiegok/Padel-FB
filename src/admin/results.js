@@ -225,6 +225,9 @@ export function createResults(ctx, api, shell, { onRankingChanged } = {}) {
           data-res-wo-i="${m._i}"
           title="Si el rival no se presentó: 3 pts y PJ solo al ganador; el ausente sale de la fecha y va a Recuperan"
         >No se presentó</button>
+        <label class="admin-result-score admin-result-obs">Observación
+          <input data-res-obs data-res-obs-source="${m._source}" data-res-obs-i="${m._i}" value="${escAttr(m.observation || "")}" maxlength="160" placeholder="TIME, retiro, lluvia…" />
+        </label>
       </div>
       <p class="admin-hint" data-res-hint>${escAttr(hint)}</p>
     </article>`;
@@ -318,7 +321,7 @@ export function createResults(ctx, api, shell, { onRankingChanged } = {}) {
     if (filterScore === "done") shown = shown.filter((m) => hasResult(m));
     if (q) {
       shown = shown.filter((m) =>
-        queryMatchesText(`${m.home || ""} ${m.away || ""} ${m.venue || ""} ${weekOf(m)} ${m.cat || ""} ${m.day || ""}`, q)
+        queryMatchesText(`${m.home || ""} ${m.away || ""} ${m.venue || ""} ${weekOf(m)} ${m.cat || ""} ${m.day || ""} ${m.observation || ""}`, q)
       );
     }
     shown.sort(
@@ -567,6 +570,14 @@ export function createResults(ctx, api, shell, { onRankingChanged } = {}) {
         }
         return;
       }
+      const obs = e.target.closest("[data-res-obs]");
+      if (obs) {
+        const noted = sourceMatch({ _source: obs.dataset.resObsSource, _i: Number(obs.dataset.resObsI) });
+        if (!noted) return;
+        noted.observation = String(obs.value || "").trim().slice(0, 160);
+        shell.markDirty("resultados");
+        return;
+      }
       const input = e.target.closest("[data-res-source]");
       if (!input) return;
       const match = sourceMatch({ _source: input.dataset.resSource, _i: Number(input.dataset.resI) });
@@ -641,7 +652,15 @@ export function createResults(ctx, api, shell, { onRankingChanged } = {}) {
       if (!ok) return;
 
       const season = ctx.siteData.currentSeason || "T4";
-      const edits = new Map(allMatches().map((m) => [matchKey(m), String(m.result || "").trim()]));
+      const edits = new Map(
+        allMatches().map((m) => [
+          matchKey(m),
+          {
+            result: String(m.result || "").trim(),
+            observation: String(m.observation || "").trim().slice(0, 160),
+          },
+        ])
+      );
       setBusy($("res-publish"), true, "Publicando…");
       setMsg($("res-msg"), "Publicando resultados y ranking…");
       try {
@@ -665,7 +684,12 @@ export function createResults(ctx, api, shell, { onRankingChanged } = {}) {
         for (const m of [...nextFixture, ...nextResults]) {
           const key = matchKey(m);
           remoteKeys.add(key);
-          if (edits.has(key)) m.result = edits.get(key);
+          if (edits.has(key)) {
+            const edit = edits.get(key);
+            m.result = edit.result;
+            if (edit.observation) m.observation = edit.observation;
+            else delete m.observation;
+          }
         }
         const lost = allMatches().find((m) => String(m.result || "").trim() !== String(m.appliedResult || "").trim() && !remoteKeys.has(matchKey(m)));
         if (lost) throw new Error(`El partido ${lost.home} vs ${lost.away} cambió en el fixture publicado. Tocá Actualizar y volvé a cargarlo.`);

@@ -189,6 +189,8 @@ export function cleanMatch(m, defaults = {}, currentSeason = "T4") {
   if (m.dupHold) extra.dupHold = true;
   if (m.dupReleased) extra.dupReleased = true;
   if (m.notPlaying) extra.notPlaying = true;
+  const observation = String(m.observation || "").trim().slice(0, 160);
+  if (observation) extra.observation = observation;
   return {
     ...extra,
     week: String(m.week || defaults.week || "").trim(),

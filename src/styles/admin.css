@@ -1630,6 +1630,7 @@ body.is-admin .chk input[type="checkbox"] {
   color: var(--lime);
 }
 
+.admin-result-obs { grid-column: 1 / -1; }
 .admin-result-score {
   display: grid;
   gap: 6px;

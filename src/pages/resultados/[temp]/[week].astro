@@ -174,7 +174,7 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
             : m.result
               ? `<b>${esc(m.result)}</b>`
               : `<span class="tag">Pendiente</span>`
-        }</div>
+        }${m.observation ? `<p class="result-note">${esc(m.observation)}</p>` : ""}</div>
       </article>`;
     }
     function render() {
@@ -183,7 +183,7 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
         const okDay = day === "Todas" || m.day === day;
         const okCat = cat === "Todas" || m.cat === cat;
         const okCourt = court === "Todas" || m.venue === court;
-        const blob = fold([m.home, m.away, m.venue, m.week, m.cat, m.day, m.court].filter(Boolean).join(" "));
+        const blob = fold([m.home, m.away, m.venue, m.week, m.cat, m.day, m.court, m.observation].filter(Boolean).join(" "));
         return okDay && okCat && okCourt && queryMatches(blob, term);
       });
       const groups = [...new Set(rows.map((m) => m.day || "Sin día"))];

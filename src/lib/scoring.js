@@ -457,10 +457,12 @@ export function preserveRemoteMatchScores(localMatches = [], remoteMatches = [])
     const result = String(hit.result || "").trim();
     const appliedResult = String(hit.appliedResult || "").trim();
     if (!result && !appliedResult) return local;
+    const observation = String(local.observation || hit.observation || "").trim();
     return {
       ...local,
       result: result || appliedResult,
       appliedResult: appliedResult || result,
+      ...(observation ? { observation } : {}),
     };
   });
 }

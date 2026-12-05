@@ -47,6 +47,7 @@ const list = combineResults(results, fixture.filter((m: any) => isRealPairMatch(
       home: m.home || "",
       away: m.away || "",
       result: m.result || "",
+      observation: m.observation || "",
       anchor: matchAnchor(m),
       scoreText: info?.score || "",
       setsLabel: info?.label || "",
@@ -171,7 +172,7 @@ const pending = list.filter((m) => m.homeWin !== true && m.homeWin !== false && 
             : m.result
               ? `<b>${esc(m.result)}</b>`
               : `<span class="tag">Sin resultado</span>`
-        }</div>
+        }${m.observation ? `<p class="result-note">${esc(m.observation)}</p>` : ""}</div>
       </article>`;
     }
     function render() {
@@ -180,7 +181,7 @@ const pending = list.filter((m) => m.homeWin !== true && m.homeWin !== false && 
         const okWeek = week === "Todas" || m.week === week;
         const okVenue = venue === "Todas" || m.venue === venue;
         const okCat = cat === "Todas" || m.cat === cat;
-        const blob = fold([m.home, m.away, m.venue, m.week, m.cat, m.day, m.court].filter(Boolean).join(" "));
+        const blob = fold([m.home, m.away, m.venue, m.week, m.cat, m.day, m.court, m.observation].filter(Boolean).join(" "));
         return okWeek && okVenue && okCat && queryMatches(blob, term);
       });
       const weekNames = [...new Set(rows.map((m) => m.week || "Sin fecha"))];
