@@ -164,6 +164,58 @@ export function mergeDriveFixtureRows(existingRows = [], incomingRows = []) {
   return { rows: out, kept: existing.filter(driveRowHasResult).length, keptExtra };
 }
 
+const DAY_RANK = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
+
+function dayRank(day) {
+  const key = fold(day).replace(/\s/g, "");
+  const i = DAY_RANK.indexOf(key);
+  return i < 0 ? 99 : i;
+}
+
+function timeRank(time) {
+  const m = String(time || "").match(/(\d{1,2})\s*:\s*(\d{2})/);
+  if (!m) return 24 * 60 + 1;
+  return Number(m[1]) * 60 + Number(m[2]);
+}
+
+/** Vacío al final, para que un complejo sin nombre no se meta arriba del grupo. */
+function venueKey(venue) {
+  return fold(venue) || "\uffff";
+}
+
+/**
+ * Orden del Excel de partidos después de conservar los resultados.
+ * complejo: agrupa el mismo complejo (aunque el partido nuevo haya quedado al final).
+ * fecha: día y horario. pareja: pareja 1.
+ */
+export function sortDriveFixtureRows(rows = [], mode = "complejo") {
+  const list = (rows || []).slice();
+  const byFecha = (a, b) =>
+    dayRank(a?.dia) - dayRank(b?.dia) ||
+    timeRank(a?.horario) - timeRank(b?.horario) ||
+    venueKey(a?.complejo).localeCompare(venueKey(b?.complejo), "es") ||
+    fold(a?.cancha).localeCompare(fold(b?.cancha), "es");
+  if (mode === "pareja") {
+    return list.sort(
+      (a, b) =>
+        fold(a?.pareja1).localeCompare(fold(b?.pareja1), "es") ||
+        fold(a?.pareja2).localeCompare(fold(b?.pareja2), "es") ||
+        byFecha(a, b)
+    );
+  }
+  if (mode === "fecha") {
+    return list.sort(
+      (a, b) => byFecha(a, b) || fold(a?.categoria).localeCompare(fold(b?.categoria), "es")
+    );
+  }
+  return list.sort(
+    (a, b) =>
+      venueKey(a?.complejo).localeCompare(venueKey(b?.complejo), "es") ||
+      byFecha(a, b) ||
+      fold(a?.pareja1).localeCompare(fold(b?.pareja1), "es")
+  );
+}
+
 function driveContactRows(matches, { includeRecover = false } = {}, puedeOf = () => "", phonesOf = () => ({})) {
   return (matches || [])
     .filter((m) => {

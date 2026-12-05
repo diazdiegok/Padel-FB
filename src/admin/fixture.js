@@ -46,6 +46,7 @@ import {
   parseDriveSheetValues,
   pendingDriveRows,
   recoverDriveRows,
+  sortDriveFixtureRows,
 } from "../lib/drive-sheet.js";
 import { fold, pairsMatch, preserveRemoteMatchScores, queryMatchesText } from "../lib/scoring.js";
 import {
@@ -2690,6 +2691,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         }
         setBusy(btn, false);
         merged = mergeDriveFixtureRows(existing, rows);
+        merged.rows = sortDriveFixtureRows(merged.rows, mode);
       }
       const kept = merged?.kept || 0;
       const pendingN = pendingRows.length;

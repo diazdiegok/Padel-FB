@@ -1,5 +1,5 @@
 /** Google Sheets: lectura de canchas y escritura de pestañas (fixture, pendientes, canchas libres). */
-import { mergeDriveFixtureRows, parseDriveSheetValues } from "../../src/lib/drive-sheet.js";
+import { mergeDriveFixtureRows, parseDriveSheetValues, sortDriveFixtureRows } from "../../src/lib/drive-sheet.js";
 import { encodeBase64Url } from "./core.js";
 
 function pemToArrayBuffer(pem) {
@@ -369,7 +369,7 @@ function driveSheetFormatRequests({ tabId, cols, endRow, minWidths = [] }) {
  * Encabezado en negrita, fila congelada, columnas autoajustadas.
  * Las filas que ya tienen resultado no se modifican ni se borran.
  */
-export async function writeFixtureDriveSheet(env, { sheetId, week = "", rows = [] } = {}) {
+export async function writeFixtureDriveSheet(env, { sheetId, week = "", rows = [], mode = "complejo" } = {}) {
   if (!Array.isArray(rows) || !rows.length) {
     const err = new Error("No hay partidos con rival para pegar. La hoja de resultados no se tocó.");
     err.status = 400;
@@ -502,9 +502,11 @@ export async function writeFixtureDriveSheet(env, { sheetId, week = "", rows = [
     return obj;
   });
   const merged = mergeDriveFixtureRows(parseDriveSheetValues(existingValues), incoming);
+  // El merge deja los partidos nuevos al final para no pisar un resultado. Después se reordenan.
+  const ordered = sortDriveFixtureRows(merged.rows, mode || "complejo");
   const values = [
     FIXTURE_DRIVE_HEADERS,
-    ...merged.rows.map((r) => FIXTURE_DRIVE_HEADERS.map((h) => String(r?.[FIXTURE_DRIVE_HEADER_KEY[h]] ?? ""))),
+    ...ordered.map((r) => FIXTURE_DRIVE_HEADERS.map((h) => String(r?.[FIXTURE_DRIVE_HEADER_KEY[h]] ?? ""))),
   ];
   const previousDataRows = existingValues.length > 0 ? Math.max(0, existingValues.length - 1) : 0;
   const pad = Math.max(0, previousDataRows - merged.rows.length);
