@@ -2057,10 +2057,14 @@ footer strong { color: var(--cream); }
 .fixture-score b { color: var(--cream); letter-spacing: 0.04em; }
 .result-note {
   margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1;
-  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #141814;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
 }
 .fixture-place b { color: var(--cream); }
 .season-box {
