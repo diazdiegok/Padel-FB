@@ -2,6 +2,51 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Martes 20:00 - 00:00 · Miércoles 20:00 - 00:00 · Jueves 20:00 - 00:00 · Viernes 20:00 - 00:00",
+    "days": {
+      "Martes": "20:00 - 00:00",
+      "Miércoles": "20:00 - 00:00",
+      "Jueves": "20:00 - 00:00",
+      "Viernes": "20:00 - 00:00"
+    },
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Francisco Martinez / Lucas Lanzi",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 20:00 - 21:30 · Miércoles 20:00 - 21:30 · Viernes 20:00 - 21:30",
+    "days": {
+      "Lunes": "20:00 - 21:30",
+      "Miércoles": "20:00 - 21:30",
+      "Viernes": "20:00 - 21:30"
+    },
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Miguel Darío Screpis / Facundo Roberto Capatto",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 20:00 - 23:00 · Martes 20:00 - 22:00 · Viernes 20:00 - 00:00",
     "days": {
       "Lunes": "20:00 - 23:00",
@@ -1158,28 +1203,6 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Jueves 18:00 - 20:00 · Viernes 20:00 - 22:30 · Sábado 09:00 - 13:00",
-    "days": {
-      "Jueves": "18:00 - 20:00",
-      "Viernes": "20:00 - 22:30",
-      "Sábado": "09:00 - 13:00"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Lucia Rausch / Luciana Marconi",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
     "avail": "Lunes 18:00 - 21:00 · Miércoles 18:00 - 21:00 · Sábado 17:00 - 20:00",
     "days": {
       "Lunes": "18:00 - 21:00",
@@ -1195,28 +1218,6 @@
     "venue": "",
     "court": "",
     "home": "Rocio Feltes / Sofia Kamlopky",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Martes 19:00 - 22:00 · Miércoles 19:00 - 22:00 · Jueves 19:00 - 22:00",
-    "days": {
-      "Martes": "19:00 - 22:00",
-      "Miércoles": "19:00 - 22:00",
-      "Jueves": "19:00 - 22:00"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Yanina Pecker / Sandra Ripari",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""

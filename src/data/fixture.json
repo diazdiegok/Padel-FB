@@ -2092,20 +2092,6 @@
     "day": "Miércoles",
     "date": "",
     "temp": "T5",
-    "cat": "B Masculina",
-    "time": "20:00 - 21:30",
-    "venue": "Open Padel",
-    "court": "Cancha 2",
-    "home": "Francisco Martinez / Lucas Lanzi",
-    "away": "Miguel Darío Screpis / Facundo Roberto Capatto",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "week": "Fecha 4",
-    "day": "Miércoles",
-    "date": "",
-    "temp": "T5",
     "cat": "A Masculina",
     "time": "20:30 - 22:00",
     "venue": "Open Padel",
@@ -2409,5 +2395,19 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "week": "Fecha 4",
+    "day": "Miércoles",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "20:00 - 21:30",
+    "venue": "Open Padel",
+    "court": "Cancha 2",
+    "home": "Yanina Pecker / Sandra Ripari",
+    "away": "Lucia Rausch / Luciana Marconi",
+    "result": "",
+    "appliedResult": ""
   }
 ]
