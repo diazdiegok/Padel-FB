@@ -8843,7 +8843,7 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 26,
+    "pos": 27,
     "temp": "T5"
   },
   {
@@ -8978,7 +8978,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 8,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9056,10 +9056,10 @@
   {
     "name": "Gaston Enrique / Abel Alejandro Flematti",
     "cat": "C Masculina",
-    "pts": 1,
+    "pts": 4,
     "pj": 2,
-    "dif": -3,
-    "pos": 16,
+    "dif": 1,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9149,7 +9149,7 @@
     "pts": 0,
     "pj": 3,
     "dif": -6,
-    "pos": 28,
+    "pos": 29,
     "temp": "T5"
   },
   {
@@ -9176,7 +9176,7 @@
     "pts": 3,
     "pj": 3,
     "dif": -3,
-    "pos": 14,
+    "pos": 15,
     "temp": "T5"
   },
   {
@@ -9320,7 +9320,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 10,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9419,7 +9419,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 27,
+    "pos": 28,
     "temp": "T5"
   },
   {
@@ -9464,7 +9464,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 9,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9497,10 +9497,10 @@
   {
     "name": "Nelson Fernando Montorfano / Jonatan Gaston Jerez",
     "cat": "C Masculina",
-    "pts": 6,
+    "pts": 3,
     "pj": 3,
-    "dif": 2,
-    "pos": 7,
+    "dif": -2,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9527,7 +9527,7 @@
     "pts": 5,
     "pj": 3,
     "dif": 0,
-    "pos": 11,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9590,7 +9590,7 @@
     "pts": 1,
     "pj": 2,
     "dif": -3,
-    "pos": 15,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -9644,7 +9644,7 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 25,
+    "pos": 26,
     "temp": "T5"
   },
   {
@@ -9653,7 +9653,7 @@
     "pts": 0,
     "pj": 0,
     "dif": 0,
-    "pos": 29,
+    "pos": 25,
     "temp": "T5"
   }
 ]
