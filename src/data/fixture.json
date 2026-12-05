@@ -1984,9 +1984,10 @@
     "venue": "Open Padel",
     "court": "Cancha 1",
     "home": "Martin Mendez / Diego Godoy",
-    "away": "Juan Manuel Gonzalez / Fernando Munguia",
+    "away": "Matias Minigutti / Omar Izza",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 4",

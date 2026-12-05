@@ -2,6 +2,28 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 20:00 - 23:00 · Martes 20:00 - 22:00 · Viernes 20:00 - 00:00",
+    "days": {
+      "Lunes": "20:00 - 23:00",
+      "Martes": "20:00 - 22:00",
+      "Viernes": "20:00 - 00:00"
+    },
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Juan Manuel Gonzalez / Fernando Munguia",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 14:00 - 00:00",
     "days": {
       "Martes": "14:00 - 00:00"
@@ -1128,33 +1150,6 @@
     "venue": "Americas Padel",
     "court": "Cancha 2",
     "home": "Abril Diamela Migueles / Yamila Bertotti",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
-    "avail": "Martes 18:00 - 21:00 · Jueves 18:30 - 21:30 · Sábado 15:00 - 20:00",
-    "days": {
-      "Martes": "18:00 - 21:00",
-      "Jueves": "18:30 - 21:30",
-      "Sábado": "15:00 - 20:00"
-    },
-    "homeDays": {
-      "Martes": "18:00 - 21:00",
-      "Jueves": "18:30 - 21:30",
-      "Sábado": "15:00 - 20:00"
-    },
-    "week": "Fecha 4",
-    "day": "Sábado",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "15:00 - 16:30",
-    "venue": "La manzana Padel",
-    "court": "Cancha 1",
-    "home": "Matias Minigutti / Omar Izza",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
