@@ -174,7 +174,7 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
             : m.result
               ? `<b>${esc(m.result)}</b>`
               : `<span class="tag">Pendiente</span>`
-        }${m.observation ? `<p class="result-note">${esc(m.observation)}</p>` : ""}</div>
+        }${m.observation ? `<span class="result-note">${esc(m.observation)}</span>` : ""}</div>
       </article>`;
     }
     function render() {

@@ -172,7 +172,7 @@ const pending = list.filter((m) => m.homeWin !== true && m.homeWin !== false && 
             : m.result
               ? `<b>${esc(m.result)}</b>`
               : `<span class="tag">Sin resultado</span>`
-        }${m.observation ? `<p class="result-note">${esc(m.observation)}</p>` : ""}</div>
+        }${m.observation ? `<span class="result-note">${esc(m.observation)}</span>` : ""}</div>
       </article>`;
     }
     function render() {
