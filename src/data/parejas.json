@@ -1476,5 +1476,22 @@
       "Sábado": "09:00 - 22:00"
     },
     "note": ""
+  },
+  {
+    "id": "pmxav16dhe6f7",
+    "createdAt": "2026-12-05T20:23:31.973Z",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "p1": "Martina Benedetich",
+    "p2": "Belen Aruga",
+    "days": {
+      "Lunes": "14:00 - 18:00",
+      "Martes": "14:00 - 18:00",
+      "Miércoles": "14:00 - 18:00",
+      "Jueves": "14:00 - 18:00",
+      "Viernes": "14:00 - 18:00",
+      "Sábado": "09:00 - 12:00"
+    },
+    "note": "Este martes 8 feriado no estamos en la ciudad"
   }
 ]
