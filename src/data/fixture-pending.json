@@ -2,6 +2,53 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 19:00 - 22:30 · Martes 19:00 - 22:30 · Miércoles 19:00 - 22:30 · Jueves 20:00 - 22:30 · Viernes 20:00 - 22:30",
+    "days": {
+      "Lunes": "19:00 - 22:30",
+      "Martes": "19:00 - 22:30",
+      "Miércoles": "19:00 - 22:30",
+      "Jueves": "20:00 - 22:30",
+      "Viernes": "20:00 - 22:30"
+    },
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Stefania Werner / Carla Sangoy",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 16:30 - 20:30 · Martes 16:30 - 20:30 · Viernes 16:30 - 21:00 · Sábado 19:00 - 20:30",
+    "days": {
+      "Lunes": "16:30 - 20:30",
+      "Martes": "16:30 - 20:30",
+      "Viernes": "16:30 - 21:00",
+      "Sábado": "19:00 - 20:30"
+    },
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Laura Martínez / Dalila Sosa",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 18:30 - 23:00 · Martes 19:00 - 23:00 · Viernes 17:30 - 19:30",
     "days": {
       "Lunes": "18:30 - 23:00",
