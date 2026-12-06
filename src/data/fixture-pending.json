@@ -1124,28 +1124,6 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 19:00 - 22:00 · Miércoles 19:00 - 22:00 · Viernes 19:30 - 22:00",
-    "days": {
-      "Lunes": "19:00 - 22:00",
-      "Miércoles": "19:00 - 22:00",
-      "Viernes": "19:30 - 22:00"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Micaela González / Daiana Romero",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
     "avail": "Lunes 18:00 - 21:00 · Miércoles 18:00 - 21:00 · Sábado 17:00 - 20:00",
     "days": {
       "Lunes": "18:00 - 21:00",
@@ -1182,29 +1160,6 @@
     "venue": "",
     "court": "",
     "home": "Marien Robledo / Valeria Joubert",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 18:30 - 21:30 · Martes 18:30 - 21:30 · Miércoles 18:30 - 21:30 · Viernes 18:30 - 21:30",
-    "days": {
-      "Lunes": "18:30 - 21:30",
-      "Martes": "18:30 - 21:30",
-      "Miércoles": "18:30 - 21:30",
-      "Viernes": "18:30 - 21:30"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Rocio Martinez / Candelaria Villarraza Girard",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
