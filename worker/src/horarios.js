@@ -1,4 +1,4 @@
-/** Modificación de horarios: claves por pareja y cambios por fecha. */
+/** de horarios: claves por pareja y cambios por fecha. */
 import { cleanDays, isAbandonedPair, validateDays } from "../../src/lib/disponibilidad.js";
 import {
   changedWeeks,
@@ -24,7 +24,7 @@ export async function scheduleTarget(env) {
   const message = season.open
     ? ""
     : season.manual === false
-      ? "La modificación de horarios está cerrada."
+      ? "de horarios está cerrada."
       : "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.";
   let week = "";
   if (season.temp) {
@@ -50,7 +50,7 @@ export async function scheduleTarget(env) {
 
 function assertScheduleOpen(target) {
   if (!target?.open) {
-    throw new Error(target?.message || "La modificación de horarios está cerrada.");
+    throw new Error(target?.message || "de horarios está cerrada.");
   }
 }
 

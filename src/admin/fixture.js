@@ -970,7 +970,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     }
   }
 
-  /** Parejas que marcaron «No podemos jugar» en Modificación horarios para esa fecha. */
+  /** Parejas que marcaron «No podemos jugar» en de horarios para esa fecha. */
   function scheduleSitOuts(season, week, already = []) {
     const temp = String(season || "").toUpperCase();
     const out = [];
@@ -990,7 +990,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
             away: PENDING_AWAY,
             pending: true,
             notPlaying: true,
-            reason: "Avisó en Modificación horarios que no juega esta fecha.",
+            reason: "Avisó en de horarios que no juega esta fecha.",
             days: p.days,
           },
           {},
@@ -2012,8 +2012,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       if (fromSchedule.length) {
         warnings.push(
           fromSchedule.length === 1
-            ? `1 pareja avisó en Modificación horarios que no juega: va a «No juegan ${week}».`
-            : `${fromSchedule.length} parejas avisaron en Modificación horarios que no juegan: van a «No juegan ${week}».`
+            ? `1 pareja avisó en de horarios que no juega: va a «No juegan ${week}».`
+            : `${fromSchedule.length} parejas avisaron en de horarios que no juegan: van a «No juegan ${week}».`
         );
       }
       if (withoutDays) warnings.push(`${withoutDays} pareja${withoutDays === 1 ? "" : "s"} sin disponibilidad quedan afuera.`);

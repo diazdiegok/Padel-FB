@@ -86,7 +86,7 @@ import "../styles/admin.css";
         <div class="admin-nav-label">Liga</div>
         <button class="admin-nav-btn" type="button" data-nav="temporadas">Temporadas</button>
         <button class="admin-nav-btn" type="button" data-nav="parejas">Inscripciones de parejas</button>
-        <button class="admin-nav-btn" type="button" data-nav="horarios">Modificación horarios</button>
+        <button class="admin-nav-btn" type="button" data-nav="horarios">de horarios</button>
         <button class="admin-nav-btn" type="button" data-nav="fixture">Fixture</button>
         <button class="admin-nav-btn" type="button" data-nav="resultados">Resultados</button>
         <button class="admin-nav-btn" type="button" data-nav="ranking">Ranking</button>
@@ -202,7 +202,7 @@ import "../styles/admin.css";
         <section data-section="temporadas" hidden>
           <div class="admin-callout">
             <strong>Próximamente, En juego y Finalizar</strong>
-            <span>En juego cierra la inscripción de parejas y deja abierta la modificación de horarios. Finalizar cierra las dos. Próximamente y En juego quedan locales hasta Publicar temporadas. Si cerrás la inscripción mientras está Próximamente, pasa sola a En juego.</span>
+            <span>En juego cierra la inscripción de parejas y deja abierta la de horarios. Finalizar cierra las dos. Próximamente y En juego quedan locales hasta Publicar temporadas. Si cerrás la inscripción mientras está Próximamente, pasa sola a En juego.</span>
           </div>
           <div class="admin-section-tools">
             <button class="btn btn-lime" type="button" id="season-create">Nueva temporada</button>
@@ -551,14 +551,14 @@ import "../styles/admin.css";
           </div>
         </section>
 
-        <!-- Modificación de horarios por fecha -->
+        <!-- de horarios por fecha -->
         <section data-section="horarios" hidden>
           <div id="hz-boxes"></div>
           <div id="hz-detail" hidden>
           <div class="admin-panel">
             <div class="admin-toolbar">
               <span class="tag" id="hz-season" hidden></span>
-              <label class="chk" id="hz-open-label"><input id="hz-open" type="checkbox" /> Modificación abierta</label>
+              <label class="chk" id="hz-open-label"><input id="hz-open" type="checkbox" /> de horarios abierta</label>
               <span class="tag" id="hz-count"></span>
               <button class="btn btn-ghost" type="button" id="hz-reload">Actualizar</button>
             </div>
@@ -833,7 +833,7 @@ import "../styles/admin.css";
         playoff: "Playoff",
         ascensos: "Ascensos",
         parejas: "Inscripciones de parejas",
-        horarios: "Modificación horarios",
+        horarios: "de horarios",
         acadinsc: "Inscripciones",
         academia: "Adultos",
         infantiles: "Infantiles",
