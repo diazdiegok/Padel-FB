@@ -506,6 +506,93 @@ const inTienda = path.includes("/tienda");
           splash.addEventListener("click", go, { once: true });
           splashTimer = setTimeout(go, 1900);
         }, true);
+
+        // El clic a "Modificación de horarios" desbloquea el audio, igual que la inscripción.
+        function clock(ctx) {
+          const now = ctx.currentTime;
+          const ticks = [0.28, 0.46, 0.64, 0.82, 1.0, 1.18];
+          ticks.forEach((t, i) => {
+            const hit = now + t;
+            const osc = ctx.createOscillator();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(i === ticks.length - 1 ? 880 : 1480, hit);
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.0001, hit);
+            gain.gain.exponentialRampToValueAtTime(0.16, hit + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.0001, hit + 0.04);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(hit);
+            osc.stop(hit + 0.05);
+          });
+          const chime = now + 1.28;
+          const bell = ctx.createOscillator();
+          bell.type = "sine";
+          bell.frequency.setValueAtTime(660, chime);
+          bell.frequency.exponentialRampToValueAtTime(520, chime + 0.32);
+          const bellGain = ctx.createGain();
+          bellGain.gain.setValueAtTime(0.22, chime);
+          bellGain.gain.exponentialRampToValueAtTime(0.0001, chime + 0.36);
+          bell.connect(bellGain);
+          bellGain.connect(ctx.destination);
+          bell.start(chime);
+          bell.stop(chime + 0.38);
+        }
+        function isHorarios(href) {
+          try {
+            const url = new URL(href, location.href);
+            if (url.origin !== location.origin) return false;
+            return url.pathname.replace(/\/$/, "").endsWith("/modificar-horarios");
+          } catch {
+            return false;
+          }
+        }
+        let clockTimer = 0;
+        function disarmClock() {
+          clearTimeout(clockTimer);
+          clockTimer = 0;
+        }
+        window.addEventListener("pagehide", disarmClock);
+        window.addEventListener("pageshow", (e) => {
+          if (e.persisted) {
+            disarmClock();
+            document.querySelectorAll("[data-hz-pre]").forEach((el) => el.remove());
+          }
+        });
+        document.addEventListener("click", (e) => {
+          if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
+          if (!a || !isHorarios(a.href)) return;
+          if (isHorarios(location.href)) return;
+          e.preventDefault();
+          const href = a.href;
+          let left = false;
+          const go = () => {
+            if (left) return;
+            left = true;
+            disarmClock();
+            try { sessionStorage.setItem("fb-hz-enter", "1"); } catch {}
+            location.href = href;
+          };
+          try { fetch(href, { credentials: "same-origin" }).catch(() => {}); } catch {}
+          const splash = document.createElement("div");
+          splash.className = "hz-enter play";
+          splash.setAttribute("data-hz-pre", "1");
+          splash.innerHTML =
+            '<div class="hz-enter-stage"><div class="hz-clock" aria-hidden="true"><i class="hz-hand hz-hand-hour"></i><i class="hz-hand hz-hand-min"></i></div><p class="hz-enter-text">Modificación de horarios <em>· ' +
+            seasonLabel +
+            "</em></p></div>";
+          document.body.appendChild(splash);
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) {
+              const ctx = new Ctx();
+              ctx.resume().then(() => clock(ctx)).catch(() => {});
+            }
+          } catch {}
+          splash.addEventListener("click", go, { once: true });
+          clockTimer = setTimeout(go, 1750);
+        }, true);
       })();
     </script>
     {!noindex && site.apiUrl && (
