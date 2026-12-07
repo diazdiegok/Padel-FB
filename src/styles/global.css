@@ -1445,7 +1445,7 @@ footer a:hover { color: var(--lime); }
 .nav-links a[aria-current="page"] { color: var(--cream); }
 footer strong { color: var(--cream); }
 
-.brand img { width: 44px; height: 44px; object-fit: contain; }
+.brand img { width: 44px; height: 44px; object-fit: contain; overflow: hidden; }
 .hero-media {
   position: relative;
   isolation: isolate;
