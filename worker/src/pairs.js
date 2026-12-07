@@ -191,7 +191,7 @@ export async function registerPair(env, raw) {
     }
     if (saved) {
       await caches.default.delete(PAIRS_CACHE);
-      // La clave de horarios la genera el admin al abrir Modificación horarios: un solo escritor.
+      // La clave de horarios la genera el admin al abrir de horarios: un solo escritor.
       return { ok: true, pair: { id: pair.id, p1: pair.p1, p2: pair.p2, cat: pair.cat } };
     }
     await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
