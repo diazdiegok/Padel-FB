@@ -61,7 +61,7 @@ export const SECTIONS = {
   temporadas: {
     group: "Liga",
     title: "Temporadas",
-    help: "En juego cierra la inscripción de parejas y abre la de horarios. Finalizar cierra las dos. Próximamente es la inscripción.",
+    help: "En juego cierra la inscripción de parejas y abre la modificación de horarios. Finalizar cierra las dos. Próximamente es la inscripción.",
   },
   ranking: { group: "Liga", title: "Ranking", help: "Entrá a la temporada, corregí a mano si hace falta y publicá. La tabla se arma con las parejas inscriptas y los resultados." },
   fixture: { group: "Liga", title: "Fixture", help: "Entrá a la fecha, leé el Google Sheet (pestaña Fecha N) y armá. Los cruces sin turno exacto quedan en Pendientes, donde los cubrís con horarios cercanos, estimables o cancha vacía. Las fechas anteriores quedan en Resultados." },
@@ -79,8 +79,8 @@ export const SECTIONS = {
   },
   horarios: {
     group: "Liga",
-    title: "de horarios",
-    help: "Entrá a la temporada. En la que está en juego, Usuarios tiene la clave de cada pareja y el check abre o cierra de horarios.",
+    title: "Modificación de horarios",
+    help: "Entrá a la temporada. En la que está en juego, Usuarios tiene la clave de cada pareja y el check abre o cierra la modificación de horarios.",
   },
   sedes: { group: "Liga", title: "Sedes", help: "Complejos de la liga y la academia. Marcá dónde se muestra cada uno." },
   acadinsc: { group: "Academia", title: "Inscripciones", help: "Quienes se anotaron a las clases desde la web. El teléfono solo se ve acá. Las nuevas aparecen al entrar o con Actualizar lista." },

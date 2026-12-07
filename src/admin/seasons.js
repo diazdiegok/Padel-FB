@@ -136,7 +136,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
           : `<span class="admin-chip-done">Finalizada</span>`;
         const phaseHint = active
           ? phase === "done"
-            ? `<p class="muted">Finalizada. La inscripción de parejas y la de horarios están cerradas. Si fue sin querer, volvé a En juego y publicá.</p>`
+            ? `<p class="muted">Finalizada. La inscripción de parejas y la modificación de horarios están cerradas. Si fue sin querer, volvé a En juego y publicá.</p>`
             : phase === "live"
               ? `<p class="muted">En juego: la inscripción de parejas queda cerrada y se puede modificar el horario de la próxima fecha.</p>`
               : `<p class="muted">Próximamente = Inscribite YA en el inicio. Pasá a En juego a mano o al cerrar la inscripción.</p>`
@@ -266,7 +266,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
     if (!temp || currentPhase() === "done") return;
     const ok = await confirmModal({
       title: `Finalizar ${seasonLabel(temp)}`,
-      body: "Se cierra la inscripción de parejas y la de horarios. El inicio deja de decir En juego. Se publica ahora.",
+      body: "Se cierra la inscripción de parejas y la modificación de horarios. El inicio deja de decir En juego. Se publica ahora.",
       confirmLabel: "Finalizar",
     });
     if (!ok) return;
@@ -302,7 +302,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
           { path: SITE_PATH, content: JSON.stringify(nextSite, null, 2) + "\n" },
           { path: PAIRS_CONFIG_PATH, content: JSON.stringify(nextConfig, null, 2) + "\n" },
         ],
-        "Finaliza la temporada: cierra inscripción y de horarios."
+        "Finaliza la temporada: cierra inscripción y modificación de horarios."
       );
       Object.assign(ctx.siteData, nextSite);
       ctx.pairsConfig = { ...(ctx.pairsConfig || {}), ...nextConfig, open: false };
@@ -313,7 +313,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
       render();
       setMsg(
         $("season-msg"),
-        `${seasonLabel(temp)} finalizada. Inscripción y de horarios cerradas.`,
+        `${seasonLabel(temp)} finalizada. Inscripción y modificación de horarios cerradas.`,
         "ok"
       );
       toast("Temporada finalizada", "ok");
@@ -332,7 +332,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
     applyLocal(
       { seasonPhase: next },
       next === "live"
-        ? `${seasonLabel(ctx.siteData.currentSeason)} marcada En juego. Al publicar se cierra la inscripción. La de horarios queda abierta.`
+        ? `${seasonLabel(ctx.siteData.currentSeason)} marcada En juego. Al publicar se cierra la inscripción. La modificación de horarios queda abierta.`
         : `${seasonLabel(ctx.siteData.currentSeason)} marcada Próximamente. Tocá Publicar temporadas.`
     );
   }
@@ -374,7 +374,7 @@ export function createSeasons(ctx, api, shell, { onSeasonChanged } = {}) {
           title: phase === "live" ? "Pasar a En juego" : "Volver a Próximamente",
           body:
             phase === "live"
-              ? "El inicio muestra En juego. La inscripción de parejas se cierra al publicar. La de horarios queda abierta."
+              ? "El inicio muestra En juego. La inscripción de parejas se cierra al publicar. La modificación de horarios queda abierta."
               : "El inicio vuelve a Inscribite YA / Próximamente.",
           confirmLabel: phase === "live" ? "En juego" : "Próximamente",
         });

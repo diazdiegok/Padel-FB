@@ -111,7 +111,7 @@ export function createHorarios(ctx, api) {
 
   function paintNav() {
     const nav = document.querySelector('[data-nav="horarios"]');
-    if (nav) nav.textContent = "de horarios";
+    if (nav) nav.textContent = "Modificación de horarios";
   }
 
   function weekList() {
@@ -275,10 +275,10 @@ export function createHorarios(ctx, api) {
     const focus = $("hz-focus");
     if (focus) {
       const closed = !scheduleOpen && !archiveView;
-      const closedBit = closed ? " de horarios está cerrada: las parejas no pueden cambiar." : "";
+      const closedBit = closed ? " La modificación de horarios está cerrada: las parejas no pueden cambiar." : "";
       focus.textContent = archiveView
         ? onUsers
-          ? "Claves de esta temporada. de horarios abierta es la de la temporada en juego."
+          ? "Claves de esta temporada. La modificación de horarios abierta es la de la temporada en juego."
           : changedN
             ? `Parejas que cambiaron el horario de ${selected}.`
             : `Nadie cambió el horario de ${selected}.`
@@ -400,7 +400,7 @@ export function createHorarios(ctx, api) {
   async function setManualOpen(open) {
     const box = $("hz-open");
     const ok = await confirmModal({
-      title: open ? "Abrir de horarios" : "Cerrar de horarios",
+      title: open ? "Abrir Modificación de horarios" : "Cerrar Modificación de horarios",
       body: open
         ? "Las parejas van a poder cambiar el horario de la próxima fecha."
         : "Las parejas no van a poder entrar a cambiar el horario. La temporada no cambia.",
@@ -427,12 +427,12 @@ export function createHorarios(ctx, api) {
       const nextSite = { ...(remote && typeof remote === "object" ? remote : {}), scheduleOpen: open };
       await api.publishFiles(
         [{ path: SITE_PATH, content: JSON.stringify(nextSite, null, 2) + "\n" }],
-        open ? "Abre la de horarios." : "Cierra la de horarios."
+        open ? "Abre la modificación de horarios." : "Cierra la modificación de horarios."
       );
       if (ctx.siteData) ctx.siteData.scheduleOpen = open;
       await load();
       setMsg($("hz-msg"), "", "");
-      toast(open ? "de horarios abierta" : "de horarios cerrada", "ok");
+      toast(open ? "Modificación de horarios abierta" : "Modificación de horarios cerrada", "ok");
     } catch (err) {
       painting = true;
       if (box) box.checked = scheduleOpen;
