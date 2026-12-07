@@ -2,6 +2,30 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Martes 08:00 - 21:00 · Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
+    "days": {
+      "Martes": "08:00 - 21:00",
+      "Miércoles": "11:00 - 21:00",
+      "Jueves": "08:00 - 20:00",
+      "Viernes": "08:00 - 19:00",
+      "Sábado": "08:00 - 14:00"
+    },
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Manuela Vinuales / Delfina Vinuales",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 16:30 - 20:30 · Viernes 16:00 - 21:00 · Sábado 15:00 - 20:00",
     "days": {
       "Lunes": "16:30 - 20:30",
@@ -1094,31 +1118,6 @@
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 4",
     "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Martina Benedetich / Belen Aruga",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
-    "avail": "Lunes 14:00 - 18:00 · Martes 14:00 - 18:00 · Miércoles 14:00 - 18:00 · Jueves 14:00 - 18:00 · Viernes 14:00 - 18:00 · Sábado 09:00 - 12:00",
-    "days": {
-      "Lunes": "14:00 - 18:00",
-      "Martes": "14:00 - 18:00",
-      "Miércoles": "14:00 - 18:00",
-      "Jueves": "14:00 - 18:00",
-      "Viernes": "14:00 - 18:00",
-      "Sábado": "09:00 - 12:00"
-    },
-    "week": "Fecha 4",
     "day": "",
     "date": "",
     "temp": "T5",

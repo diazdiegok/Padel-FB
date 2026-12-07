@@ -1914,9 +1914,10 @@
     "venue": "Americas Padel",
     "court": "Cancha 2",
     "home": "Daiana Bastidas / Jesica Michelin",
-    "away": "Manuela Vinuales / Delfina Vinuales",
+    "away": "Martina Benedetich / Belen Aruga",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 4",
