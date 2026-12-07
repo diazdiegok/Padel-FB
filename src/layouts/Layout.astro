@@ -94,12 +94,12 @@ const inTienda = path.includes("/tienda");
     {!noindex && (
       <nav aria-label="Navegación principal">
         <div class="wrap">
-          <a class="brand" href={page("")} data-home>
-            <img src={logo} alt={site.name} />
+          <a class="brand" href={page("")}>
+            <img src={logo} alt="" />
             PADEL FB
           </a>
           <ul class="nav-links" id="site-menu">
-            <li><a href={page("")} data-home aria-current={isHome ? "page" : undefined}>Inicio</a></li>
+            <li><a href={page("")} aria-current={isHome ? "page" : undefined}>Inicio</a></li>
             <li class:list={["nav-item", { open: false }]}>
               <button class:list={["nav-trigger", { on: inLiga }]} type="button" data-nav-drop aria-expanded="false">Liga</button>
               <div class="nav-drop">
@@ -308,14 +308,7 @@ const inTienda = path.includes("/tienda");
       document.querySelectorAll("[data-year]").forEach((el) => {
         el.textContent = String(new Date().getFullYear());
       });
-      let skipHomeSplash = false;
-      try {
-        if (sessionStorage.getItem("fb-home-splash") === "1") {
-          sessionStorage.removeItem("fb-home-splash");
-          skipHomeSplash = true;
-        }
-      } catch {}
-      if (splash && document.body.classList.contains("is-home") && !skipHomeSplash) {
+      if (splash && document.body.classList.contains("is-home")) {
         splash.hidden = false;
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!reduceMotion) {
@@ -382,7 +375,7 @@ const inTienda = path.includes("/tienda");
         splash?.remove();
       }
     </script>
-    <script is:inline define:vars={{ logoUrl: logo, seasonCode: site.currentSeason, racketUrl: racket, ballUrl: ball, cityLine: `${site.city}, ${site.province}` }}>
+    <script is:inline define:vars={{ logoUrl: logo, seasonCode: site.currentSeason }}>
       // El clic a "inscribir pareja" es el gesto que el navegador pide para el audio.
       // El remate suena acá, con la pelota, y después se abre el formulario (sin pedirte otro toque).
       (() => {
@@ -527,52 +520,6 @@ const inTienda = path.includes("/tienda");
           sweep.connect(ctx.destination);
           src.start(now);
           src.stop(now + len);
-          const hit = now + 0.96;
-          const lock = ctx.createOscillator();
-          lock.type = "sine";
-          lock.frequency.setValueAtTime(390, hit);
-          lock.frequency.exponentialRampToValueAtTime(120, hit + 0.14);
-          const lockGain = ctx.createGain();
-          lockGain.gain.setValueAtTime(0.4, hit);
-          lockGain.gain.exponentialRampToValueAtTime(0.0001, hit + 0.18);
-          lock.connect(lockGain);
-          lockGain.connect(ctx.destination);
-          lock.start(hit);
-          lock.stop(hit + 0.2);
-        }
-        function homeHit(ctx) {
-          const hit = ctx.currentTime + 0.62;
-          const body = ctx.createOscillator();
-          body.type = "triangle";
-          body.frequency.setValueAtTime(150, hit);
-          body.frequency.exponentialRampToValueAtTime(62, hit + 0.08);
-          const bodyGain = ctx.createGain();
-          bodyGain.gain.setValueAtTime(0.5, hit);
-          bodyGain.gain.exponentialRampToValueAtTime(0.001, hit + 0.11);
-          body.connect(bodyGain);
-          bodyGain.connect(ctx.destination);
-          body.start(hit);
-          body.stop(hit + 0.12);
-          const len = 0.04;
-          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
-          const samples = buf.getChannelData(0);
-          for (let i = 0; i < samples.length; i++) {
-            samples[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.006));
-          }
-          const noise = ctx.createBufferSource();
-          noise.buffer = buf;
-          const band = ctx.createBiquadFilter();
-          band.type = "bandpass";
-          band.frequency.value = 780;
-          band.Q.value = 0.6;
-          const slap = ctx.createGain();
-          slap.gain.setValueAtTime(0.28, hit);
-          slap.gain.exponentialRampToValueAtTime(0.001, hit + 0.04);
-          noise.connect(band);
-          band.connect(slap);
-          slap.connect(ctx.destination);
-          noise.start(hit);
-          noise.stop(hit + 0.05);
         }
         function isHorarios(href) {
           try {
@@ -628,60 +575,6 @@ const inTienda = path.includes("/tienda");
           } catch {}
           splash.addEventListener("click", go, { once: true });
           clockTimer = setTimeout(go, 1750);
-        }, true);
-
-        // Volver a Inicio: el clic desbloquea el golpe de la paleta.
-        let homeTimer = 0;
-        function disarmHome() {
-          clearTimeout(homeTimer);
-          homeTimer = 0;
-        }
-        window.addEventListener("pagehide", disarmHome);
-        window.addEventListener("pageshow", (e) => {
-          if (e.persisted) {
-            disarmHome();
-            document.querySelectorAll("[data-home-pre]").forEach((el) => el.remove());
-          }
-        });
-        document.addEventListener("click", (e) => {
-          if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          const a = e.target instanceof Element ? e.target.closest("a[data-home]") : null;
-          if (!a) return;
-          if (document.body.classList.contains("is-home")) return;
-          e.preventDefault();
-          const href = a.href;
-          let left = false;
-          const go = () => {
-            if (left) return;
-            left = true;
-            disarmHome();
-            try { sessionStorage.setItem("fb-home-splash", "1"); } catch {}
-            location.href = href;
-          };
-          try { fetch(href, { credentials: "same-origin" }).catch(() => {}); } catch {}
-          const splash = document.createElement("div");
-          splash.className = "splash";
-          splash.setAttribute("data-home-pre", "1");
-          splash.innerHTML =
-            '<div class="splash-scene" aria-hidden="true"><div class="splash-play"><img class="splash-racket is-ghost" alt="" src="' +
-            racketUrl +
-            '"><img class="splash-racket" alt="" src="' +
-            racketUrl +
-            '"><img class="splash-ball" alt="" src="' +
-            ballUrl +
-            '"><span class="splash-flash"></span></div><p class="splash-mark">PADEL <em>FB</em></p><span class="splash-rule"></span><p class="splash-sub">' +
-            cityLine +
-            "</p></div>";
-          document.body.appendChild(splash);
-          try {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) {
-              const ctx = new Ctx();
-              ctx.resume().then(() => homeHit(ctx)).catch(() => {});
-            }
-          } catch {}
-          splash.addEventListener("click", go, { once: true });
-          homeTimer = setTimeout(go, 2500);
         }, true);
       })();
     </script>
