@@ -2431,5 +2431,20 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "dupReleased": true,
+    "week": "Fecha 4",
+    "day": "Miércoles",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "22:00 - 23:30",
+    "venue": "Americas Padel",
+    "court": "Cancha 4",
+    "home": "Alexis Sostersich / José Sagasta",
+    "away": "Francisco Martinez / Lucas Lanzi",
+    "result": "",
+    "appliedResult": ""
   }
 ]
