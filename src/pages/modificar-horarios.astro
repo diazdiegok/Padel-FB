@@ -16,7 +16,7 @@ const scheduleWeek = season.open
   : "";
 const noSeasonLead = "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.";
 const closedLead = season.temp && season.manual === false
-  ? "de horarios está cerrada."
+  ? "La modificación de horarios está cerrada."
   : noSeasonLead;
 const apiUrl = String(site.apiUrl || "").replace(/\/$/, "");
 const claveWa = "5493435508586";
@@ -34,15 +34,15 @@ const FROM_HOURS = HOURS.slice(0, -3);
 const TO_HOURS = HOURS.slice(3);
 ---
 <Layout
-  title="de horarios | Padel FB"
+  title="Modificación de horarios | Padel FB"
   description="Cambiá el horario de tu pareja para la próxima fecha. Si no lo cambiás, queda el de la inscripción."
 >
   <div class="wrap">
     <header class="page-hero">
       <BackNav crumbs={[{ label: "Liga", href: "liga/" }]} />
-      <p class="kicker" id="hz-kicker" data-open={season.open ? "1" : "0"}>de horarios</p>
+      <p class="kicker" id="hz-kicker" data-open={season.open ? "1" : "0"}>Modificación de horarios</p>
       <p class="kicker" id="hz-season" hidden={!season.label}>{season.label}</p>
-      <h1 id="hz-title">{season.open ? `Horarios de la ${scheduleWeek}` : "de horarios"}</h1>
+      <h1 id="hz-title">{season.open ? `Horarios de la ${scheduleWeek}` : "Modificación de horarios"}</h1>
       <p id="hz-lead">
         {season.open
           ? `Si esta semana no pueden jugar en el horario con el que se inscribieron, cámbienlo acá. Si no cargan nada, se mantiene ese horario. Esto es solo para la ${scheduleWeek}.`
@@ -120,7 +120,7 @@ const TO_HOURS = HOURS.slice(3);
     const edit = document.querySelector("#hz-edit");
     const apiUrl = String(gate?.dataset.api || "").replace(/\/$/, "");
     const noSeasonLead = "No hay una temporada en juego. Cuando arranque, acá se puede cambiar el horario de la próxima fecha.";
-    const closedLead = "de horarios está cerrada.";
+    const closedLead = "La modificación de horarios está cerrada.";
     let week = gate?.dataset.week || "";
     let code = "";
     let scheduleOpen = document.querySelector("#hz-kicker")?.dataset.open === "1";
@@ -144,7 +144,7 @@ const TO_HOURS = HOURS.slice(3);
       if (!scheduleOpen) {
         const title = document.querySelector("#hz-title");
         const lead = document.querySelector("#hz-lead");
-        if (title) title.textContent = "de horarios";
+        if (title) title.textContent = "Modificación de horarios";
         if (lead) lead.textContent = data.message || (label ? closedLead : noSeasonLead);
         if (gate) gate.hidden = true;
         if (edit) edit.hidden = true;
