@@ -2415,5 +2415,20 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "week": "Fecha 4",
+    "day": "Viernes",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "21:30 - 23:00",
+    "venue": "Open Padel",
+    "court": "Cancha 2",
+    "home": "Laura Martínez / Dalila Sosa",
+    "away": "Marien Robledo / Valeria Joubert",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]

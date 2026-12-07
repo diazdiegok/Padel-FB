@@ -2,29 +2,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 16:30 - 20:30 · Martes 16:30 - 20:30 · Viernes 16:30 - 21:00 · Sábado 19:00 - 20:30",
-    "days": {
-      "Lunes": "16:30 - 20:30",
-      "Martes": "16:30 - 20:30",
-      "Viernes": "16:30 - 21:00",
-      "Sábado": "19:00 - 20:30"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Laura Martínez / Dalila Sosa",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 18:30 - 23:00 · Martes 19:00 - 23:00 · Viernes 17:30 - 19:30",
     "days": {
       "Lunes": "18:30 - 23:00",
@@ -1089,27 +1066,6 @@
     "venue": "",
     "court": "",
     "home": "Abril Diamela Migueles / Yamila Bertotti",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 19:00 - 21:00 · Viernes 19:00 - 21:00",
-    "days": {
-      "Lunes": "19:00 - 21:00",
-      "Viernes": "19:00 - 21:00"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Marien Robledo / Valeria Joubert",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
