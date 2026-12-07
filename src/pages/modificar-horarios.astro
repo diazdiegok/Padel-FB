@@ -6,6 +6,7 @@ import fixtureJson from "../data/fixture.json";
 import resultsJson from "../data/results.json";
 import { DAYS } from "../lib/disponibilidad.js";
 import { nextScheduleWeek, scheduleSeason } from "../lib/horarios.js";
+import { seasonLabel } from "../lib/liga.js";
 
 const season = scheduleSeason(site);
 const scheduleWeek = season.open
@@ -37,12 +38,46 @@ const TO_HOURS = HOURS.slice(3);
   title="Modificación de horarios | Padel FB"
   description="Cambiá el horario de tu pareja para la próxima fecha. Si no lo cambiás, queda el de la inscripción."
 >
+  <div class="hz-enter" id="hz-enter" slot="splash" aria-hidden="true" hidden>
+    <div class="hz-enter-stage">
+      <div class="hz-clock" aria-hidden="true">
+        <i class="hz-hand hz-hand-hour"></i>
+        <i class="hz-hand hz-hand-min"></i>
+      </div>
+      <p class="hz-enter-text">Modificación de horarios <em>· {seasonLabel(site.currentSeason)}</em></p>
+    </div>
+    <script is:inline>
+      (() => {
+        const splash = document.getElementById("hz-enter");
+        if (!splash) return;
+        const drop = () => splash.remove();
+        window.addEventListener("pagehide", drop);
+        window.addEventListener("pageshow", (e) => {
+          if (e.persisted) drop();
+        });
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          splash.remove();
+          return;
+        }
+        splash.hidden = false;
+        splash.classList.add("play");
+        const done = () => {
+          splash.classList.add("out");
+          setTimeout(() => splash.remove(), 480);
+        };
+        setTimeout(done, 1750);
+        splash.addEventListener("click", done, { once: true });
+      })();
+    </script>
+  </div>
+
   <div class="wrap">
     <header class="page-hero">
       <BackNav crumbs={[{ label: "Liga", href: "liga/" }]} />
       <p class="kicker" id="hz-kicker" data-open={season.open ? "1" : "0"}>Modificación de horarios</p>
       <p class="kicker" id="hz-season" hidden={!season.label}>{season.label}</p>
       <h1 id="hz-title">{season.open ? `Horarios de la ${scheduleWeek}` : "Modificación de horarios"}</h1>
+      <div class="hz-slot" aria-hidden="true"><span></span></div>
       <p id="hz-lead">
         {season.open
           ? `Si esta semana no pueden jugar en el horario con el que se inscribieron, cámbienlo acá. Si no cargan nada, se mantiene ese horario. Esto es solo para la ${scheduleWeek}.`
