@@ -2400,5 +2400,20 @@
     "away": "Hernan Alem / Alejandro Rios",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "week": "Fecha 4",
+    "day": "Viernes",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "21:30 - 23:00",
+    "venue": "Open Padel",
+    "court": "Cancha 1",
+    "home": "Lucia Rausch / Luciana Marconi",
+    "away": "Rocio Feltes / Sofia Kamlopky",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]

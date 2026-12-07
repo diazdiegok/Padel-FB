@@ -2,28 +2,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Jueves 18:00 - 20:00 · Viernes 20:00 - 22:30 · Sábado 09:00 - 13:00",
-    "days": {
-      "Jueves": "18:00 - 20:00",
-      "Viernes": "20:00 - 22:30",
-      "Sábado": "09:00 - 13:00"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Lucia Rausch / Luciana Marconi",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 16:30 - 20:30 · Martes 16:30 - 20:30 · Viernes 16:30 - 21:00 · Sábado 19:00 - 20:30",
     "days": {
       "Lunes": "16:30 - 20:30",
@@ -1111,28 +1089,6 @@
     "venue": "",
     "court": "",
     "home": "Abril Diamela Migueles / Yamila Bertotti",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 18:00 - 21:00 · Miércoles 18:00 - 21:00 · Sábado 17:00 - 20:00",
-    "days": {
-      "Lunes": "18:00 - 21:00",
-      "Miércoles": "18:00 - 21:00",
-      "Sábado": "17:00 - 20:00"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Rocio Feltes / Sofia Kamlopky",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
