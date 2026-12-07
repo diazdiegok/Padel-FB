@@ -2,50 +2,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 18:30 - 23:00 · Martes 19:00 - 23:00 · Viernes 17:30 - 19:30",
-    "days": {
-      "Lunes": "18:30 - 23:00",
-      "Martes": "19:00 - 23:00",
-      "Viernes": "17:30 - 19:30"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Pablo Cerdan / Mario Oviedo",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 20:30 - 23:00 · Martes 21:00 - 23:00 · Jueves 20:30 - 23:00",
-    "days": {
-      "Lunes": "20:30 - 23:00",
-      "Martes": "21:00 - 23:00",
-      "Jueves": "20:30 - 23:00"
-    },
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Guillermo Andrini / Dario Diaz",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 22:00 - 23:30 · Martes 19:00 - 00:00 · Miércoles 22:00 - 23:30 · Viernes 22:00 - 23:30 · Sábado 10:00 - 22:00",
     "days": {
       "Lunes": "22:00 - 23:30",
