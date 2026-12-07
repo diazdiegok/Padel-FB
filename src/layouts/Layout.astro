@@ -94,12 +94,12 @@ const inTienda = path.includes("/tienda");
     {!noindex && (
       <nav aria-label="Navegación principal">
         <div class="wrap">
-          <a class="brand" href={page("")}>
+          <a class="brand" href={page("")} data-home>
             <img src={logo} alt={site.name} />
             PADEL FB
           </a>
           <ul class="nav-links" id="site-menu">
-            <li><a href={page("")} aria-current={isHome ? "page" : undefined}>Inicio</a></li>
+            <li><a href={page("")} data-home aria-current={isHome ? "page" : undefined}>Inicio</a></li>
             <li class:list={["nav-item", { open: false }]}>
               <button class:list={["nav-trigger", { on: inLiga }]} type="button" data-nav-drop aria-expanded="false">Liga</button>
               <div class="nav-drop">
@@ -308,18 +308,25 @@ const inTienda = path.includes("/tienda");
       document.querySelectorAll("[data-year]").forEach((el) => {
         el.textContent = String(new Date().getFullYear());
       });
-      if (splash && document.body.classList.contains("is-home")) {
+      let skipHomeSplash = false;
+      try {
+        if (sessionStorage.getItem("fb-home-splash") === "1") {
+          sessionStorage.removeItem("fb-home-splash");
+          skipHomeSplash = true;
+        }
+      } catch {}
+      if (splash && document.body.classList.contains("is-home") && !skipHomeSplash) {
         splash.hidden = false;
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!reduceMotion) {
-          // Golpe seco de la paleta del inicio. No es el remate de inscripciones.
-          // El reloj del sonido sigue a la animación: el aplastamiento está a los 0,63 s de splash-flight.
-          const impactAt = 630;
+          // El golpe cae con el flash de la paleta, a los 0,62 s.
+          const started = performance.now();
           let heard = false;
           const pock = (ctx) => {
             if (heard) return;
             heard = true;
-            const hit = ctx.currentTime + 0.012;
+            const left = 620 - (performance.now() - started);
+            const hit = ctx.currentTime + Math.max(0.012, left / 1000);
             const body = ctx.createOscillator();
             body.type = "triangle";
             body.frequency.setValueAtTime(150, hit);
@@ -356,23 +363,12 @@ const inTienda = path.includes("/tienda");
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (Ctx) {
               const ctx = new Ctx();
-              const ball = splash.querySelector(".splash-ball");
-              let sawFlight = false;
-              const tryPlay = () => {
-                if (heard || ctx.state !== "running") return;
-                const anim = ball?.getAnimations?.().find((a) => a.animationName === "splash-flight");
-                if (!anim) return;
-                sawFlight = true;
-                if (Number(anim.currentTime) >= impactAt) pock(ctx);
+              const arm = () => {
+                if (ctx.state === "running") pock(ctx);
               };
-              const watch = () => {
-                if (heard || !splash.isConnected) return;
-                ctx.resume().then(tryPlay).catch(() => {});
-                requestAnimationFrame(watch);
-              };
-              watch();
-              setTimeout(() => { if (!heard && !sawFlight && ctx.state === "running") pock(ctx); }, 1200);
-              const unlock = () => ctx.resume().then(tryPlay).catch(() => {});
+              if (ctx.state === "running") arm();
+              else ctx.resume().then(arm).catch(() => {});
+              const unlock = () => ctx.resume().then(arm).catch(() => {});
               window.addEventListener("pointerdown", unlock, { once: true });
               window.addEventListener("keydown", unlock, { once: true });
             }
@@ -386,7 +382,7 @@ const inTienda = path.includes("/tienda");
         splash?.remove();
       }
     </script>
-    <script is:inline define:vars={{ logoUrl: logo, seasonCode: site.currentSeason }}>
+    <script is:inline define:vars={{ logoUrl: logo, seasonCode: site.currentSeason, racketUrl: racket, ballUrl: ball, cityLine: `${site.city}, ${site.province}` }}>
       // El clic a "inscribir pareja" es el gesto que el navegador pide para el audio.
       // El remate suena acá, con la pelota, y después se abre el formulario (sin pedirte otro toque).
       (() => {
@@ -510,33 +506,73 @@ const inTienda = path.includes("/tienda");
         // El clic a "Modificación de horarios" desbloquea el audio, igual que la inscripción.
         function clock(ctx) {
           const now = ctx.currentTime;
-          const ticks = [0.28, 0.46, 0.64, 0.82, 1.0, 1.18];
-          ticks.forEach((t, i) => {
-            const hit = now + t;
-            const osc = ctx.createOscillator();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(i === ticks.length - 1 ? 880 : 1480, hit);
-            const gain = ctx.createGain();
-            gain.gain.setValueAtTime(0.0001, hit);
-            gain.gain.exponentialRampToValueAtTime(0.16, hit + 0.004);
-            gain.gain.exponentialRampToValueAtTime(0.0001, hit + 0.04);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(hit);
-            osc.stop(hit + 0.05);
-          });
-          const chime = now + 1.28;
-          const bell = ctx.createOscillator();
-          bell.type = "sine";
-          bell.frequency.setValueAtTime(660, chime);
-          bell.frequency.exponentialRampToValueAtTime(520, chime + 0.32);
-          const bellGain = ctx.createGain();
-          bellGain.gain.setValueAtTime(0.22, chime);
-          bellGain.gain.exponentialRampToValueAtTime(0.0001, chime + 0.36);
-          bell.connect(bellGain);
-          bellGain.connect(ctx.destination);
-          bell.start(chime);
-          bell.stop(chime + 0.38);
+          const len = 0.95;
+          const noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
+          const data = noise.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+          const src = ctx.createBufferSource();
+          src.buffer = noise;
+          const band = ctx.createBiquadFilter();
+          band.type = "bandpass";
+          band.Q.value = 3.2;
+          band.frequency.setValueAtTime(1400, now);
+          band.frequency.exponentialRampToValueAtTime(160, now + 0.88);
+          const sweep = ctx.createGain();
+          sweep.gain.setValueAtTime(0.0001, now);
+          sweep.gain.exponentialRampToValueAtTime(0.22, now + 0.06);
+          sweep.gain.exponentialRampToValueAtTime(0.04, now + 0.82);
+          sweep.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+          src.connect(band);
+          band.connect(sweep);
+          sweep.connect(ctx.destination);
+          src.start(now);
+          src.stop(now + len);
+          const hit = now + 0.96;
+          const lock = ctx.createOscillator();
+          lock.type = "sine";
+          lock.frequency.setValueAtTime(390, hit);
+          lock.frequency.exponentialRampToValueAtTime(120, hit + 0.14);
+          const lockGain = ctx.createGain();
+          lockGain.gain.setValueAtTime(0.4, hit);
+          lockGain.gain.exponentialRampToValueAtTime(0.0001, hit + 0.18);
+          lock.connect(lockGain);
+          lockGain.connect(ctx.destination);
+          lock.start(hit);
+          lock.stop(hit + 0.2);
+        }
+        function homeHit(ctx) {
+          const hit = ctx.currentTime + 0.62;
+          const body = ctx.createOscillator();
+          body.type = "triangle";
+          body.frequency.setValueAtTime(150, hit);
+          body.frequency.exponentialRampToValueAtTime(62, hit + 0.08);
+          const bodyGain = ctx.createGain();
+          bodyGain.gain.setValueAtTime(0.5, hit);
+          bodyGain.gain.exponentialRampToValueAtTime(0.001, hit + 0.11);
+          body.connect(bodyGain);
+          bodyGain.connect(ctx.destination);
+          body.start(hit);
+          body.stop(hit + 0.12);
+          const len = 0.04;
+          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
+          const samples = buf.getChannelData(0);
+          for (let i = 0; i < samples.length; i++) {
+            samples[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.006));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
+          const band = ctx.createBiquadFilter();
+          band.type = "bandpass";
+          band.frequency.value = 780;
+          band.Q.value = 0.6;
+          const slap = ctx.createGain();
+          slap.gain.setValueAtTime(0.28, hit);
+          slap.gain.exponentialRampToValueAtTime(0.001, hit + 0.04);
+          noise.connect(band);
+          band.connect(slap);
+          slap.connect(ctx.destination);
+          noise.start(hit);
+          noise.stop(hit + 0.05);
         }
         function isHorarios(href) {
           try {
@@ -592,6 +628,60 @@ const inTienda = path.includes("/tienda");
           } catch {}
           splash.addEventListener("click", go, { once: true });
           clockTimer = setTimeout(go, 1750);
+        }, true);
+
+        // Volver a Inicio: el clic desbloquea el golpe de la paleta.
+        let homeTimer = 0;
+        function disarmHome() {
+          clearTimeout(homeTimer);
+          homeTimer = 0;
+        }
+        window.addEventListener("pagehide", disarmHome);
+        window.addEventListener("pageshow", (e) => {
+          if (e.persisted) {
+            disarmHome();
+            document.querySelectorAll("[data-home-pre]").forEach((el) => el.remove());
+          }
+        });
+        document.addEventListener("click", (e) => {
+          if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const a = e.target instanceof Element ? e.target.closest("a[data-home]") : null;
+          if (!a) return;
+          if (document.body.classList.contains("is-home")) return;
+          e.preventDefault();
+          const href = a.href;
+          let left = false;
+          const go = () => {
+            if (left) return;
+            left = true;
+            disarmHome();
+            try { sessionStorage.setItem("fb-home-splash", "1"); } catch {}
+            location.href = href;
+          };
+          try { fetch(href, { credentials: "same-origin" }).catch(() => {}); } catch {}
+          const splash = document.createElement("div");
+          splash.className = "splash";
+          splash.setAttribute("data-home-pre", "1");
+          splash.innerHTML =
+            '<div class="splash-scene" aria-hidden="true"><div class="splash-play"><img class="splash-racket is-ghost" alt="" src="' +
+            racketUrl +
+            '"><img class="splash-racket" alt="" src="' +
+            racketUrl +
+            '"><img class="splash-ball" alt="" src="' +
+            ballUrl +
+            '"><span class="splash-flash"></span></div><p class="splash-mark">PADEL <em>FB</em></p><span class="splash-rule"></span><p class="splash-sub">' +
+            cityLine +
+            "</p></div>";
+          document.body.appendChild(splash);
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) {
+              const ctx = new Ctx();
+              ctx.resume().then(() => homeHit(ctx)).catch(() => {});
+            }
+          } catch {}
+          splash.addEventListener("click", go, { once: true });
+          homeTimer = setTimeout(go, 2500);
         }, true);
       })();
     </script>
