@@ -2089,6 +2089,7 @@
     "appliedResult": ""
   },
   {
+    "dupReleased": true,
     "week": "Fecha 4",
     "day": "Miércoles",
     "date": "",
@@ -2098,9 +2099,10 @@
     "venue": "Palermo Padel",
     "court": "Cancha 1",
     "home": "Morena Jaureguiberry / Mariela Jaureguiberry",
-    "away": "Raquel Habitzreuter / Valeria Basa",
+    "away": "Manuela Vinuales / Delfina Vinuales",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 4",

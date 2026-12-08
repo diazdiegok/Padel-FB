@@ -2,13 +2,10 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Martes 08:00 - 21:00 · Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
+    "avail": "Miércoles 15:00 - 23:00 · Viernes 15:00 - 23:00",
     "days": {
-      "Martes": "08:00 - 21:00",
-      "Miércoles": "11:00 - 21:00",
-      "Jueves": "08:00 - 20:00",
-      "Viernes": "08:00 - 19:00",
-      "Sábado": "08:00 - 14:00"
+      "Miércoles": "15:00 - 23:00",
+      "Viernes": "15:00 - 23:00"
     },
     "week": "Fecha 4",
     "day": "",
@@ -18,7 +15,7 @@
     "time": "",
     "venue": "",
     "court": "",
-    "home": "Manuela Vinuales / Delfina Vinuales",
+    "home": "Raquel Habitzreuter / Valeria Basa",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
