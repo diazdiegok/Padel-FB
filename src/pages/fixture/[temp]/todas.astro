@@ -112,7 +112,7 @@ const openCount = list.filter((m) => !m.played).length;
     <p class="empty" id="empty" hidden>Sin partidos</p>
   </div>
 
-  <script define:vars={{ list }}>
+  <script define:vars={{ list, resultsBase: page(`resultados/${seasonSlug(tempCode)}/todas/`) }}>
     const root = document.querySelector("#fixture-root");
     const empty = document.querySelector("#empty");
     const count = document.querySelector("#count");
@@ -138,6 +138,12 @@ const openCount = list.filter((m) => !m.played).length;
       const tokens = fold(text).split(/[^a-z0-9]+/).filter(Boolean);
       return words.every((w) => tokens.some((t) => t.startsWith(w)));
     }
+    function pairName(name) {
+      const label = String(name || "").trim();
+      const key = fold(label).replace(/[^a-z0-9]+/g, " ").trim();
+      if (!label || key === "pendiente" || key === "pendiente pendiente") return esc(label);
+      return `<a class="pair-link" href="${esc(resultsBase + "?q=" + encodeURIComponent(label))}">${esc(label)}</a>`;
+    }
     function card(m) {
       return `<article class="fixture-row">
         <div class="fixture-meta">
@@ -149,12 +155,12 @@ const openCount = list.filter((m) => !m.played).length;
         <div class="fixture-vs">
           <div class="pair pair-a">
             <span class="pair-label">Pareja 1</span>
-            <strong>${esc(m.home)}</strong>
+            <strong>${pairName(m.home)}</strong>
           </div>
           <span class="vs">vs</span>
           <div class="pair pair-b">
             <span class="pair-label">Pareja 2</span>
-            <strong>${esc(m.away)}</strong>
+            <strong>${pairName(m.away)}</strong>
           </div>
         </div>
         <div class="fixture-score">${

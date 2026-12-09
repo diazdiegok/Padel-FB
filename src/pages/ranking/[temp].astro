@@ -93,7 +93,7 @@ const activeCount = hasInscription ? seasonPairs.length : rows.length;
     )}
   </div>
 
-  <script define:vars={{ players, catOrder: CATS }}>
+  <script define:vars={{ players, catOrder: CATS, resultsBase: page(`resultados/${seasonSlug(tempCode)}/todas/`) }}>
     const q = document.querySelector("#q");
     const tbody = document.querySelector("#rows");
     const empty = document.querySelector("#empty");
@@ -136,7 +136,7 @@ const activeCount = hasInscription ? seasonPairs.length : rows.length;
           return `<tr class="${Number(p.pos) === 1 ? "top1" : ""}${p.abandoned ? " is-abandoned" : ""}">
           <td class="pos">${esc(p.pos)}</td>
           <td class="name">
-            <span class="rank-name">${esc(p.name)}${badge}</span>
+            <span class="rank-name"><a class="pair-link" href="${esc(resultsBase + "?q=" + encodeURIComponent(p.name || ""))}">${esc(p.name)}</a>${badge}</span>
             <span class="rank-meta">${esc(p.cat)} · PJ ${esc(p.pj)} · Dif ${dif}${p.abandoned ? " · Abandonaron" : ""}</span>
           </td>
           <td class="cat-cell">${esc(p.cat)}</td>

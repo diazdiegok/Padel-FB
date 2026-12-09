@@ -130,6 +130,7 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
     apiUrl: String(site.apiUrl || "").replace(/\/$/, ""),
     tempCode,
     weekLabel,
+    resultsBase: page(`resultados/${seasonSlug(tempCode)}/todas/`),
   }}>
     const q = document.querySelector("#q");
     const root = document.querySelector("#fixture-root");
@@ -188,6 +189,12 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
       </form>`;
     }
 
+    function pairName(name) {
+      const label = String(name || "").trim();
+      const key = fold(label).replace(/[^a-z0-9]+/g, " ").trim();
+      if (!label || key === "pendiente" || key === "pendiente pendiente") return esc(label);
+      return `<a class="pair-link" href="${esc(resultsBase + "?q=" + encodeURIComponent(label))}">${esc(label)}</a>`;
+    }
     function render() {
       const term = fold((q?.value || "").trim());
       const rows = matches.filter((m) => {
@@ -212,12 +219,12 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
                 <div class="fixture-vs">
                   <div class="pair pair-a">
                     <span class="pair-label">Pareja 1</span>
-                    <strong>${esc(m.home)}</strong>
+                    <strong>${pairName(m.home)}</strong>
                   </div>
                   <span class="vs">vs</span>
                   <div class="pair pair-b">
                     <span class="pair-label">Pareja 2</span>
-                    <strong>${esc(m.away)}</strong>
+                    <strong>${pairName(m.away)}</strong>
                   </div>
                 </div>
                 <div class="fixture-score">${

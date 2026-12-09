@@ -108,6 +108,12 @@ export function mergeArchivedMatches(archive, incoming) {
   return [...(Array.isArray(archive) ? archive : []).filter((m) => !keys.has(weekKey(m))), ...next];
 }
 
+/** Resultados de una pareja, con la misma búsqueda de Todas las fechas. */
+export function pairResultsPath(temp, name) {
+  const q = encodeURIComponent(String(name || "").trim());
+  return `resultados/${seasonSlug(temp)}/todas/${q ? `?q=${q}` : ""}`;
+}
+
 export function combineResults(archive, live) {
   const current = Array.isArray(live) ? live : [];
   const liveKeys = new Set(current.map(weekKey));

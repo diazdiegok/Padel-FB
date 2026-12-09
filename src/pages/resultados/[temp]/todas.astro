@@ -226,6 +226,10 @@ const pending = list.filter((m) => m.homeWin !== true && m.homeWin !== false && 
     bind("#f-weeks .pill", "week", (v) => { week = v; });
     bind("#f-venues .pill", "venue", (v) => { venue = v; });
     bind("#f-cats .pill", "cat", (v) => { cat = v; });
+    try {
+      const initial = new URLSearchParams(location.search).get("q");
+      if (q && initial) q.value = initial;
+    } catch {}
     render();
   </script>
 </Layout>
