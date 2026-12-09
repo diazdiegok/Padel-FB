@@ -9324,13 +9324,16 @@
     "temp": "T5"
   },
   {
-    "name": "Sebastian Rodriguez / Gonzalo Barbero",
+    "name": "Daian Maldonado / Gonzalo Barbero",
     "cat": "B Masculina",
     "pts": 12,
     "pj": 4,
     "dif": 8,
     "pos": 1,
-    "temp": "T5"
+    "temp": "T5",
+    "aka": [
+      "Sebastian Rodriguez / Gonzalo Barbero"
+    ]
   },
   {
     "name": "Bruno Baarts / Thomas Pereira",
