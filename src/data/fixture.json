@@ -1523,8 +1523,8 @@
     "court": "Cancha 1",
     "home": "Brenda Cauvet / Valeria Santamaria",
     "away": "Delfina Olmedo / Vanina Antonella Vallejos",
-    "result": "",
-    "appliedResult": "",
+    "result": "6/1 6/1",
+    "appliedResult": "6/1 6/1",
     "flexAvail": true
   },
   {
@@ -1552,8 +1552,8 @@
     "court": "Cancha 1",
     "home": "Esteban Alva / Leandro Kler",
     "away": "Jeronimo Acuña / Lucio Acuña",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/3 3/6 2/6",
+    "appliedResult": "6/3 3/6 2/6"
   },
   {
     "week": "Fecha 3",
@@ -1580,8 +1580,8 @@
     "court": "Cancha 1",
     "home": "Andrea Scoreanzi / Gisela Mansilla",
     "away": "Rocio Martinez / Candelaria Villarraza Girard",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/3 6/4",
+    "appliedResult": "6/3 6/4"
   },
   {
     "week": "Fecha 3",
@@ -1608,8 +1608,8 @@
     "court": "Cancha 1",
     "home": "Florencia Gabriela Esquivel / Natalia Ivana Frickel",
     "away": "Camila Gauna / Luana Falcón",
-    "result": "",
-    "appliedResult": ""
+    "result": "7/5 6/2",
+    "appliedResult": "7/5 6/2"
   },
   {
     "week": "Fecha 3",
@@ -1622,8 +1622,8 @@
     "court": "Cancha 2",
     "home": "Ariel Enrique / Marcelo Enrique",
     "away": "Juan Manuel Gonzalez / Fernando Munguia",
-    "result": "",
-    "appliedResult": ""
+    "result": "7/5 6/4",
+    "appliedResult": "7/5 6/4"
   },
   {
     "week": "Fecha 3",
@@ -1786,8 +1786,8 @@
     "court": "Cancha 1",
     "home": "Priscila Oroño / Melanie Rivero",
     "away": "Valentina Laikan / Bernardita Cuello",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/1 6/2",
+    "appliedResult": "6/1 6/2"
   },
   {
     "recoverFrom": "Fecha 2",
