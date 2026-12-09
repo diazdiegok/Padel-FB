@@ -118,7 +118,7 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
     <p class="empty" id="empty" hidden>No hay partidos con ese filtro.</p>
   </div>
 
-  <script define:vars={{ list, weekLabel }}>
+  <script define:vars={{ list, weekLabel, resultsBase: page(`resultados/${seasonSlug(tempCode)}/todas/`) }}>
     const root = document.querySelector("#result-root");
     const empty = document.querySelector("#empty");
     const count = document.querySelector("#count");
@@ -144,7 +144,29 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
       const tokens = fold(text).split(/[^a-z0-9]+/).filter(Boolean);
       return words.every((w) => tokens.some((t) => t.startsWith(w)));
     }
+    function matchesForQuery(rows, term) {
+      const blob = (m) => fold([m.home, m.away, m.venue, m.week, m.cat, m.day, m.court, m.observation].filter(Boolean).join(" "));
+      const names = (m) => fold([m.home, m.away].filter(Boolean).join(" "));
+      const strict = rows.filter((m) => queryMatches(blob(m), term));
+      const parts = String(term || "").split("/").map((s) => s.trim()).filter((s) => fold(s).length > 2);
+      if (parts.length !== 2) return strict;
+      const of = (player) => rows.filter((m) => queryMatches(names(m), player));
+      const a = of(parts[0]);
+      const b = of(parts[1]);
+      const aOnly = a.filter((m) => !b.includes(m));
+      const bOnly = b.filter((m) => !a.includes(m));
+      if (aOnly.length && !bOnly.length) return a;
+      if (bOnly.length && !aOnly.length) return b;
+      if (aOnly.length && bOnly.length) return a.length >= b.length ? a : b;
+      return strict.length ? strict : a;
+    }
     const played = (m) => m.homeWin === true || m.homeWin === false;
+    function pairName(name) {
+      const label = String(name || "").trim();
+      const key = fold(label).replace(/[^a-z0-9]+/g, " ").trim();
+      if (!label || key === "pendiente" || key === "pendiente pendiente") return esc(label);
+      return `<a class="pair-link" href="${esc(resultsBase + "?q=" + encodeURIComponent(label))}">${esc(label)}</a>`;
+    }
     function card(m) {
       const known = played(m);
       return `<article class="fixture-row" id="${esc(m.anchor)}">
@@ -156,14 +178,14 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
         <div class="fixture-vs">
           <div class="pair pair-a${m.homeWin ? " winner" : known ? " loser" : ""}">
             <span class="pair-label">Pareja 1</span>
-            <strong>${esc(m.home)}</strong>
+            <strong>${pairName(m.home)}</strong>
             ${m.homeWin ? `<span class="pair-won">Ganó</span>` : ""}
             ${known ? `<span class="pair-pts">${m.homePts} pts</span>` : ""}
           </div>
           <span class="vs">vs</span>
           <div class="pair pair-b${known && !m.homeWin ? " winner" : known ? " loser" : ""}">
             <span class="pair-label">Pareja 2</span>
-            <strong>${esc(m.away)}</strong>
+            <strong>${pairName(m.away)}</strong>
             ${known && !m.homeWin ? `<span class="pair-won">Ganó</span>` : ""}
             ${known ? `<span class="pair-pts">${m.awayPts} pts</span>` : ""}
           </div>
@@ -179,13 +201,13 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
     }
     function render() {
       const term = fold((q?.value || "").trim());
-      const rows = list.filter((m) => {
+      const scoped = list.filter((m) => {
         const okDay = day === "Todas" || m.day === day;
         const okCat = cat === "Todas" || m.cat === cat;
         const okCourt = court === "Todas" || m.venue === court;
-        const blob = fold([m.home, m.away, m.venue, m.week, m.cat, m.day, m.court, m.observation].filter(Boolean).join(" "));
-        return okDay && okCat && okCourt && queryMatches(blob, term);
+        return okDay && okCat && okCourt;
       });
+      const rows = matchesForQuery(scoped, term);
       const groups = [...new Set(rows.map((m) => m.day || "Sin día"))];
       root.innerHTML = rows.length
         ? `<section class="fixture-week" style="padding-top:0">
