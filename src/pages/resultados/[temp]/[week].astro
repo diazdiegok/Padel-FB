@@ -215,6 +215,10 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
     bind("#f-days .pill", "day", (v) => { day = v; });
     bind("#f-cats .pill", "cat", (v) => { cat = v; });
     bind("#f-courts .pill", "court", (v) => { court = v; });
+    try {
+      const initial = new URLSearchParams(location.search).get("q");
+      if (q && initial) q.value = initial;
+    } catch {}
     render();
     const hash = decodeURIComponent(location.hash || "").replace(/^#/, "");
     if (hash) {

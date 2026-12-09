@@ -2114,6 +2114,7 @@ footer strong { color: var(--cream); }
 }
 .pair { display: grid; gap: 4px; min-width: 0; }
 .pair strong { overflow-wrap: anywhere; }
+.pair-link:hover { color: var(--lime); }
 .pair-a { justify-items: start; text-align: left; }
 .pair-b { justify-items: end; text-align: right; }
 .pair-label {
