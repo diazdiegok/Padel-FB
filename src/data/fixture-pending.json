@@ -1394,5 +1394,32 @@
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "No se presentó (W.O.).",
+    "avail": "Martes 18:00 - 21:00 · Miércoles 20:30 - 22:00 · Jueves 17:30 - 21:30 · Viernes 17:00 - 22:00 · Sábado 15:00 - 20:00",
+    "days": {
+      "Martes": "18:00 - 21:00",
+      "Miércoles": "20:30 - 22:00",
+      "Jueves": "17:30 - 21:30",
+      "Viernes": "17:00 - 22:00",
+      "Sábado": "15:00 - 20:00"
+    },
+    "woKey": "T5|matias minigutti omar izza|Fecha 4|wo",
+    "woWinner": "Martin Mendez / Diego Godoy",
+    "recoverFrom": "Fecha 4",
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Matias Minigutti / Omar Izza",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
   }
 ]
