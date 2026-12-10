@@ -1973,8 +1973,8 @@
     "court": "Cancha 2",
     "home": "Agustin Alfonso / Ricardo Martin Ramirez",
     "away": "Andrés Gasparrini / Luca Del Porto Lacorazza",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/4 7/5",
+    "appliedResult": "6/4 7/5"
   },
   {
     "week": "Fecha 4",
@@ -2057,8 +2057,8 @@
     "court": "Cancha 2",
     "home": "Sebastian Diaz / Pablo Zarate",
     "away": "Esteban Alva / Leandro Kler",
-    "result": "",
-    "appliedResult": ""
+    "result": "1/6 4/6",
+    "appliedResult": "1/6 4/6"
   },
   {
     "week": "Fecha 4",
@@ -2071,8 +2071,8 @@
     "court": "Cancha 1",
     "home": "Julián Gea Sánchez / Joaquín Gea Sánchez",
     "away": "Agustin Grippo / Franco Sanchez",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/4 6/1",
+    "appliedResult": "6/4 6/1"
   },
   {
     "week": "Fecha 4",
@@ -2085,8 +2085,8 @@
     "court": "Cancha 2",
     "home": "Maximiliano Ivan Sanchez / Ezequiel Mangona",
     "away": "Choco Muñoz / Felipe Muñoz",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/4 5/7 7/5",
+    "appliedResult": "6/4 5/7 7/5"
   },
   {
     "dupReleased": true,
@@ -2115,8 +2115,8 @@
     "court": "Cancha 3",
     "home": "Tomás Rodríguez / Sergio Alem",
     "away": "Hernan Alem / Alejandro Rios",
-    "result": "",
-    "appliedResult": ""
+    "result": "7/5 4/6 7/5",
+    "appliedResult": "7/5 4/6 7/5"
   },
   {
     "week": "Fecha 4",
@@ -2326,8 +2326,8 @@
     "court": "Cancha 2",
     "home": "Yanina Pecker / Sandra Ripari",
     "away": "Stefania Werner / Carla Sangoy",
-    "result": "",
-    "appliedResult": ""
+    "result": "3/6 1/6",
+    "appliedResult": "3/6 1/6"
   },
   {
     "week": "Fecha 4",
@@ -2419,7 +2419,7 @@
     "court": "Cancha 4",
     "home": "Alexis Sostersich / José Sagasta",
     "away": "Francisco Martinez / Lucas Lanzi",
-    "result": "",
-    "appliedResult": ""
+    "result": "3/6 6/3 3/6",
+    "appliedResult": "3/6 6/3 3/6"
   }
 ]
