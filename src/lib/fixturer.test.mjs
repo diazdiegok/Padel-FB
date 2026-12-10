@@ -906,6 +906,55 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   );
 }
 
+{
+  const nuevo = "Daian Maldonado / Gonzalo Barbero";
+  const viejo = "Sebastian Rodriguez / Gonzalo Barbero";
+  const rival = "Ramiro Romero / Angelica Alcaraz";
+  const fixtureado = {
+    week: "Fecha 4",
+    temp: "T5",
+    cat: "B Masculina",
+    home: viejo,
+    away: rival,
+  };
+  const pendiente = {
+    pending: true,
+    week: "Fecha 4",
+    temp: "T5",
+    cat: "B Masculina",
+    home: nuevo,
+    away: PENDING_AWAY,
+    reason: "Pareja inscripta: todavía no tiene rival en esta fecha.",
+  };
+  const recupera = {
+    pending: true,
+    recoverFrom: "Fecha 4",
+    recoveredIn: "Fecha 5",
+    week: "Fecha 4",
+    temp: "T5",
+    cat: "B Masculina",
+    home: nuevo,
+    away: PENDING_AWAY,
+    reason: "Tiene 0 partidos en Fecha 4. Recupera esa fecha.",
+  };
+  const pairs = [
+    { id: "g", temp: "T5", cat: "B Masculina", p1: "Daian Maldonado", p2: "Gonzalo Barbero" },
+    { id: "r", temp: "T5", cat: "B Masculina", p1: "Ramiro Romero", p2: "Angelica Alcaraz" },
+  ];
+  const out = importRecoveryDebts([fixtureado, pendiente, recupera], {
+    temp: "T5",
+    week: "Fecha 5",
+    history: [fixtureado, pendiente, recupera],
+    pairs,
+  });
+  assert.equal(
+    out.matches.some((m) => isPendingMatch(m) && m.home === nuevo),
+    false,
+    "ya fixtureado con el compañero anterior: no queda pendiente ni recupera Fecha 4"
+  );
+  assert.ok(out.matches.some((m) => m.home === viejo && m.away === rival));
+}
+
 function pairsMatchSafe(a, b) {
   return String(a || "") === String(b || "");
 }

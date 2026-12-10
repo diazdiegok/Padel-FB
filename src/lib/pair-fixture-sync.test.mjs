@@ -464,4 +464,49 @@ const pairs = [
   console.log("ok: cambio de integrante en la fecha en curso no duplica pendiente");
 }
 
+{
+  // Fecha 4 ya está fixtureada con el compañero anterior: el nombre nuevo no vuelve a pendiente.
+  const pairs = [
+    { id: "g", temp, cat: "B Masculina", p1: "Daian Maldonado", p2: "Gonzalo Barbero" },
+    { id: "r", temp, cat: "B Masculina", p1: "Ramiro Romero", p2: "Angelica Alcaraz" },
+  ];
+  const matches = [
+    {
+      week: "Fecha 4",
+      temp,
+      cat: "B Masculina",
+      time: "22:00 - 23:30",
+      venue: "Open Padel",
+      home: "Sebastian Rodriguez / Gonzalo Barbero",
+      away: "Ramiro Romero / Angelica Alcaraz",
+    },
+    {
+      week: "Fecha 4",
+      temp,
+      cat: "B Masculina",
+      home: "Daian Maldonado / Gonzalo Barbero",
+      away: PENDING_AWAY,
+      pending: true,
+      reason: "Pareja inscripta: todavía no tiene rival en esta fecha.",
+    },
+  ];
+  const synced = syncFixtureWithPairs({
+    matches,
+    pairs,
+    temp,
+    liveWeek: "Fecha 4",
+    historyWeek: "Fecha 4",
+  });
+  assert.equal(
+    synced.matches.filter((m) => isPendingMatch(m) && pairsMatch(m.home, "Daian Maldonado / Gonzalo Barbero")).length,
+    0,
+    "el cambio de pareja no lo deja pendiente si esa fecha ya está fixtureada"
+  );
+  assert.ok(
+    synced.matches.some((m) => m.week === "Fecha 4" && !isPendingMatch(m) && m.time === "22:00 - 23:30"),
+    "el partido armado sigue"
+  );
+  console.log("ok: pareja cambiada y ya fixtureada no vuelve a pendiente");
+}
+
 console.log("pair-fixture-sync ok");

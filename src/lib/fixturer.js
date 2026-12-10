@@ -410,6 +410,28 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
   let added = normalized.changed + (beforePrune - list.length);
 
   const seasonRows = pool.filter((m) => sameSeason(m, season));
+  const inscribedLabels = (pairs || [])
+    .filter((p) => !isAbandonedPair(p) && String(p?.temp || "").toUpperCase() === season && p?.p1 && p?.p2)
+    .map((p) => pairLabel(p));
+  // El lado viejo cubre la fecha solo si ya no es una ficha activa y comparte un jugador.
+  const previousPartnerCovers = (label, week) => {
+    if (!inscribedLabels.some((name) => pairsMatch(name, label))) return false;
+    return seasonRows.some((row) => {
+      if ((row.week || "") !== week || !isWeekMatch(row)) return false;
+      if (involvesPair(row, label)) return true;
+      return [row.home, row.away].some(
+        (side) =>
+          onePlayerContinues(side, label) && !inscribedLabels.some((name) => pairsMatch(name, side))
+      );
+    });
+  };
+  const beforeCovered = list.length;
+  list = list.filter((m) => {
+    if (!sameSeason(m, season) || !isPendingMatch(m) || m.notPlaying || keepsExplicitDebt(m)) return true;
+    const debt = String(m.recoverFrom || m.week || "").trim();
+    return !previousPartnerCovers(m.home, debt);
+  });
+  added += beforeCovered - list.length;
   const activePairs = (pairs || [])
     .filter((p) => !isAbandonedPair(p) && String(p?.temp || "").toUpperCase() === season && p?.p1 && p?.p2 && p?.cat)
     .map((p) => ({ label: pairLabel(p), cat: p.cat || "" }));
@@ -543,7 +565,7 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
       if (totalOk(names, cat, playedWeeks)) continue;
       const missed = playedWeeks.filter((from) => {
         const inWeek = seasonRows.filter((m) => (m.week || "") === from);
-        return !inWeek.some((m) => isWeekMatch(m) && names.some((n) => involvesPair(m, n)));
+        return !inWeek.some((m) => isWeekMatch(m) && names.some((n) => involvesPair(m, n))) && !previousPartnerCovers(person.name, from);
       });
       if (!missed.length) continue;
       for (const from of missed) {
