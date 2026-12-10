@@ -181,6 +181,19 @@ function hasRealMatch(list, name, week, season) {
   });
 }
 
+/** Partido ya armado con el compañero anterior, que ya no está inscripto. */
+function previousPartnerFixture(list, name, week, season, inscribed) {
+  return (list || []).some((row) => {
+    if (isPendingMatch(row) || !isRealPairMatch(row)) return false;
+    if ((row.week || "") !== week) return false;
+    if (String(row.temp || "").toUpperCase() !== season) return false;
+    return [row.home, row.away].some((side) => {
+      if (!continuingPartner(side, name)) return false;
+      return !(inscribed || []).some((p) => pairsMatch(pairLabel(p), side));
+    });
+  });
+}
+
 /** Fechas anteriores a la que se está armando: el partido ya es historial. */
 function isPastWeek(week, liveWeek) {
   const live = weekNumber(liveWeek);
@@ -199,7 +212,8 @@ function isPastWeek(week, liveWeek) {
  * - Fechas anteriores de una pareja que ya jugó, y cualquier partido con resultado, se conservan.
  * - Cambio de integrante (mismo id): las fechas anteriores quedan con quien jugó. La fecha en
  *   curso y las siguientes toman el nombre nuevo, aunque el partido ya tenga resultado.
- *   No se crea otra pareja pendiente.
+ *   No se crea otra pareja pendiente. Si el partido de esa fecha sigue con el compañero
+ *   anterior, tampoco vuelve a pendiente ni a recuperar: esa fecha ya está fixtureada.
  * - Cambio de categoría: un partido con resultado queda como está; sin resultado, ambas puntas
  *   pasan a pendiente en su cat actual.
  * - Pareja nueva: entra como pendiente en `liveWeek` (si se indica).
@@ -389,14 +403,16 @@ export function syncFixtureWithPairs({ matches = [], pairs = [], temp = "", live
   for (let i = out.length - 1; i >= 0; i -= 1) {
     const row = out[i];
     if (!isPendingMatch(row) || row.notPlaying || row.recoverFrom || isMakeup(row)) continue;
-    if (hasRealMatch(out, row.home, row.week || "", season)) out.splice(i, 1);
+    if (hasRealMatch(out, row.home, row.week || "", season) || previousPartnerFixture(out, row.home, row.week || "", season, inscribed)) {
+      out.splice(i, 1);
+    }
   }
 
   const week = String(liveWeek || "").trim();
   if (week) {
     for (const p of inscribed) {
       const label = pairLabel(p);
-      if (playsInWeek(out, label, week, season)) continue;
+      if (playsInWeek(out, label, week, season) || previousPartnerFixture(out, label, week, season, inscribed)) continue;
       pushPending(
         asPending({
           week,
