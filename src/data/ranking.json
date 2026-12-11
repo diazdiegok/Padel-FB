@@ -8831,10 +8831,10 @@
   {
     "name": "Francisco Benedetich / Facundo Llover",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 3,
-    "dif": 1,
-    "pos": 12,
+    "pts": 9,
+    "pj": 4,
+    "dif": 3,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -8859,9 +8859,9 @@
     "name": "Diego Diaz / Emiliano Fontanetto",
     "cat": "A Masculina",
     "pts": 4,
-    "pj": 3,
-    "dif": -2,
-    "pos": 9,
+    "pj": 4,
+    "dif": -4,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -8879,7 +8879,7 @@
     "pts": 10,
     "pj": 4,
     "dif": 4,
-    "pos": 3,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -8931,9 +8931,9 @@
     "name": "Alberto Javier Martínez / José María Starck",
     "cat": "B Masculina",
     "pts": 3,
-    "pj": 3,
-    "dif": -2,
-    "pos": 22,
+    "pj": 4,
+    "dif": -4,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9014,7 +9014,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 2,
-    "pos": 4,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9059,7 +9059,7 @@
     "pts": 5,
     "pj": 3,
     "dif": 0,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9104,16 +9104,16 @@
     "pts": 3,
     "pj": 3,
     "dif": -2,
-    "pos": 23,
+    "pos": 22,
     "temp": "T5"
   },
   {
     "name": "Cristian Fontana / Pablo Ramos",
     "cat": "C Masculina",
-    "pts": 3,
-    "pj": 2,
-    "dif": 0,
-    "pos": 15,
+    "pts": 6,
+    "pj": 3,
+    "dif": 2,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9174,9 +9174,9 @@
     "name": "Juan Ignacio Oldani / Lo Cascio Jose Carlos",
     "cat": "C Masculina",
     "pts": 3,
-    "pj": 3,
-    "dif": -3,
-    "pos": 16,
+    "pj": 4,
+    "dif": -5,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9194,7 +9194,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9239,7 +9239,7 @@
     "pts": 4,
     "pj": 3,
     "dif": 5,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9257,7 +9257,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9272,19 +9272,19 @@
   {
     "name": "Guillermo Andrini / Dario Diaz",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 3,
-    "dif": 2,
-    "pos": 9,
+    "pts": 9,
+    "pj": 4,
+    "dif": 4,
+    "pos": 4,
     "temp": "T5"
   },
   {
     "name": "Maximiliano Satler / Daniel Grinovero",
     "cat": "C Masculina",
-    "pts": 9,
-    "pj": 3,
-    "dif": 5,
-    "pos": 4,
+    "pts": 12,
+    "pj": 4,
+    "dif": 7,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9311,7 +9311,7 @@
     "pts": 10,
     "pj": 4,
     "dif": 4,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9371,10 +9371,10 @@
   {
     "name": "Mariano Carrere / Tomas Castillo",
     "cat": "A Masculina",
-    "pts": 3,
-    "pj": 2,
-    "dif": -1,
-    "pos": 10,
+    "pts": 6,
+    "pj": 3,
+    "dif": 1,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9390,9 +9390,9 @@
     "name": "Pablo Cerdan / Mario Oviedo",
     "cat": "B Masculina",
     "pts": 6,
-    "pj": 2,
-    "dif": 4,
-    "pos": 7,
+    "pj": 3,
+    "dif": 2,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9444,9 +9444,9 @@
     "name": "Luis Roberto Herrera / Carlos Cantagallo",
     "cat": "C Masculina",
     "pts": 6,
-    "pj": 3,
-    "dif": 2,
-    "pos": 10,
+    "pj": 4,
+    "dif": 0,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9500,7 +9500,7 @@
     "pts": 3,
     "pj": 4,
     "dif": -4,
-    "pos": 17,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -9518,7 +9518,7 @@
     "pts": 4,
     "pj": 2,
     "dif": 0,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9545,7 +9545,7 @@
     "pts": 7,
     "pj": 4,
     "dif": 1,
-    "pos": 5,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9599,7 +9599,7 @@
     "pts": 5,
     "pj": 4,
     "dif": -2,
-    "pos": 14,
+    "pos": 15,
     "temp": "T5"
   },
   {
@@ -9608,7 +9608,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 6,
+    "pos": 8,
     "temp": "T5"
   },
   {
