@@ -2,6 +2,27 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 19:00 - 21:30 · Viernes 19:30 - 21:30",
+    "days": {
+      "Lunes": "19:00 - 21:30",
+      "Viernes": "19:30 - 21:30"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Bruno Baarts / Thomas Pereira",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Jueves 18:00 - 20:00 · Viernes 20:00 - 22:30 · Sábado 09:00 - 13:00",
     "days": {
       "Jueves": "18:00 - 20:00",
@@ -1474,35 +1495,6 @@
     "venue": "",
     "court": "",
     "home": "Valentina Gabirondo / Delfina Balla",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 19:00 - 22:00 · Martes 19:00 - 22:00 · Jueves 19:00 - 22:00 · Viernes 19:00 - 22:00",
-    "days": {
-      "Lunes": "19:00 - 22:00",
-      "Martes": "19:00 - 22:00",
-      "Jueves": "19:00 - 22:00",
-      "Viernes": "19:00 - 22:00"
-    },
-    "homeDays": {
-      "Lunes": "19:00 - 22:00",
-      "Martes": "19:00 - 22:00",
-      "Jueves": "19:00 - 22:00",
-      "Viernes": "19:00 - 22:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Juan Leban / German Truffer",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
