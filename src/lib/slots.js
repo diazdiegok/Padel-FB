@@ -33,8 +33,6 @@ const DAY_ALIASES = {
 };
 
 const DAY_END = 24 * 60;
-/** Dentro de un rango, cada inicio posible de un turno de 90' se corre 30'. */
-const START_STEP = 30;
 /** Margen máximo (en minutos) que puede aflojar la disponibilidad de la pareja para entrar en «cercanos». */
 export const FREE_COURT_MARGIN = 90;
 
@@ -84,8 +82,9 @@ export function weekFromName(name) {
 /**
  * Ventana de cancha:
  * - Un solo horario ("14:30") = un turno fijo de 1:30.
- * - Un rango ("17:00 - 19:00") guarda la ventana. Cada turno que se ofrece dura 1:30
- *   y tiene que cerrar dentro del rango: 17:00-18:30 y 17:30-19:00.
+ * - Un rango ("14:30 - 17:30") se parte en turnos de 1:30 pegados al inicio,
+ *   sin correrlos 30': 14:30-16:00 y 16:00-17:30. No se inventa 15:00-16:30.
+ * - Si en el Sheet hay dos filas distintas (17:00-18:30 y 17:30-19:00), se respetan las dos.
  */
 export function parseCourtWindow(text) {
   const raw = String(text || "")
@@ -123,8 +122,8 @@ export function optionMark(index, total) {
 }
 
 /**
- * «(opción N)» solo entre inicios de la misma cancha y el mismo día.
- * Un rango partido (17:00-18:30 y 17:30-19:00) se numera.
+ * «(opción N)» solo entre horarios cargados de la misma cancha y el mismo día.
+ * Dos filas del Sheet (17:00-18:30 y 17:30-19:00) se numeran.
  * Otras canchas del mismo día no.
  */
 export function courtSplitMark(option, list = []) {
@@ -151,9 +150,10 @@ function clockRange(from, to) {
 }
 
 /**
- * Turnos de 90' que entran enteros en la ventana.
- * Son alternativas para un partido: 17:00-19:00 ofrece 17:00-18:30 y 17:30-19:00.
+ * Turnos de 90' pegados al inicio de la ventana, sin desfase de 30'.
+ * 14:30-17:30 ofrece 14:30-16:00 y 16:00-17:30, nunca 15:00-16:30.
  * Un horario suelto, o un rango de exactamente 1:30, es un solo turno.
+ * Un horario corrido solo existe si el Sheet lo cargó en su propia fila.
  */
 export function matchStartsInWindow(from, to, { single = false } = {}) {
   const out = [];
@@ -162,7 +162,7 @@ export function matchStartsInWindow(from, to, { single = false } = {}) {
     if (from + MATCH_MINUTES <= to) out.push({ from, to: from + MATCH_MINUTES, time: slotLabel(from) });
     return out;
   }
-  for (let start = from; start + MATCH_MINUTES <= to; start += START_STEP) {
+  for (let start = from; start + MATCH_MINUTES <= to; start += MATCH_MINUTES) {
     out.push({ from: start, to: start + MATCH_MINUTES, time: slotLabel(start) });
   }
   return out;
@@ -771,9 +771,8 @@ function venueKey(name) {
  *
  * mode:
  * - "pack" (default): hasta `count` turnos no solapados por complejo (los más tempranos).
- * - "pool": TODOS los turnos posibles de esos días; el tope `count` lo aplica assignCourtSlots
- *   con venueCaps. Así si las parejas solo pueden 16:30-19:30 no nos quedamos trabados
- *   con canchas de las 15:00 que el pack agarró primero.
+ * - "pool": todos los turnos cargados de esos días (bloques de 1:30, sin correr 30');
+ *   el tope `count` lo aplica assignCourtSlots con venueCaps.
  */
 export function applyVenuePlan(slots = [], plan = [], { mode = "pack" } = {}) {
   if (!plan.length) return expandCourtCandidates(slots);
