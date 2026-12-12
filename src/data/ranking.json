@@ -8897,7 +8897,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9167,7 +9167,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9609,6 +9609,15 @@
     "pj": 2,
     "dif": 4,
     "pos": 8,
+    "temp": "T5"
+  },
+  {
+    "name": "Milagros Luna / Gisela Corona",
+    "cat": "B Femenino",
+    "pts": 0,
+    "pj": 0,
+    "dif": 0,
+    "pos": 4,
     "temp": "T5"
   },
   {
