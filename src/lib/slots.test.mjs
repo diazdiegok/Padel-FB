@@ -75,23 +75,15 @@ assert.equal(range.time, "16:30 - 21:00");
 assert.equal(windowCapacity(range.from, range.to), 3);
 
 const starts = matchStartsInWindow(range.from, range.to);
-assert.deepEqual(
-  starts.map((s) => s.time),
-  [
-    "16:30 - 18:00",
-    "17:00 - 18:30",
-    "17:30 - 19:00",
-    "18:00 - 19:30",
-    "18:30 - 20:00",
-    "19:00 - 20:30",
-    "19:30 - 21:00",
-  ]
-);
+assert.deepEqual(starts.map((s) => s.time), ["16:30 - 18:00", "18:00 - 19:30", "19:30 - 21:00"]);
 
 const twoHours = matchStartsInWindow(17 * 60, 19 * 60);
+assert.deepEqual(twoHours.map((s) => s.time), ["17:00 - 18:30"]);
+const halfHourHole = matchStartsInWindow(14 * 60 + 30, 17 * 60 + 30);
 assert.deepEqual(
-  twoHours.map((s) => s.time),
-  ["17:00 - 18:30", "17:30 - 19:00"]
+  halfHourHole.map((s) => s.time),
+  ["14:30 - 16:00", "16:00 - 17:30"],
+  "14:30-17:30 no inventa 15:00-16:30"
 );
 const explicit = [
   parseCourtSlot({ Complejo: "Americas", Cancha: "1", Dia: "Viernes", Horario: "17:00 - 18:30" }),
@@ -116,6 +108,25 @@ assert.equal(courtSplitMark(fridaySplit[0], fridaySplit), " (opción 1)");
 assert.equal(courtSplitMark(fridaySplit[1], fridaySplit), " (opción 2)");
 assert.equal(courtSplitMark(mondayOthers[0], mondayOthers), "");
 assert.equal(courtSplitMark(mondayOthers[1], mondayOthers), "");
+
+{
+  const loaded = parseCourtSlotRows([
+    { Complejo: "Open", Cancha: "1", Dia: "Lunes", Horario: "14:30 - 16:00" },
+    { Complejo: "Open", Cancha: "1", Dia: "Lunes", Horario: "16:00 - 17:30" },
+  ]);
+  const offered = driveCourtOptions(
+    { homeDays: { Lunes: "14:00 - 18:00" }, awayDays: { Lunes: "14:00 - 18:00" } },
+    loaded,
+    []
+  );
+  assert.deepEqual(
+    offered.map((o) => o.time),
+    ["14:30 - 16:00", "16:00 - 17:30"],
+    "solo los horarios cargados: no pide 15:00-16:30"
+  );
+  assert.equal(courtSplitMark(offered[0], offered), " (opción 1)");
+  assert.equal(courtSplitMark(offered[1], offered), " (opción 2)");
+}
 
 assert.equal(parseCourtSlot({ Complejo: "Open", Cancha: "2", Horario: "20:00 - 21:30" }), null, "exige Dia");
 assert.equal(parseCourtSlot({ Complejo: "Open", Dia: "Martes", Horario: "20:00 - 21:30" }), null, "exige Cancha");
@@ -1237,7 +1248,7 @@ assert.ok(filled.matches.every((m) => m.time !== "15:00 - 16:30"));
   const home = { Lunes: "16:00 - 22:00" };
   const away = { Lunes: "16:00 - 22:00" };
   const exact = driveCourtOptions({ homeDays: home, awayDays: away, pending: false }, sheet, [], { softAway: false });
-  assert.ok(exact.length > 4, "el rango ofrece cada inicio de 1:30 que cierra adentro");
+  assert.equal(exact.length, 4, "el rango ofrece los bloques de 1:30 pegados al inicio, sin desfase de 30'");
   const packed = packNonOverlappingTurns(exact);
   assert.deepEqual(
     packed.map((o) => o.time).sort(),
@@ -1275,8 +1286,7 @@ assert.ok(filled.matches.every((m) => m.time !== "15:00 - 16:30"));
   );
 }
 
-// Canchas libres: respetan el horario exacto del Drive (nunca inventan turnos fuera del rango).
-// Un rango de 18:00 a 22:00 ofrece cada turno de 1:30 que cierra adentro; si ya hay un partido, solo quedan los que no se pisan.
+// Canchas libres: respetan el horario exacto del Drive (nunca inventan turnos fuera del rango ni corridos 30').
 {
   const sheet = [
     parseCourtSlot({ Complejo: "Americas", Cancha: "Cancha 4", Dia: "Jueves", Horario: "18:00 - 22:00" }),
@@ -1297,16 +1307,16 @@ assert.ok(filled.matches.every((m) => m.time !== "15:00 - 16:30"));
   const americasFree = freeOpts.filter((o) => o.venue === "Americas Padel").map((o) => o.time);
   assert.deepEqual(
     americasFree,
-    ["18:00 - 19:30", "18:30 - 20:00", "19:00 - 20:30", "19:30 - 21:00", "20:00 - 21:30", "20:30 - 22:00"],
-    "18:00 a 22:00 lista cada turno de 1:30 que cierra adentro, y ninguno de las 21:00-22:30"
+    ["18:00 - 19:30", "19:30 - 21:00"],
+    "18:00 a 22:00 lista los bloques de 1:30 pegados al inicio; 21:00-22:00 no alcanza para otro"
   );
   assert.ok(freeOpts.every((o) => !o.outsideSheet), "nunca ofrece un horario que no exista en el Drive");
 
   const terrazasFree = freeOpts.filter((o) => o.venue === "Terrazas Padel").map((o) => o.time);
   assert.deepEqual(
     terrazasFree,
-    ["18:00 - 19:30", "18:30 - 20:00"],
-    "18:00 a 20:00 ofrece los dos turnos de 1:30 que cierran a las 20:00, y nada después"
+    ["18:00 - 19:30"],
+    "18:00 a 20:00 ofrece 18:00-19:30; 18:30-20:00 solo si el Sheet lo cargó aparte"
   );
 
   const partial = [{ day: "Jueves", time: "18:00 - 19:30", venue: "Americas Padel", court: "Cancha 4" }];
@@ -1320,8 +1330,8 @@ assert.ok(filled.matches.every((m) => m.time !== "15:00 - 16:30"));
     .map((o) => o.time);
   assert.deepEqual(
     remaining,
-    ["19:30 - 21:00", "20:00 - 21:30", "20:30 - 22:00"],
-    "si ya hay un partido a las 18:00, solo ofrece los horarios que no se pisan y siguen dentro de 18:00-22:00"
+    ["19:30 - 21:00"],
+    "si ya hay un partido a las 18:00, queda el siguiente bloque cargado y nada corrido 30'"
   );
 
   const fixedOnly = [parseCourtSlot({ Complejo: "Americas", Cancha: "Cancha 2", Dia: "Jueves", Horario: "19:00" })];
