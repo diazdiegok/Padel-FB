@@ -6,6 +6,8 @@
     "days": {
       "Viernes": "14:00 - 22:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -29,6 +31,8 @@
       "Viernes": "17:00 - 21:00",
       "Sábado": "14:00 - 20:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -51,6 +55,8 @@
       "Jueves": "21:00 - 00:00",
       "Viernes": "21:00 - 00:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -72,6 +78,8 @@
       "Lunes": "20:30 - 22:30",
       "Viernes": "20:00 - 22:30"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -93,6 +101,8 @@
       "Miércoles": "15:00 - 23:00",
       "Viernes": "15:00 - 23:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -115,6 +125,8 @@
       "Viernes": "16:00 - 21:00",
       "Sábado": "15:00 - 20:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -139,6 +151,8 @@
       "Viernes": "22:00 - 23:30",
       "Sábado": "10:00 - 22:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -163,6 +177,8 @@
       "Viernes": "18:00 - 20:00",
       "Sábado": "16:00 - 18:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -185,6 +201,8 @@
       "Miércoles": "20:00 - 21:30",
       "Viernes": "20:00 - 21:30"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -207,6 +225,8 @@
       "Martes": "20:00 - 22:00",
       "Viernes": "20:00 - 00:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -228,7 +248,7 @@
       "Martes": "14:00 - 00:00"
     },
     "recoverFrom": "Fecha 3",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -251,7 +271,7 @@
       "Jueves": "16:00 - 21:00"
     },
     "recoverFrom": "Fecha 3",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -273,7 +293,7 @@
       "Martes": "14:00 - 00:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -296,7 +316,7 @@
       "Jueves": "20:00 - 23:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -320,7 +340,7 @@
       "Viernes": "17:30 - 19:30"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -345,7 +365,7 @@
       "Sábado": "13:00 - 18:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -368,7 +388,7 @@
       "Viernes": "18:00 - 21:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -391,7 +411,7 @@
       "Viernes": "20:00 - 22:30"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -416,7 +436,7 @@
       "Jueves": "19:30 - 22:30"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -439,7 +459,7 @@
       "Viernes": "17:00 - 20:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -464,7 +484,7 @@
       "Sábado": "10:00 - 18:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -489,7 +509,7 @@
       "Jueves": "17:30 - 22:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -516,7 +536,7 @@
       "Sábado": "18:00 - 00:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -539,7 +559,7 @@
       "Viernes": "19:00 - 21:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -564,7 +584,7 @@
       "Sábado": "14:00 - 18:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -590,7 +610,7 @@
       "Sábado": "09:00 - 12:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -616,7 +636,7 @@
       "Sábado": "16:00 - 18:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -632,30 +652,6 @@
   },
   {
     "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 19:00 - 22:00 · Miércoles 19:00 - 22:00 · Viernes 19:30 - 22:00",
-    "days": {
-      "Lunes": "19:00 - 22:00",
-      "Miércoles": "19:00 - 22:00",
-      "Viernes": "19:30 - 22:00"
-    },
-    "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
-    "week": "Fecha 1",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Micaela González / Daiana Romero",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
     "avail": "Miércoles 17:00 - 20:00 · Viernes 17:00 - 20:00",
     "days": {
@@ -663,7 +659,7 @@
       "Viernes": "17:00 - 20:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -689,7 +685,7 @@
       "Viernes": "20:00 - 22:30"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -712,7 +708,7 @@
       "Viernes": "15:00 - 23:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -736,7 +732,7 @@
       "Sábado": "18:00 - 21:30"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -760,7 +756,7 @@
       "Viernes": "20:00 - 23:00"
     },
     "recoverFrom": "Fecha 3",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -810,7 +806,7 @@
       "Sábado": "10:00 - 22:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -836,7 +832,7 @@
       "Sábado": "10:00 - 22:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -863,7 +859,7 @@
       "Sábado": "10:00 - 00:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -890,7 +886,7 @@
       "Sábado": "10:00 - 00:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -914,7 +910,7 @@
       "Sábado": "09:00 - 22:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -938,7 +934,7 @@
       "Sábado": "09:00 - 22:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -963,7 +959,7 @@
       "Viernes": "19:00 - 22:00"
     },
     "recoverFrom": "Fecha 3",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -988,6 +984,8 @@
       "Viernes": "15:00 - 19:00",
       "Sábado": "09:00 - 12:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1012,6 +1010,8 @@
       "Viernes": "18:00 - 22:00",
       "Sábado": "09:00 - 17:00"
     },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1038,7 +1038,7 @@
       "Sábado": "09:00 - 12:00"
     },
     "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
     "day": "",
     "date": "",
@@ -1065,7 +1065,7 @@
       "Sábado": "09:00 - 12:00"
     },
     "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -1092,7 +1092,7 @@
       "Sábado": "09:00 - 12:00"
     },
     "recoverFrom": "Fecha 3",
-    "recoveredIn": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -1116,6 +1116,7 @@
       "Sábado": "15:00 - 20:00"
     },
     "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -1166,6 +1167,7 @@
       "Sábado": "09:30 - 20:00"
     },
     "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -1188,6 +1190,7 @@
       "Viernes": "19:30 - 21:30"
     },
     "recoverFrom": "Fecha 3",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -1212,6 +1215,7 @@
       "Viernes": "18:00 - 23:00"
     },
     "recoverFrom": "Fecha 3",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -1237,6 +1241,7 @@
       "Viernes": "19:30 - 22:30"
     },
     "recoverFrom": "Fecha 3",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -1261,6 +1266,7 @@
       "Jueves": "20:30 - 00:00"
     },
     "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1286,6 +1292,7 @@
       "Sábado": "15:00 - 20:00"
     },
     "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1308,6 +1315,7 @@
       "Jueves": "20:00 - 23:00"
     },
     "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1317,6 +1325,191 @@
     "venue": "",
     "court": "",
     "home": "Pamela Velazques / Santino Sayes",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
+    "avail": "Lunes 15:30 - 18:00 · Jueves 20:00 - 23:00",
+    "days": {
+      "Lunes": "15:30 - 18:00",
+      "Jueves": "20:00 - 23:00"
+    },
+    "homeDays": {
+      "Lunes": "15:30 - 18:00",
+      "Jueves": "20:00 - 23:00"
+    },
+    "week": "Fecha 5",
+    "day": "Lunes",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "15:30 - 17:00",
+    "venue": "Americas Padel",
+    "court": "Cancha 1",
+    "home": "Pamela Velazques / Santino Sayes",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
+    "avail": "Lunes 15:00 - 18:00 · Martes 09:00 - 18:00 · Jueves 09:00 - 17:00 · Viernes 15:00 - 19:00 · Sábado 09:00 - 12:00",
+    "days": {
+      "Lunes": "15:00 - 18:00",
+      "Martes": "09:00 - 18:00",
+      "Jueves": "09:00 - 17:00",
+      "Viernes": "15:00 - 19:00",
+      "Sábado": "09:00 - 12:00"
+    },
+    "homeDays": {
+      "Lunes": "15:00 - 18:00",
+      "Martes": "09:00 - 18:00",
+      "Jueves": "09:00 - 17:00",
+      "Viernes": "15:00 - 19:00",
+      "Sábado": "09:00 - 12:00"
+    },
+    "week": "Fecha 5",
+    "day": "Jueves",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Femenino",
+    "time": "14:00 - 15:30",
+    "venue": "Americas Padel",
+    "court": "Cancha 1",
+    "home": "Valentina Laikan / Bernardita Cuello",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Martes 19:00 - 21:30 · Miércoles 18:30 - 21:30 · Jueves 19:00 - 21:30 · Viernes 18:00 - 20:00 · Sábado 16:00 - 18:00",
+    "days": {
+      "Martes": "19:00 - 21:30",
+      "Miércoles": "18:30 - 21:30",
+      "Jueves": "19:00 - 21:30",
+      "Viernes": "18:00 - 20:00",
+      "Sábado": "16:00 - 18:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Florencia Cavallaro / Luisina Yancovich",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 20:00 - 22:30 · Martes 20:00 - 22:30 · Viernes 20:00 - 23:00",
+    "days": {
+      "Lunes": "20:00 - 22:30",
+      "Martes": "20:00 - 22:30",
+      "Viernes": "20:00 - 23:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Valentina Gabirondo / Delfina Balla",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
+    "avail": "Lunes 19:00 - 22:00 · Martes 19:00 - 22:00 · Jueves 19:00 - 22:00 · Viernes 19:00 - 22:00",
+    "days": {
+      "Lunes": "19:00 - 22:00",
+      "Martes": "19:00 - 22:00",
+      "Jueves": "19:00 - 22:00",
+      "Viernes": "19:00 - 22:00"
+    },
+    "homeDays": {
+      "Lunes": "19:00 - 22:00",
+      "Martes": "19:00 - 22:00",
+      "Jueves": "19:00 - 22:00",
+      "Viernes": "19:00 - 22:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Juan Leban / German Truffer",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
+    "avail": "Lunes 20:00 - 21:30 · Miércoles 20:00 - 21:30 · Viernes 20:00 - 21:30",
+    "days": {
+      "Lunes": "20:00 - 21:30",
+      "Miércoles": "20:00 - 21:30",
+      "Viernes": "20:00 - 21:30"
+    },
+    "homeDays": {
+      "Lunes": "20:00 - 21:30",
+      "Miércoles": "20:00 - 21:30",
+      "Viernes": "20:00 - 21:30"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Miguel Darío Screpis / Facundo Roberto Capatto",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
+    "avail": "Martes 19:30 - 21:00 · Jueves 18:30 - 20:00 · Viernes 19:30 - 21:00",
+    "days": {
+      "Martes": "19:30 - 21:00",
+      "Jueves": "18:30 - 20:00",
+      "Viernes": "19:30 - 21:00"
+    },
+    "homeDays": {
+      "Martes": "19:30 - 21:00",
+      "Jueves": "18:30 - 20:00",
+      "Viernes": "19:30 - 21:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Stefania Benedetich / Florencia Benedetich",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
