@@ -1469,5 +1469,33 @@
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "No se presentó (W.O.).",
+    "avail": "Lunes 18:00 - 00:00 · Martes 18:00 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 18:00 - 00:00 · Viernes 18:00 - 00:00 · Sábado 18:00 - 00:00",
+    "days": {
+      "Lunes": "18:00 - 00:00",
+      "Martes": "18:00 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "18:00 - 00:00",
+      "Viernes": "18:00 - 00:00",
+      "Sábado": "18:00 - 00:00"
+    },
+    "woKey": "T5|milagros luna gisela corona|Fecha 4|wo",
+    "woWinner": "Valentina Gabirondo / Delfina Balla",
+    "recoverFrom": "Fecha 4",
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Milagros Luna / Gisela Corona",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
   }
 ]
