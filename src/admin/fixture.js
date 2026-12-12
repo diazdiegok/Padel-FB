@@ -3382,8 +3382,27 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const draftLive = draft.filter((m) => !isPending(m) && !m.dupHold);
       const draftPending = draft.filter((m) => isPending(m));
       const draftDup = draft.filter((m) => m.dupHold);
+      const week = String(filterWeek || "").trim();
+      const weekPlain = draftPending.filter(
+        (m) => (m.week || "") === week && !isMakeupPending(m) && !isNotPlaying(m)
+      );
+      const weekRecover = draftPending.filter(
+        (m) =>
+          isMakeupPending(m) &&
+          !isNotPlaying(m) &&
+          ((m.recoveredIn || "") === week || (!m.recoveredIn && (m.week || "") === week))
+      );
+      const pendingNote = [
+        weekPlain.length
+          ? `${weekPlain.length} pendiente${weekPlain.length === 1 ? "" : "s"} de ${week}`
+          : "",
+        weekRecover.length
+          ? `${weekRecover.length} que recuperan otra fecha`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" y ");
       const incomplete = draftLive.filter((m) => !isRealPairMatch(m) || !m.day || !m.time);
-      const openPending = draftPending.length;
       const repeated = draftLive.filter((m) => isRealPairMatch(m) && previousMeetings(m).length).length;
       const courtConflicts = findCourtConflicts(draftLive);
       if (courtConflicts.length) {
@@ -3405,8 +3424,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           (incomplete.length
             ? `Ojo: ${incomplete.length} partido${incomplete.length === 1 ? "" : "s"} sin pareja, día u horario. `
             : "") +
-          (openPending
-            ? `${openPending} pendiente${openPending === 1 ? "" : "s"} quedan en el admin (no salen al sitio hasta cubrirlos). `
+          (pendingNote
+            ? `${pendingNote} quedan en el admin (no salen al sitio hasta cubrirlos). `
             : "") +
           (repeated ? `${repeated} cruce${repeated === 1 ? "" : "s"} ya se jugó en esta temporada (ver Revisar). ` : "") +
           "Se publican solo los partidos con rival. Las fechas que salgan del fixture quedan en Resultados. El sitio se actualiza en ~1 minuto.",
@@ -3482,17 +3501,24 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         render();
         const archived = archivedWeeks.length ? ` ${archivedWeeks.join(", ")} quedó en Resultados.` : "";
         const liveCount = nextPublished.length;
-        const pendingNote = openPending
-          ? ` ${openPending} pendiente${openPending === 1 ? "" : "s"} solo en admin (no salen a la web hasta cubrirlos).`
-          : "";
+        const pendingNote = [
+          weekPlain.length
+            ? `${weekPlain.length} pendiente${weekPlain.length === 1 ? "" : "s"}`
+            : "",
+          weekRecover.length
+            ? `${weekRecover.length} recuperan`
+            : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
         const text =
           `Fixture publicado · ${liveCount} partido${liveCount === 1 ? "" : "s"} en el sitio (padel-fb.vercel.app/fixture/). Se ve en ~1 minuto.` +
-          pendingNote +
+          (pendingNote ? ` ${pendingNote} solo en admin (no salen a la web hasta cubrirlos).` : "") +
           archived;
         setMsg($("fx-msg"), text, "ok");
         toast(
-          openPending
-            ? `Publicado · ${liveCount} en web · ${openPending} pendientes`
+          pendingNote
+            ? `Publicado · ${liveCount} en web · ${pendingNote}`
             : `Publicado · ${liveCount} en web`,
           "ok"
         );
