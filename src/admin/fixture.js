@@ -604,17 +604,6 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     list.innerHTML = venues.map((v) => `<option value="${escAttr(v.name)}"></option>`).join("");
   }
 
-  function previousMeetings(m) {
-    if (!isRealPairMatch(m)) return [];
-    const played = [...(ctx.results || []), ...(ctx.fixturePublished || [])].filter(
-      (p) => isRealPairMatch(p) && p.temp === m.temp && p.cat === m.cat && p.week !== m.week
-    );
-    const weeks = played
-      .filter((p) => (pairsMatch(p.home, m.home) && pairsMatch(p.away, m.away)) || (pairsMatch(p.home, m.away) && pairsMatch(p.away, m.home)))
-      .map((p) => p.week + (p.result ? ` (${p.result})` : ""));
-    return [...new Set(weeks)].sort((a, b) => weekNumber(a) - weekNumber(b));
-  }
-
   function weekRows(pred) {
     return ctx.fixture
       .map((m, i) => ({ m, i }))
@@ -3403,7 +3392,11 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         .filter(Boolean)
         .join(" y ");
       const incomplete = draftLive.filter((m) => !isRealPairMatch(m) || !m.day || !m.time);
-      const repeated = draftLive.filter((m) => isRealPairMatch(m) && previousMeetings(m).length).length;
+      const dupCount = duplicateRows().length;
+      const dupNote =
+        dupCount === 0
+          ? `0 duplicados${week ? ` de ${week}` : ""}. `
+          : `${dupCount} duplicado${dupCount === 1 ? "" : "s"}${week ? ` de ${week}` : ""}. No entran al sitio hasta autorizarlos. `;
       const courtConflicts = findCourtConflicts(draftLive);
       if (courtConflicts.length) {
         const sample = courtConflicts
@@ -3427,7 +3420,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           (pendingNote
             ? `${pendingNote} quedan en el admin (no salen al sitio hasta cubrirlos). `
             : "") +
-          (repeated ? `${repeated} cruce${repeated === 1 ? "" : "s"} ya se jugó en esta temporada (ver Revisar). ` : "") +
+          dupNote +
           "Se publican solo los partidos con rival. Las fechas que salgan del fixture quedan en Resultados. El sitio se actualiza en ~1 minuto.",
         confirmLabel: "Publicar fixture",
         danger: incomplete.length > 0,
