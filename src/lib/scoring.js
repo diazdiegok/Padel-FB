@@ -324,11 +324,11 @@ function bestSeasonPairForRow(row, seasonPairs) {
 }
 
 /**
- * Deja en `temp` las filas que siguen inscriptas, más las que ya jugaron.
- * Una baja con partidos jugados se queda en el ranking. Sin partidos, sale.
+ * Deja en `temp` las filas que siguen inscriptas, las que ya jugaron y las que abandonaron.
+ * Abandonaron se queda aunque tenga 0 PJ y 0 pts. Una fila sin inscripción y sin partidos sale.
  * Si matchean, el nombre del ranking pasa a ser el de la inscripción (p1 / p2).
  * Otras temporadas no se tocan.
- * @returns {{ removed: object[], renamed: { from: string, to: string, cat: string }[] }}
+ * @returns {{ removed: object[], renamed: { from: string, to: string, cat: string }[], added: string[] }}
  */
 function rowHasHistory(row, matches, season) {
   if (Number(row?.pj) > 0 || Number(row?.pts) > 0) return true;
@@ -342,17 +342,25 @@ function rowHasHistory(row, matches, season) {
   );
 }
 
+function pairKey(pair) {
+  return `${pair.cat}|${fold(pair.p1)}|${fold(pair.p2)}`;
+}
+
 export function syncRankingToSeasonPairs(rows, pairs, temp, matches = []) {
-  const empty = { removed: [], renamed: [] };
+  const empty = { removed: [], renamed: [], added: [] };
   const season = String(temp || "").toUpperCase();
   if (!season || !Array.isArray(rows)) return empty;
-  const seasonPairs = (pairs || []).filter(
-    (p) => String(p.temp || "").toUpperCase() === season && p.p1 && p.p2 && p.cat && !isAbandonedPair(p)
+  const inSeason = (pairs || []).filter(
+    (p) => String(p.temp || "").toUpperCase() === season && p.p1 && p.p2 && p.cat
   );
+  const seasonPairs = inSeason.filter((p) => !isAbandonedPair(p));
+  const abandonedPairs = inSeason.filter((p) => isAbandonedPair(p));
   const removed = [];
   const renamed = [];
+  const added = [];
   const keep = [];
   const claimed = new Set();
+  const claimedAbandoned = new Set();
   for (const row of rows) {
     if (String(row.temp || "").toUpperCase() !== season) {
       keep.push(row);
@@ -360,6 +368,22 @@ export function syncRankingToSeasonPairs(rows, pairs, temp, matches = []) {
     }
     const matched = bestSeasonPairForRow(row, seasonPairs);
     if (!matched) {
+      const left = bestSeasonPairForRow(row, abandonedPairs);
+      if (left) {
+        const key = pairKey(left);
+        if (claimedAbandoned.has(key)) {
+          removed.push(row);
+          continue;
+        }
+        claimedAbandoned.add(key);
+        const nextName = `${left.p1} / ${left.p2}`;
+        if (String(row.name || "").trim() !== nextName) {
+          renamed.push({ from: row.name, to: nextName, cat: row.cat });
+          row.name = nextName;
+        }
+        keep.push(row);
+        continue;
+      }
       if (rowHasHistory(row, matches, season)) {
         keep.push(row);
         continue;
@@ -367,7 +391,7 @@ export function syncRankingToSeasonPairs(rows, pairs, temp, matches = []) {
       removed.push(row);
       continue;
     }
-    const key = `${matched.cat}|${fold(matched.p1)}|${fold(matched.p2)}`;
+    const key = pairKey(matched);
     // Una inscripción no puede sostener dos filas: la segunda sobra.
     if (claimed.has(key)) {
       removed.push(row);
@@ -385,8 +409,16 @@ export function syncRankingToSeasonPairs(rows, pairs, temp, matches = []) {
     rows.length = 0;
     rows.push(...keep);
   }
-  if (removed.length || renamed.length) recomputePositions(rows);
-  return { removed, renamed };
+  for (const pair of abandonedPairs) {
+    const key = pairKey(pair);
+    if (claimedAbandoned.has(key)) continue;
+    if (findPairIndex(rows, `${pair.p1} / ${pair.p2}`, pair.cat, season) >= 0) continue;
+    const name = `${pair.p1} / ${pair.p2}`;
+    rows.push({ name, cat: pair.cat, pts: 0, pj: 0, dif: 0, pos: 99, temp: season });
+    added.push(name);
+  }
+  if (removed.length || renamed.length || added.length) recomputePositions(rows);
+  return { removed, renamed, added };
 }
 
 function ensurePair(rows, name, cat, temp) {

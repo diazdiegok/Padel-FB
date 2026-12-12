@@ -26,7 +26,7 @@ import {
   findPairIndex,
   movePairCategory,
   pairsMatch,
-  removePairsFromRanking,
+  recomputePositions,
   setPairStats,
   syncRankingToSeasonPairs,
 } from "../lib/scoring.js";
@@ -325,8 +325,13 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     const missing = pairs.filter(
       (p) => findPairIndex(rankRows, `${p.p1} / ${p.p2}`, p.cat, temp) < 0
     );
+    const left = (ctx.pairs || []).filter(
+      (p) => normalizeSeason(p.temp) === temp && isAbandonedPair(p) && p.p1 && p.p2 && p.cat
+    );
     const extra = rankRows.filter(
-      (r) => !pairs.some((p) => p.cat === r.cat && pairsMatch(r.name, `${p.p1} / ${p.p2}`))
+      (r) =>
+        !pairs.some((p) => p.cat === r.cat && pairsMatch(r.name, `${p.p1} / ${p.p2}`)) &&
+        !left.some((p) => p.cat === r.cat && pairsMatch(r.name, `${p.p1} / ${p.p2}`))
     );
     return { missing, extra, temp };
   }
@@ -833,12 +838,17 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     });
     $("pairs-align-rank")?.addEventListener("click", () => {
       const temp = season();
-      const pairs = seasonPairs()
-        .map(({ p }) => p)
-        .filter((p) => p.p1 && p.p2 && p.cat);
+      const pairs = (ctx.pairs || []).filter(
+        (p) => normalizeSeason(p.temp) === temp && p.p1 && p.p2 && p.cat
+      );
       const history = [...(ctx.results || []), ...(ctx.fixture || [])];
-      const { removed: dropped, renamed } = syncRankingToSeasonPairs(ctx.rows || [], pairs, temp, history);
-      const added = addPairsToRanking(ctx.rows || [], pairs);
+      const { removed: dropped, renamed, added: keptAbandoned } = syncRankingToSeasonPairs(
+        ctx.rows || [],
+        pairs,
+        temp,
+        history
+      );
+      const added = [...(keptAbandoned || []), ...addPairsToRanking(ctx.rows || [], pairs.filter((p) => !isAbandonedPair(p)))];
       if (!dropped.length && !added.length && !renamed.length) {
         toast("El ranking ya estaba alineado", "ok");
         renderRankSync();
@@ -1023,34 +1033,30 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
       const pair = ctx.pairs[Number(btn.dataset.pairDel)];
       if (!pair) return;
       const label = `${pair.p1 || "?"} / ${pair.p2 || "?"}`;
-      const rankIdx =
-        pair.p1 && pair.p2 && pair.cat
-          ? findPairIndex(ctx.rows || [], `${pair.p1} / ${pair.p2}`, pair.cat, pair.temp || season())
-          : -1;
-      const rankRow = rankIdx >= 0 ? ctx.rows[rankIdx] : null;
-      const history = [...(ctx.results || []), ...(ctx.fixture || [])];
-      const played = history.some(
-        (m) =>
-          String(m?.result || "").trim() &&
-          String(m?.temp || season()).toUpperCase() === String(pair.temp || season()).toUpperCase() &&
-          (pairsMatch(m.home, label) || pairsMatch(m.away, label))
-      );
-      const hasHistory = played || (rankRow && (Number(rankRow.pts) > 0 || Number(rankRow.pj) > 0));
       const ok = await confirmModal({
         title: "Quitar pareja",
-        body: hasHistory
-          ? `${label} se quita de las inscripciones y queda en Abandonaron. En esta fecha el partido se desarma y el rival queda pendiente. Ellos no salen más en esta fecha ni en las próximas. Ranking, fechas ya jugadas y resultados quedan. Publicá parejas para confirmarlo.`
-          : `${label} se quita de las inscripciones y del ranking, y queda en Abandonaron (aunque no haya jugado). Si tenía partido, el rival queda pendiente. Si estaba en pendientes, sale de ahí. Publicá para confirmarlo.`,
+        body: `${label} se quita de las inscripciones y queda en Abandonaron. Sigue en el ranking, aunque tenga 0 PJ y 0 pts, con la marca Abandonaron. En esta fecha el partido se desarma y el rival queda pendiente. Ranking, fechas ya jugadas y resultados quedan. Publicá parejas para confirmarlo.`,
         confirmLabel: "Quitar",
         danger: true,
       });
       if (!ok) return;
-      // Soft-delete: queda en el archivo para el filtro Abandonaron (con o sin PJ).
+      // Soft-delete: queda en el archivo para el filtro Abandonaron y en el ranking.
       pair.abandoned = true;
       pair.abandonedAt = new Date().toISOString();
       delete ctx.payments[pair.id];
       api.worker("/pairs/payment/delete", { id: pair.id }).catch(() => {});
-      if (!hasHistory && removePairsFromRanking(ctx.rows || [], [pair]).length) {
+      const rankName = pair.p1 && pair.p2 ? `${pair.p1} / ${pair.p2}` : "";
+      if (rankName && pair.cat && findPairIndex(ctx.rows || [], rankName, pair.cat, pair.temp || season()) < 0) {
+        ctx.rows.push({
+          name: rankName,
+          cat: pair.cat,
+          pts: 0,
+          pj: 0,
+          dif: 0,
+          pos: 99,
+          temp: String(pair.temp || season()).toUpperCase(),
+        });
+        recomputePositions(ctx.rows);
         shell.markDirty("ranking");
         onRankingChanged?.();
       }
@@ -1123,11 +1129,14 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
         const renamed = edited.filter((e) => e.type === "rename").map((e) => ({ from: e.from, to: e.to, cat: e.cat }));
         const toRanking = [];
         for (const code of syncTemps) {
-          const seasonActive = next.filter((p) => normalizeSeason(p.temp) === code && !isAbandonedPair(p));
-          const synced = syncRankingToSeasonPairs(rankRows, seasonActive, code, history);
+          const seasonAll = next.filter(
+            (p) => normalizeSeason(p.temp) === code && p.p1 && p.p2 && p.cat
+          );
+          const seasonActive = seasonAll.filter((p) => !isAbandonedPair(p));
+          const synced = syncRankingToSeasonPairs(rankRows, seasonAll, code, history);
           dropped.push(...synced.removed);
           renamed.push(...synced.renamed);
-          toRanking.push(...addPairsToRanking(rankRows, seasonActive));
+          toRanking.push(...(synced.added || []), ...addPairsToRanking(rankRows, seasonActive));
         }
         const rankingChanged = dropped.length > 0 || toRanking.length > 0 || edited.length > 0 || renamed.length > 0;
         const closing = config.open === false;

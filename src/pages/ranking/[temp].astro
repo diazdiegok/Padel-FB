@@ -25,13 +25,15 @@ const rows = ranking.filter((p) => p.cat !== "S Masculina" && p.temp === tempCod
 const seasonPairs = (Array.isArray(pairs) ? pairs : []).filter(
   (p) => p.temp === tempCode && p.p1 && p.p2 && p.cat && !isAbandonedPair(p)
 );
+const abandonedPairs = (Array.isArray(pairs) ? pairs : []).filter(
+  (p) => p.temp === tempCode && p.p1 && p.p2 && p.cat && isAbandonedPair(p)
+);
 /** Solo si hay inscripción de esa temporada: ranking con PJ≥1 y sin pareja anotada. */
-const hasInscription = seasonPairs.length > 0;
+const hasInscription = seasonPairs.length > 0 || abandonedPairs.length > 0;
 const players = rows.map((p) => {
-  const abandoned =
-    hasInscription &&
-    Number(p.pj) > 0 &&
-    !seasonPairs.some((sp) => sp.cat === p.cat && pairsMatch(p.name, `${sp.p1} / ${sp.p2}`));
+  const flagged = abandonedPairs.some((sp) => sp.cat === p.cat && pairsMatch(p.name, `${sp.p1} / ${sp.p2}`));
+  const stillIn = seasonPairs.some((sp) => sp.cat === p.cat && pairsMatch(p.name, `${sp.p1} / ${sp.p2}`));
+  const abandoned = flagged || (hasInscription && Number(p.pj) > 0 && !stillIn);
   return { ...p, abandoned };
 });
 const cats = sortCats(rows.map((p) => p.cat));
