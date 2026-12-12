@@ -8870,7 +8870,7 @@
     "pts": 0,
     "pj": 3,
     "dif": -6,
-    "pos": 18,
+    "pos": 19,
     "temp": "T5"
   },
   {
@@ -8897,7 +8897,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9050,7 +9050,7 @@
     "pts": 0,
     "pj": 4,
     "dif": -8,
-    "pos": 20,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -9167,7 +9167,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9338,7 +9338,7 @@
     "pts": 0,
     "pj": 2,
     "dif": -4,
-    "pos": 29,
+    "pos": 30,
     "temp": "T5"
   },
   {
@@ -9437,7 +9437,7 @@
     "pts": 0,
     "pj": 1,
     "dif": -2,
-    "pos": 28,
+    "pos": 29,
     "temp": "T5"
   },
   {
@@ -9536,7 +9536,7 @@
     "pts": 0,
     "pj": 3,
     "dif": -6,
-    "pos": 19,
+    "pos": 20,
     "temp": "T5"
   },
   {
@@ -9617,7 +9617,7 @@
     "pts": 0,
     "pj": 0,
     "dif": 0,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9654,6 +9654,33 @@
     "pj": 1,
     "dif": 2,
     "pos": 16,
+    "temp": "T5"
+  },
+  {
+    "name": "Lucas Gobatto / Matias Roldan",
+    "cat": "B Masculina",
+    "pts": 0,
+    "pj": 0,
+    "dif": 0,
+    "pos": 28,
+    "temp": "T5"
+  },
+  {
+    "name": "Antonella Croce / Jessie Morley",
+    "cat": "B Femenino",
+    "pts": 0,
+    "pj": 0,
+    "dif": 0,
+    "pos": 4,
+    "temp": "T5"
+  },
+  {
+    "name": "Gobatto Lucas / Rodriguez Larrosa Mateo",
+    "cat": "C Masculina",
+    "pts": 0,
+    "pj": 0,
+    "dif": 0,
+    "pos": 18,
     "temp": "T5"
   }
 ]

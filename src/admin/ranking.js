@@ -2,7 +2,7 @@ import { CATS, HIDDEN_CATS, RANK_COLS, RANK_PATH } from "./constants.js";
 import { cleanRow, downloadCsv } from "./csv.js";
 import { isAbandonedPair } from "../lib/disponibilidad.js";
 import { listSeasons, seasonLabel } from "../lib/liga.js";
-import { fold } from "../lib/scoring.js";
+import { fold, pairsMatch } from "../lib/scoring.js";
 import { $, confirmModal, escAttr, num, setBusy, setMsg, toast } from "./ui.js";
 
 export function createRanking(ctx, api, shell) {
@@ -60,9 +60,18 @@ export function createRanking(ctx, api, shell) {
         const catOpts = [...new Set([...CATS, r.cat].filter(Boolean))]
           .map((c) => `<option ${c === r.cat ? "selected" : ""}>${c}</option>`)
           .join("");
+        const left = (ctx.pairs || []).some(
+          (p) =>
+            isAbandonedPair(p) &&
+            String(p.temp || "").toUpperCase() === String(r.temp || "").toUpperCase() &&
+            p.cat === r.cat &&
+            pairsMatch(r.name, `${p.p1 || ""} / ${p.p2 || ""}`)
+        );
         return `<tr data-i="${i}">
           <td class="col-pos"><input data-k="pos" type="number" inputmode="numeric" value="${r.pos}" /></td>
-          <td><input class="admin-name" data-k="name" value="${escAttr(r.name)}" /></td>
+          <td><input class="admin-name" data-k="name" value="${escAttr(r.name)}" />${
+            left ? `<span class="tag">Abandonaron</span>` : ""
+          }</td>
           <td class="col-cat"><select data-k="cat">${catOpts}</select></td>
           <td class="col-num"><input data-k="pj" type="number" inputmode="numeric" value="${r.pj}" /></td>
           <td class="col-num"><input data-k="dif" type="number" inputmode="numeric" value="${r.dif}" /></td>

@@ -46,6 +46,27 @@ import { pairEdits } from "./pair-fixture-sync.js";
 }
 
 {
+  const rows = [
+    { name: "Sigue / Jugando", cat: "B Femenino", pts: 3, pj: 1, dif: 1, pos: 1, temp: "T5" },
+  ];
+  const pairs = [
+    { p1: "Sigue", p2: "Jugando", cat: "B Femenino", temp: "T5" },
+    { p1: "Milagros Luna", p2: "Gisela Corona", cat: "B Femenino", temp: "T5", abandoned: true },
+    { p1: "Otra", p2: "Baja", cat: "B Femenino", temp: "T5", abandoned: true, abandonedAt: "2026-12-12T00:00:00.000Z" },
+  ];
+  rows.push({ name: "Otra / Baja", cat: "B Femenino", pts: 0, pj: 0, dif: 0, pos: 2, temp: "T5" });
+  const { removed, added } = syncRankingToSeasonPairs(rows, pairs, "T5");
+  assert.equal(removed.length, 0);
+  assert.deepEqual(added, ["Milagros Luna / Gisela Corona"]);
+  assert.equal(rows.filter((r) => r.temp === "T5").length, 3);
+  const luna = rows.find((r) => r.name === "Milagros Luna / Gisela Corona");
+  assert.equal(luna.pts, 0);
+  assert.equal(luna.pj, 0);
+  assert.ok(rows.some((r) => r.name === "Otra / Baja" && r.pj === 0));
+  console.log("ok: abandonaron queda en el ranking con 0 PJ");
+}
+
+{
   const rows = [{ name: "Milagros Solaro / Ana Paula Croce", cat: "C Femenino", pts: 0, pj: 0, dif: 0, pos: 1, temp: "T5" }];
   const pairs = [{ p1: "Marien Robledo", p2: "Valeria Joubert", cat: "C Femenino", temp: "T5" }];
   const matches = [
