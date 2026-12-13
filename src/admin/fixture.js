@@ -355,6 +355,13 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     return days;
   }
 
+  /** Fecha en la que se juega ahora. Un recupero usa recoveredIn, no la deuda vieja. */
+  function hoursWeek(match) {
+    const recovered = String(match?.recoveredIn || "").trim();
+    if (recovered) return recovered;
+    return String(match?.week || filterWeek || "").trim();
+  }
+
   function takenCourts(exclude) {
     return (ctx.fixture || []).filter((other) => {
       if (other === exclude) return false;
@@ -369,8 +376,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     return driveCourtOptions(
       {
         ...match,
-        homeDays: match.homeDays || daysOfPair(match.home, match.cat, match.week),
-        awayDays: match.awayDays || daysOfPair(match.away, match.cat, match.week),
+        homeDays: daysOfPair(match.home, match.cat, hoursWeek(match)) || match.homeDays,
+        awayDays: daysOfPair(match.away, match.cat, hoursWeek(match)) || match.awayDays,
       },
       loadedSlots,
       taken
@@ -391,29 +398,30 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
 
   /**
    * Turnos libres del Drive anclados a la pendiente.
-   * Ambas parejas tienen que entrar enteras en el turno (nunca fuera de inscripción).
+   * Ambas parejas tienen que entrar en el horario de esta fecha
+   * (el del modificador, si lo cambiaron; si no, el de inscripción).
    */
   function coverCourtChoices(match, coverLabel) {
     const cover = String(coverLabel || "").trim();
     if (!cover) {
       return { opts: [], nearOpts: [], estimateOpts: [], homeDays: null, coverDays: null, bothPending: false, shareWindow: false };
     }
-    // Inscripciones primero (no reusar days viejos del partido).
-    const homeDays = daysOfPair(match.home, match.cat, match.week) || match.homeDays || match.days;
-    const coverDays = daysOfPair(cover, match.cat, match.week) || undefined;
+    const week = hoursWeek(match);
+    const homeDays = daysOfPair(match.home, match.cat, week) || match.homeDays || match.days;
+    const coverDays = daysOfPair(cover, match.cat, week) || undefined;
     const bothPending = coverIsAlsoPending(cover, match);
     const shareWindow = !!(homeDays && coverDays && pairsSharePlayableWindow(homeDays, coverDays));
     if (!homeDays) {
       return { opts: [], nearOpts: [], estimateOpts: [], homeDays: null, coverDays: coverDays || null, bothPending, shareWindow };
     }
-    // Sin disponibilidad de quien cubre no ofrecemos turnos: evitar fixturear fuera de inscripción.
+    // Sin disponibilidad de quien cubre no ofrecemos turnos: evitar fixturear fuera del horario de esta fecha.
     if (!coverDays) {
       return { opts: [], nearOpts: [], estimateOpts: [], homeDays, coverDays: null, bothPending, shareWindow: false };
     }
     const taken = takenCourts(match);
     const opts = driveCourtOptions(
       {
-        week: match.week,
+        week,
         temp: match.temp,
         cat: match.cat,
         home: match.home,
@@ -675,7 +683,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         const group = rows.filter(({ m }) => (m.cat || "Sin categoría") === cat);
         const cards = group
             .map(({ m, i, label }) => {
-              const pendingDays = daysOfPair(m.home, m.cat, m.week) || m.homeDays || m.days;
+              const pendingDays = daysOfPair(m.home, m.cat, hoursWeek(m)) || m.homeDays || m.days;
               const daysTxt = availHint(pendingDays);
               const from = m.recoverFrom || m.week || "";
               const phones = phonesOfPending(m);
@@ -706,7 +714,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       .filter(Boolean);
     const phones = phonesOfPairLabel(home, cat);
     const wa = waIconsHtml(phones, { p1: phones.p1, p2: phones.p2 });
-    const daysTxt = availHint(daysOfPair(home, cat, rows[0]?.m?.week) || rows[0]?.m?.days);
+    const daysTxt = availHint(daysOfPair(home, cat, hoursWeek(rows[0]?.m)) || rows[0]?.m?.days);
     return `<article class="fx-pending-card">
       <strong class="fx-wa-head"><span>${escAttr(label)}</span>${wa}</strong>
       <p class="admin-help" style="margin:4px 0 0">Le faltan ${count} partidos: ${escAttr(dates.join(" y "))}. Cada uno cuenta en su fecha, no suma otro en esta.</p>
@@ -1092,9 +1100,13 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
                   const awayPh = phonesOfPairLabel(m.away, m.cat);
                   const homeWa = waIconsHtml(homePh, { p1: homePh.p1, p2: homePh.p2 });
                   const awayWa = waIconsHtml(awayPh, { p1: awayPh.p1, p2: awayPh.p2 });
+                  const homePuede = availHint(daysOfPair(m.home, m.cat, hoursWeek(m)));
+                  const awayPuede = availHint(daysOfPair(m.away, m.cat, hoursWeek(m)));
                   return `<article class="fx-pending-card" data-i="${i}">
                     <strong class="fx-wa-head"><span>${escAttr(m.home)}</span>${homeWa}<span class="fx-wa-vs">vs</span><span>${escAttr(m.away)}</span>${awayWa}</strong>
                     <p class="admin-help" style="margin:4px 0 0">${weeks.length ? `Ya jugaron en ${escAttr(weeks.join(", "))}. ` : ""}${escAttr(when)}</p>
+                    ${homePuede ? `<p class="admin-help" style="margin:4px 0 0">${escAttr(m.home)} puede: ${escAttr(homePuede)}</p>` : ""}
+                    ${awayPuede ? `<p class="admin-help" style="margin:4px 0 0">${escAttr(m.away)} puede: ${escAttr(awayPuede)}</p>` : ""}
                     <div class="fx-pending-actions">
                       ${coverSlotSelect(i, m, m.away)}
                       <button class="btn btn-lime" type="button" data-fx-dup-ok="${i}">Autorizar</button>
@@ -1409,8 +1421,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       // Mismo desplegable que «Cubrir con»: exactos, cercanos, estimables y cancha vacía.
       slotSel = coverSlotSelect(-1, m, m.away, { attr: 'data-fx-new="slot"', selected: d.slot, step: "4. " });
       canAdd = !!d.slot && !!newSlotOption(d.slot);
-      const homeDays = daysOfPair(m.home, m.cat, m.week);
-      const awayDays = daysOfPair(m.away, m.cat, m.week);
+      const homeDays = daysOfPair(m.home, m.cat, hoursWeek(m));
+      const awayDays = daysOfPair(m.away, m.cat, hoursWeek(m));
       if (homeDays && awayDays) hint = `Disponibilidad: ${availHint(homeDays)} — ${availHint(awayDays)}`;
       const weeks = facedBefore(m);
       if (weeks.length) hint = `Ya se enfrentaron en ${weeks.join(", ")}: va a quedar en Duplicados.${hint ? ` ${hint}` : ""}`;
@@ -1759,7 +1771,16 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     }
   }
 
+  let schedulePull = null;
+
   function render() {
+    if (ctx.scheduleChanges == null && typeof ctx.loadSchedule === "function" && !schedulePull) {
+      schedulePull = Promise.resolve(ctx.loadSchedule()).finally(() => {
+        if (ctx.scheduleChanges == null) ctx.scheduleChanges = {};
+        schedulePull = null;
+        render();
+      });
+    }
     purgeBlankRows();
     updateSummary();
     renderVenues();
@@ -2583,6 +2604,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
 
     async function pendingRowsForWeek() {
       await ensureContactsLoaded();
+      await ctx.loadSchedule?.();
       // Pendientes de la fecha (sin rival). W.O. / Recuperan (recoverFrom) van a otra hoja.
       const list = (ctx.fixture || []).filter(
         (m) =>
@@ -2595,18 +2617,19 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       );
       return pendingDriveRows(
         list,
-        (m) => availHint(daysOfPair(m.home, m.cat, m.week) || m.homeDays || m.days),
+        (m) => availHint(daysOfPair(m.home, m.cat, hoursWeek(m)) || m.homeDays || m.days),
         phonesOfPending
       );
     }
 
     async function recoverRowsForWeek() {
       await ensureContactsLoaded();
+      await ctx.loadSchedule?.();
       syncRecoveries();
       const list = recoverRows().map(({ m }) => m);
       return recoverDriveRows(
         list,
-        (m) => availHint(daysOfPair(m.home, m.cat, m.week) || m.homeDays || m.days),
+        (m) => availHint(daysOfPair(m.home, m.cat, hoursWeek(m)) || m.homeDays || m.days),
         phonesOfPending
       );
     }
