@@ -1057,29 +1057,6 @@
   },
   {
     "pending": true,
-    "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
-    "avail": "Lunes 15:30 - 21:00 · Miércoles 15:30 - 21:00 · Jueves 15:30 - 21:00 · Viernes 15:30 - 21:00",
-    "days": {
-      "Lunes": "15:30 - 21:00",
-      "Miércoles": "15:30 - 21:00",
-      "Jueves": "15:30 - 21:00",
-      "Viernes": "15:30 - 21:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Pamela Velazques / Santino Sayes",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 19:00 - 21:30 · Miércoles 18:30 - 21:30 · Jueves 19:00 - 21:30 · Viernes 18:00 - 20:00 · Sábado 16:00 - 18:00",
     "days": {
@@ -1368,27 +1345,6 @@
     "venue": "",
     "court": "",
     "home": "Pamela Velazques / Santino Sayes",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Pareja inscripta: todavía no tiene rival en esta fecha.",
-    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
-    "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Emiliano Politi / Matias Romeou",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
