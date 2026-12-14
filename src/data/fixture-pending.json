@@ -92,27 +92,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 19:00 - 21:30 · Viernes 19:30 - 21:30",
-    "days": {
-      "Lunes": "19:00 - 21:30",
-      "Viernes": "19:30 - 21:30"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Bruno Baarts / Thomas Pereira",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Jueves 18:00 - 20:00 · Viernes 20:00 - 22:30 · Sábado 09:00 - 13:00",
     "days": {
       "Jueves": "18:00 - 20:00",
@@ -1248,18 +1227,14 @@
       "Lunes": "15:30 - 18:00",
       "Jueves": "20:00 - 23:00"
     },
-    "homeDays": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
-    },
     "week": "Fecha 5",
-    "day": "Lunes",
+    "day": "",
     "date": "",
     "temp": "T5",
     "cat": "A Masculina",
-    "time": "15:30 - 17:00",
-    "venue": "Americas Padel",
-    "court": "Cancha 1",
+    "time": "",
+    "venue": "",
+    "court": "",
     "home": "Pamela Velazques / Santino Sayes",
     "away": "Pendiente / Pendiente",
     "result": "",
@@ -1276,21 +1251,14 @@
       "Viernes": "15:00 - 19:00",
       "Sábado": "09:00 - 12:00"
     },
-    "homeDays": {
-      "Lunes": "15:00 - 18:00",
-      "Martes": "09:00 - 18:00",
-      "Jueves": "09:00 - 17:00",
-      "Viernes": "15:00 - 19:00",
-      "Sábado": "09:00 - 12:00"
-    },
     "week": "Fecha 5",
-    "day": "Jueves",
+    "day": "",
     "date": "",
     "temp": "T5",
     "cat": "B Femenino",
-    "time": "14:00 - 15:30",
-    "venue": "Americas Padel",
-    "court": "Cancha 1",
+    "time": "",
+    "venue": "",
+    "court": "",
     "home": "Valentina Laikan / Bernardita Cuello",
     "away": "Pendiente / Pendiente",
     "result": "",
@@ -1351,11 +1319,6 @@
       "Miércoles": "20:00 - 21:30",
       "Viernes": "20:00 - 21:30"
     },
-    "homeDays": {
-      "Lunes": "20:00 - 21:30",
-      "Miércoles": "20:00 - 21:30",
-      "Viernes": "20:00 - 21:30"
-    },
     "week": "Fecha 5",
     "day": "",
     "date": "",
@@ -1372,16 +1335,10 @@
   {
     "pending": true,
     "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Martes 19:30 - 21:00 · Jueves 18:30 - 20:00 · Viernes 19:30 - 21:00",
+    "avail": "Lunes 19:00 - 22:00 · Viernes 19:00 - 22:00",
     "days": {
-      "Martes": "19:30 - 21:00",
-      "Jueves": "18:30 - 20:00",
-      "Viernes": "19:30 - 21:00"
-    },
-    "homeDays": {
-      "Martes": "19:30 - 21:00",
-      "Jueves": "18:30 - 20:00",
-      "Viernes": "19:30 - 21:00"
+      "Lunes": "19:00 - 22:00",
+      "Viernes": "19:00 - 22:00"
     },
     "week": "Fecha 5",
     "day": "",
@@ -1399,6 +1356,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 4. Recupera esa fecha.",
+    "avail": "Lunes 20:00 - 23:00 · Martes 20:00 - 22:00 · Viernes 20:00 - 00:00",
     "days": {
       "Lunes": "20:00 - 23:00",
       "Martes": "20:00 - 22:00",
@@ -1428,8 +1386,6 @@
       "Viernes": "16:00 - 21:00",
       "Sábado": "15:00 - 20:00"
     },
-    "woKey": "T5|jeronimo acuna lucio acuna|Fecha 2|wo",
-    "woWinner": "Diego Ramirez / Martin Rondan",
     "recoverFrom": "Fecha 2",
     "week": "Fecha 2",
     "day": "",
@@ -1442,7 +1398,8 @@
     "home": "Jeronimo Acuña / Lucio Acuña",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 5"
   },
   {
     "pending": true,
@@ -1456,8 +1413,6 @@
       "Viernes": "18:00 - 00:00",
       "Sábado": "18:00 - 00:00"
     },
-    "woKey": "T5|soraya campostrini labour catalina otamendi|Fecha 2|wo",
-    "woWinner": "Milagros Solaro / Ana Paula Croce",
     "recoverFrom": "Fecha 2",
     "week": "Fecha 2",
     "day": "",
@@ -1482,8 +1437,6 @@
       "Viernes": "18:30 - 23:00",
       "Sábado": "09:30 - 20:00"
     },
-    "woKey": "T5|florencia gabriela esquivel natalia ivana frickel|Fecha 2|wo",
-    "woWinner": "Lucia Rausch / Luciana Marconi",
     "recoverFrom": "Fecha 2",
     "week": "Fecha 2",
     "day": "",
@@ -1496,31 +1449,8 @@
     "home": "Florencia Gabriela Esquivel / Natalia Ivana Frickel",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No se presentó (W.O.).",
-    "avail": "Lunes 19:00 - 21:30 · Viernes 19:30 - 21:30",
-    "days": {
-      "Lunes": "19:00 - 21:30",
-      "Viernes": "19:30 - 21:30"
-    },
-    "woKey": "T5|bruno baarts thomas pereira|Fecha 3|wo",
-    "woWinner": "Miguel Darío Screpis / Facundo Roberto Capatto",
-    "recoverFrom": "Fecha 3",
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Bruno Baarts / Thomas Pereira",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 5"
   },
   {
     "pending": true,
@@ -1532,8 +1462,6 @@
       "Jueves": "18:00 - 23:00",
       "Viernes": "18:00 - 23:00"
     },
-    "woKey": "T5|morena jaureguiberry mariela jaureguiberry|Fecha 3|wo",
-    "woWinner": "Rocio Feltes / Sofia Kamlopky",
     "recoverFrom": "Fecha 3",
     "week": "Fecha 3",
     "day": "",
@@ -1546,7 +1474,8 @@
     "home": "Morena Jaureguiberry / Mariela Jaureguiberry",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 5"
   },
   {
     "pending": true,
@@ -1559,8 +1488,6 @@
       "Jueves": "19:30 - 22:30",
       "Viernes": "19:30 - 22:30"
     },
-    "woKey": "T5|ramiro romero angelica alcaraz|Fecha 3|wo",
-    "woWinner": "Valentino Sánchez / Thiago Rivera",
     "recoverFrom": "Fecha 3",
     "week": "Fecha 3",
     "day": "",
@@ -1573,7 +1500,8 @@
     "home": "Ramiro Romero / Angelica Alcaraz",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 5"
   },
   {
     "pending": true,
@@ -1585,8 +1513,6 @@
       "Miércoles": "20:30 - 00:00",
       "Jueves": "20:30 - 00:00"
     },
-    "woKey": "T5|milton reatto joaquin lucero|Fecha 4|wo",
-    "woWinner": "Ramiro Romero / Angelica Alcaraz",
     "recoverFrom": "Fecha 4",
     "week": "Fecha 4",
     "day": "",
@@ -1599,7 +1525,8 @@
     "home": "Milton Reatto / Joaquín Lucero",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 5"
   },
   {
     "pending": true,
@@ -1612,8 +1539,6 @@
       "Viernes": "17:00 - 22:00",
       "Sábado": "15:00 - 20:00"
     },
-    "woKey": "T5|matias minigutti omar izza|Fecha 4|wo",
-    "woWinner": "Martin Mendez / Diego Godoy",
     "recoverFrom": "Fecha 4",
     "week": "Fecha 4",
     "day": "",
@@ -1626,7 +1551,8 @@
     "home": "Matias Minigutti / Omar Izza",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 5"
   },
   {
     "pending": true,
@@ -1636,8 +1562,6 @@
       "Lunes": "15:30 - 18:00",
       "Jueves": "20:00 - 23:00"
     },
-    "woKey": "T5|pamela velazques santino sayes|Fecha 4|wo",
-    "woWinner": "Imanol Agnoli / Hernan Masine",
     "recoverFrom": "Fecha 4",
     "week": "Fecha 4",
     "day": "",
@@ -1650,25 +1574,7 @@
     "home": "Pamela Velazques / Santino Sayes",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No se presentó (W.O.).",
-    "woKey": "T5|milagros luna gisela corona|Fecha 4|wo",
-    "woWinner": "Valentina Gabirondo / Delfina Balla",
-    "recoverFrom": "Fecha 4",
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Milagros Luna / Gisela Corona",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "recoveredIn": "Fecha 5"
   }
 ]

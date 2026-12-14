@@ -911,7 +911,9 @@
       "Lunes": "19:00 - 21:30",
       "Viernes": "19:30 - 21:30"
     },
-    "note": ""
+    "note": "",
+    "abandoned": true,
+    "abandonedAt": "2026-12-14T10:48:05.086Z"
   },
   {
     "id": "pmwfpgck3ff90",
