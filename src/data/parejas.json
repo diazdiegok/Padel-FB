@@ -1194,8 +1194,10 @@
     "p1": "Pamela Velazques",
     "p2": "Santino Sayes",
     "days": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
+      "Lunes": "15:30 - 21:00",
+      "Miércoles": "15:30 - 21:00",
+      "Jueves": "15:30 - 21:00",
+      "Viernes": "15:30 - 21:00"
     },
     "note": "",
     "source": "admin"

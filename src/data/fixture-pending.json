@@ -309,10 +309,12 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 15:30 - 18:00 · Jueves 20:00 - 23:00",
+    "avail": "Lunes 15:30 - 21:00 · Miércoles 15:30 - 21:00 · Jueves 15:30 - 21:00 · Viernes 15:30 - 21:00",
     "days": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
+      "Lunes": "15:30 - 21:00",
+      "Miércoles": "15:30 - 21:00",
+      "Jueves": "15:30 - 21:00",
+      "Viernes": "15:30 - 21:00"
     },
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 5",
@@ -1056,10 +1058,12 @@
   {
     "pending": true,
     "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
-    "avail": "Lunes 15:30 - 18:00 · Jueves 20:00 - 23:00",
+    "avail": "Lunes 15:30 - 21:00 · Miércoles 15:30 - 21:00 · Jueves 15:30 - 21:00 · Viernes 15:30 - 21:00",
     "days": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
+      "Lunes": "15:30 - 21:00",
+      "Miércoles": "15:30 - 21:00",
+      "Jueves": "15:30 - 21:00",
+      "Viernes": "15:30 - 21:00"
     },
     "week": "Fecha 5",
     "day": "",
@@ -1346,10 +1350,12 @@
   {
     "pending": true,
     "reason": "No se presentó (W.O.).",
-    "avail": "Lunes 15:30 - 18:00 · Jueves 20:00 - 23:00",
+    "avail": "Lunes 15:30 - 21:00 · Miércoles 15:30 - 21:00 · Jueves 15:30 - 21:00 · Viernes 15:30 - 21:00",
     "days": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
+      "Lunes": "15:30 - 21:00",
+      "Miércoles": "15:30 - 21:00",
+      "Jueves": "15:30 - 21:00",
+      "Viernes": "15:30 - 21:00"
     },
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 5",
@@ -1389,6 +1395,12 @@
   },
   {
     "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
+    "days": {
+      "Lunes": "18:00 - 00:00",
+      "Miércoles": "18:00 - 00:00"
+    },
     "recoverFrom": "Fecha 1",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 1",
@@ -1402,15 +1414,16 @@
     "home": "Emiliano Politi / Matias Romeou",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
-    "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
-    }
+    "appliedResult": ""
   },
   {
     "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
+    "days": {
+      "Lunes": "18:00 - 00:00",
+      "Miércoles": "18:00 - 00:00"
+    },
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
@@ -1424,15 +1437,16 @@
     "home": "Emiliano Politi / Matias Romeou",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
-    "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
-    }
+    "appliedResult": ""
   },
   {
     "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
+    "days": {
+      "Lunes": "18:00 - 00:00",
+      "Miércoles": "18:00 - 00:00"
+    },
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
@@ -1446,15 +1460,16 @@
     "home": "Emiliano Politi / Matias Romeou",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "reason": "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
-    "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
-    }
+    "appliedResult": ""
   },
   {
     "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 4. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
+    "days": {
+      "Lunes": "18:00 - 00:00",
+      "Miércoles": "18:00 - 00:00"
+    },
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
@@ -1468,11 +1483,6 @@
     "home": "Emiliano Politi / Matias Romeou",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "reason": "Tiene 0 partidos en Fecha 4. Recupera esa fecha.",
-    "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
-    }
+    "appliedResult": ""
   }
 ]
