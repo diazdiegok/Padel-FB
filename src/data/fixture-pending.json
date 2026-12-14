@@ -1352,10 +1352,12 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
-    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
+    "avail": "Lunes 18:00 - 23:00 · Martes 21:30 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 21:30 - 23:00",
     "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
     },
     "recoverFrom": "Fecha 1",
     "recoveredIn": "Fecha 5",
@@ -1375,10 +1377,12 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
-    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
+    "avail": "Lunes 18:00 - 23:00 · Martes 21:30 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 21:30 - 23:00",
     "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
     },
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 5",
@@ -1398,10 +1402,12 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
-    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
+    "avail": "Lunes 18:00 - 23:00 · Martes 21:30 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 21:30 - 23:00",
     "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
     },
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 5",
@@ -1421,10 +1427,12 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 4. Recupera esa fecha.",
-    "avail": "Lunes 18:00 - 00:00 · Miércoles 18:00 - 00:00",
+    "avail": "Lunes 18:00 - 23:00 · Martes 21:30 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 21:30 - 23:00",
     "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
     },
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 5",

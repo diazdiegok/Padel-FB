@@ -1510,8 +1510,10 @@
     "p1": "Emiliano Politi",
     "p2": "Matias Romeou",
     "days": {
-      "Lunes": "18:00 - 00:00",
-      "Miércoles": "18:00 - 00:00"
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
     },
     "note": "",
     "source": "admin"
