@@ -636,7 +636,9 @@
       "Viernes": "15:00 - 19:00",
       "Sábado": "09:00 - 12:00"
     },
-    "note": ""
+    "note": "",
+    "abandoned": true,
+    "abandonedAt": "2026-12-14T11:38:44.453Z"
   },
   {
     "id": "pmw8h06vr6f0e",

@@ -714,32 +714,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 15:00 - 18:00 · Martes 09:00 - 18:00 · Jueves 09:00 - 17:00 · Viernes 15:00 - 19:00 · Sábado 09:00 - 12:00",
-    "days": {
-      "Lunes": "15:00 - 18:00",
-      "Martes": "09:00 - 18:00",
-      "Jueves": "09:00 - 17:00",
-      "Viernes": "15:00 - 19:00",
-      "Sábado": "09:00 - 12:00"
-    },
-    "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 5",
-    "week": "Fecha 1",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Valentina Laikan / Bernardita Cuello",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 19:00 - 21:30 · Miércoles 18:30 - 21:30 · Jueves 19:00 - 21:30 · Viernes 18:00 - 20:00 · Sábado 16:00 - 18:00",
     "days": {
       "Martes": "19:00 - 21:30",
@@ -1088,32 +1062,6 @@
   },
   {
     "pending": true,
-    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 15:00 - 18:00 · Martes 09:00 - 18:00 · Jueves 09:00 - 17:00 · Viernes 15:00 - 19:00 · Sábado 09:00 - 12:00",
-    "days": {
-      "Lunes": "15:00 - 18:00",
-      "Martes": "09:00 - 18:00",
-      "Jueves": "09:00 - 17:00",
-      "Viernes": "15:00 - 19:00",
-      "Sábado": "09:00 - 12:00"
-    },
-    "recoverFrom": "Fecha 4",
-    "recoveredIn": "Fecha 5",
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Valentina Laikan / Bernardita Cuello",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
     "avail": "Lunes 18:00 - 22:00 · Martes 17:00 - 22:00 · Jueves 17:00 - 22:00 · Viernes 18:00 - 22:00 · Sábado 09:00 - 17:00",
     "days": {
@@ -1242,30 +1190,6 @@
   },
   {
     "pending": true,
-    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 15:00 - 18:00 · Martes 09:00 - 18:00 · Jueves 09:00 - 17:00 · Viernes 15:00 - 19:00 · Sábado 09:00 - 12:00",
-    "days": {
-      "Lunes": "15:00 - 18:00",
-      "Martes": "09:00 - 18:00",
-      "Jueves": "09:00 - 17:00",
-      "Viernes": "15:00 - 19:00",
-      "Sábado": "09:00 - 12:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Valentina Laikan / Bernardita Cuello",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 19:00 - 21:30 · Miércoles 18:30 - 21:30 · Jueves 19:00 - 21:30 · Viernes 18:00 - 20:00 · Sábado 16:00 - 18:00",
     "days": {
@@ -1387,6 +1311,7 @@
       "Sábado": "15:00 - 20:00"
     },
     "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -1398,8 +1323,7 @@
     "home": "Jeronimo Acuña / Lucio Acuña",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 5"
+    "appliedResult": ""
   },
   {
     "pending": true,
@@ -1438,6 +1362,7 @@
       "Sábado": "09:30 - 20:00"
     },
     "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
     "day": "",
     "date": "",
@@ -1449,8 +1374,7 @@
     "home": "Florencia Gabriela Esquivel / Natalia Ivana Frickel",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 5"
+    "appliedResult": ""
   },
   {
     "pending": true,
@@ -1463,6 +1387,7 @@
       "Viernes": "18:00 - 23:00"
     },
     "recoverFrom": "Fecha 3",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -1474,8 +1399,7 @@
     "home": "Morena Jaureguiberry / Mariela Jaureguiberry",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 5"
+    "appliedResult": ""
   },
   {
     "pending": true,
@@ -1489,6 +1413,7 @@
       "Viernes": "19:30 - 22:30"
     },
     "recoverFrom": "Fecha 3",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
     "day": "",
     "date": "",
@@ -1500,8 +1425,7 @@
     "home": "Ramiro Romero / Angelica Alcaraz",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 5"
+    "appliedResult": ""
   },
   {
     "pending": true,
@@ -1514,6 +1438,7 @@
       "Jueves": "20:30 - 00:00"
     },
     "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1525,8 +1450,7 @@
     "home": "Milton Reatto / Joaquín Lucero",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 5"
+    "appliedResult": ""
   },
   {
     "pending": true,
@@ -1540,6 +1464,7 @@
       "Sábado": "15:00 - 20:00"
     },
     "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1551,8 +1476,7 @@
     "home": "Matias Minigutti / Omar Izza",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 5"
+    "appliedResult": ""
   },
   {
     "pending": true,
@@ -1563,6 +1487,7 @@
       "Jueves": "20:00 - 23:00"
     },
     "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
     "day": "",
     "date": "",
@@ -1574,7 +1499,6 @@
     "home": "Pamela Velazques / Santino Sayes",
     "away": "Pendiente / Pendiente",
     "result": "",
-    "appliedResult": "",
-    "recoveredIn": "Fecha 5"
+    "appliedResult": ""
   }
 ]
