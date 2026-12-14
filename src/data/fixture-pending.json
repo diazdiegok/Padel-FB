@@ -47,27 +47,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Miércoles 15:00 - 23:00 · Viernes 15:00 - 23:00",
-    "days": {
-      "Miércoles": "15:00 - 23:00",
-      "Viernes": "15:00 - 23:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Raquel Habitzreuter / Valeria Basa",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 08:00 - 21:00 · Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
     "days": {
       "Martes": "08:00 - 21:00",
@@ -129,31 +108,6 @@
     "venue": "",
     "court": "",
     "home": "Lucia Rausch / Luciana Marconi",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 18:00 - 00:00 · Martes 18:00 - 00:00 · Miércoles 18:30 - 00:00 · Jueves 18:00 - 00:00 · Viernes 18:00 - 00:00 · Sábado 18:00 - 00:00",
-    "days": {
-      "Lunes": "18:00 - 00:00",
-      "Martes": "18:00 - 00:00",
-      "Miércoles": "18:30 - 00:00",
-      "Jueves": "18:00 - 00:00",
-      "Viernes": "18:00 - 00:00",
-      "Sábado": "18:00 - 00:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Soraya Campostrini Labour / Catalina Otamendi",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
