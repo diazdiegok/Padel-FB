@@ -2,6 +2,28 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Martes 17:00 - 22:00 · Jueves 17:00 - 22:00 · Viernes 17:00 - 22:00",
+    "days": {
+      "Martes": "17:00 - 22:00",
+      "Jueves": "17:00 - 22:00",
+      "Viernes": "17:00 - 22:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Daiana Bastidas / Jesica Michelin",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 18:00 - 23:00 · Miércoles 18:00 - 23:00 · Jueves 18:00 - 23:00 · Viernes 18:00 - 23:00",
     "days": {
       "Lunes": "18:00 - 23:00",
@@ -1252,27 +1274,6 @@
     "venue": "",
     "court": "",
     "home": "Miguel Darío Screpis / Facundo Roberto Capatto",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 19:00 - 22:00 · Viernes 19:00 - 22:00",
-    "days": {
-      "Lunes": "19:00 - 22:00",
-      "Viernes": "19:00 - 22:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Stefania Benedetich / Florencia Benedetich",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""

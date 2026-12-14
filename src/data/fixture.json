@@ -2740,10 +2740,11 @@
     "time": "19:00 - 20:30",
     "venue": "Open Padel",
     "court": "Cancha 1",
-    "home": "Daiana Bastidas / Jesica Michelin",
-    "away": "Yanina Pecker / Sandra Ripari",
+    "home": "Yanina Pecker / Sandra Ripari",
+    "away": "Stefania Benedetich / Florencia Benedetich",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 5",
