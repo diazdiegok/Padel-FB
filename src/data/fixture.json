@@ -2766,13 +2766,14 @@
     "date": "",
     "temp": "T5",
     "cat": "B Masculina",
-    "time": "20:00 - 21:30",
-    "venue": "Open Padel",
-    "court": "Cancha 2",
+    "time": "21:00 - 22:30",
+    "venue": "La manzana Padel",
+    "court": "Cancha 1",
     "home": "Valentino Sánchez / Thiago Rivera",
     "away": "Alberto Javier Martínez / José María Starck",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 5",
