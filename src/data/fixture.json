@@ -3013,5 +3013,20 @@
     "away": "Soraya Campostrini Labour / Catalina Otamendi",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "week": "Fecha 5",
+    "day": "Jueves",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "17:30 - 19:00",
+    "venue": "Open Padel",
+    "court": "Cancha 1",
+    "home": "Manuela Vinuales / Delfina Vinuales",
+    "away": "Lucia Rausch / Luciana Marconi",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]
