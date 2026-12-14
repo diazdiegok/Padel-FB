@@ -8789,7 +8789,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -8798,7 +8798,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 18,
+    "pos": 19,
     "temp": "T5"
   },
   {
@@ -8816,7 +8816,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 4,
-    "pos": 3,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -8834,7 +8834,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 3,
-    "pos": 5,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -8843,7 +8843,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 19,
+    "pos": 20,
     "temp": "T5"
   },
   {
@@ -8852,7 +8852,7 @@
     "pts": 3,
     "pj": 4,
     "dif": -4,
-    "pos": 25,
+    "pos": 26,
     "temp": "T5"
   },
   {
@@ -8915,7 +8915,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -8933,7 +8933,7 @@
     "pts": 3,
     "pj": 4,
     "dif": -4,
-    "pos": 23,
+    "pos": 24,
     "temp": "T5"
   },
   {
@@ -8951,7 +8951,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -8969,7 +8969,7 @@
     "pts": 3,
     "pj": 4,
     "dif": -4,
-    "pos": 24,
+    "pos": 25,
     "temp": "T5"
   },
   {
@@ -8993,10 +8993,10 @@
   {
     "name": "Juan Leban / German Truffer",
     "cat": "B Masculina",
-    "pts": 1,
-    "pj": 2,
-    "dif": -3,
-    "pos": 26,
+    "pts": 4,
+    "pj": 3,
+    "dif": -1,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9005,7 +9005,7 @@
     "pts": 3,
     "pj": 2,
     "dif": -1,
-    "pos": 21,
+    "pos": 22,
     "temp": "T5"
   },
   {
@@ -9014,7 +9014,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 2,
-    "pos": 6,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9023,16 +9023,16 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
     "name": "Rocio Feltes / Sofia Kamlopky",
     "cat": "C Femenino",
-    "pts": 6,
-    "pj": 3,
-    "dif": 2,
-    "pos": 10,
+    "pts": 9,
+    "pj": 4,
+    "dif": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9041,7 +9041,7 @@
     "pts": 3,
     "pj": 2,
     "dif": -1,
-    "pos": 21,
+    "pos": 22,
     "temp": "T5"
   },
   {
@@ -9068,7 +9068,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 0,
-    "pos": 14,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9077,7 +9077,7 @@
     "pts": 4,
     "pj": 4,
     "dif": -4,
-    "pos": 19,
+    "pos": 20,
     "temp": "T5"
   },
   {
@@ -9104,7 +9104,7 @@
     "pts": 3,
     "pj": 3,
     "dif": -2,
-    "pos": 22,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9120,9 +9120,9 @@
     "name": "María Laura Borsotti / Celia Senger",
     "cat": "B Masculina",
     "pts": 6,
-    "pj": 3,
-    "dif": 2,
-    "pos": 10,
+    "pj": 4,
+    "dif": 0,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9140,15 +9140,15 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
     "name": "Laura Martínez / Dalila Sosa",
     "cat": "C Femenino",
     "pts": 0,
-    "pj": 3,
-    "dif": -6,
+    "pj": 4,
+    "dif": -8,
     "pos": 29,
     "temp": "T5"
   },
@@ -9158,7 +9158,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 20,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -9185,25 +9185,25 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 20,
+    "pos": 21,
     "temp": "T5"
   },
   {
     "name": "Claudio Roldán / Joaquin Roldán",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 3,
-    "dif": 2,
+    "pts": 7,
+    "pj": 4,
+    "dif": 1,
     "pos": 9,
     "temp": "T5"
   },
   {
     "name": "Marien Robledo / Valeria Joubert",
     "cat": "C Femenino",
-    "pts": 1,
-    "pj": 2,
-    "dif": -3,
-    "pos": 23,
+    "pts": 4,
+    "pj": 3,
+    "dif": -1,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -9236,10 +9236,10 @@
   {
     "name": "Luciano Loizate / Carlos Dinamo",
     "cat": "A Masculina",
-    "pts": 4,
-    "pj": 3,
-    "dif": 5,
-    "pos": 8,
+    "pts": 7,
+    "pj": 4,
+    "dif": 7,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9254,10 +9254,10 @@
   {
     "name": "Ernesto Enz / Facundo Casals",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 3,
-    "dif": 1,
-    "pos": 12,
+    "pts": 9,
+    "pj": 4,
+    "dif": 3,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9275,7 +9275,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 4,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9336,8 +9336,8 @@
     "name": "Bruno Baarts / Thomas Pereira",
     "cat": "B Masculina",
     "pts": 0,
-    "pj": 2,
-    "dif": -4,
+    "pj": 3,
+    "dif": -6,
     "pos": 30,
     "temp": "T5"
   },
@@ -9347,7 +9347,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 13,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9374,16 +9374,16 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
     "name": "Lucia Rausch / Luciana Marconi",
     "cat": "C Femenino",
     "pts": 3,
-    "pj": 3,
-    "dif": -2,
-    "pos": 22,
+    "pj": 4,
+    "dif": -4,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9410,7 +9410,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 17,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9455,7 +9455,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 18,
+    "pos": 19,
     "temp": "T5"
   },
   {
@@ -9489,9 +9489,9 @@
     "name": "Ariel Enrique / Marcelo Enrique",
     "cat": "A Masculina",
     "pts": 7,
-    "pj": 3,
-    "dif": 2,
-    "pos": 4,
+    "pj": 4,
+    "dif": 0,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9545,7 +9545,7 @@
     "pts": 7,
     "pj": 4,
     "dif": 1,
-    "pos": 7,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9581,7 +9581,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 3,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9605,10 +9605,10 @@
   {
     "name": "German Duarte / Emanuel Arteta Magnìn",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 2,
-    "dif": 4,
-    "pos": 8,
+    "pts": 9,
+    "pj": 3,
+    "dif": 5,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9635,7 +9635,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 17,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9653,7 +9653,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 16,
+    "pos": 17,
     "temp": "T5"
   },
   {
