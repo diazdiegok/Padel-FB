@@ -3032,5 +3032,20 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "week": "Fecha 5",
+    "day": "Jueves",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "22:00 - 23:30",
+    "venue": "Americas Padel",
+    "court": "Cancha 4",
+    "home": "Ramiro Romero / Angelica Alcaraz",
+    "away": "Miguel Darío Screpis / Facundo Roberto Capatto",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]
