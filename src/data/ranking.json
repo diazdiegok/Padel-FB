@@ -8789,7 +8789,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 3,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -8804,10 +8804,10 @@
   {
     "name": "Julián Gea Sánchez / Joaquín Gea Sánchez",
     "cat": "A Masculina",
-    "pts": 10,
-    "pj": 4,
-    "dif": 5,
-    "pos": 1,
+    "pts": 11,
+    "pj": 5,
+    "dif": 4,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -8816,7 +8816,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 4,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -8987,7 +8987,7 @@
     "pts": 6,
     "pj": 4,
     "dif": 0,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9032,16 +9032,16 @@
     "pts": 9,
     "pj": 4,
     "dif": 4,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
     "name": "Melina Soledad / Karen Hillairet",
     "cat": "C Femenino",
     "pts": 3,
-    "pj": 3,
-    "dif": -3,
-    "pos": 23,
+    "pj": 4,
+    "dif": -5,
+    "pos": 24,
     "temp": "T5"
   },
   {
@@ -9110,10 +9110,10 @@
   {
     "name": "Cristian Fontana / Pablo Ramos",
     "cat": "C Masculina",
-    "pts": 6,
-    "pj": 3,
-    "dif": 2,
-    "pos": 10,
+    "pts": 9,
+    "pj": 4,
+    "dif": 3,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9155,10 +9155,10 @@
   {
     "name": "Milagros Solaro / Ana Paula Croce",
     "cat": "C Femenino",
-    "pts": 6,
-    "pj": 3,
-    "dif": 2,
-    "pos": 13,
+    "pts": 9,
+    "pj": 4,
+    "dif": 4,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9218,10 +9218,10 @@
   {
     "name": "Imanol Agnoli / Hernan Masine",
     "cat": "A Masculina",
-    "pts": 9,
-    "pj": 4,
-    "dif": 3,
-    "pos": 3,
+    "pts": 12,
+    "pj": 5,
+    "dif": 4,
+    "pos": 1,
     "temp": "T5"
   },
   {
@@ -9272,10 +9272,10 @@
   {
     "name": "Guillermo Andrini / Dario Diaz",
     "cat": "B Masculina",
-    "pts": 9,
-    "pj": 4,
-    "dif": 4,
-    "pos": 5,
+    "pts": 12,
+    "pj": 5,
+    "dif": 6,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9302,7 +9302,7 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9320,7 +9320,7 @@
     "pts": 7,
     "pj": 4,
     "dif": 0,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9356,7 +9356,7 @@
     "pts": 10,
     "pj": 4,
     "dif": 5,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9365,7 +9365,7 @@
     "pts": 7,
     "pj": 3,
     "dif": 3,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9383,7 +9383,7 @@
     "pts": 3,
     "pj": 4,
     "dif": -4,
-    "pos": 24,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9428,7 +9428,7 @@
     "pts": 9,
     "pj": 3,
     "dif": 4,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9443,10 +9443,10 @@
   {
     "name": "Luis Roberto Herrera / Carlos Cantagallo",
     "cat": "C Masculina",
-    "pts": 6,
-    "pj": 4,
-    "dif": 0,
-    "pos": 13,
+    "pts": 7,
+    "pj": 5,
+    "dif": -1,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9464,7 +9464,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 3,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9482,7 +9482,7 @@
     "pts": 6,
     "pj": 4,
     "dif": 0,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9527,7 +9527,7 @@
     "pts": 8,
     "pj": 4,
     "dif": 1,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9543,8 +9543,8 @@
     "name": "Gustavo Zappala / Gonzalo Pérez",
     "cat": "B Masculina",
     "pts": 7,
-    "pj": 4,
-    "dif": 1,
+    "pj": 5,
+    "dif": -1,
     "pos": 10,
     "temp": "T5"
   },
@@ -9581,7 +9581,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 3,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9590,7 +9590,7 @@
     "pts": 7,
     "pj": 4,
     "dif": -1,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9608,7 +9608,7 @@
     "pts": 9,
     "pj": 3,
     "dif": 5,
-    "pos": 3,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9635,7 +9635,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
