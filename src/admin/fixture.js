@@ -153,8 +153,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   const coverDraft = new Map();
   /** «+ Partido»: categoría → pareja 1 → pareja 2 → turno del Drive. null = cerrado. */
   let newDraft = null;
-  /** Ventanas abiertas. Recuperan fecha y Duplicados arrancan plegados. */
-  const foldOpen = new Set(["pending"]);
+  /** Ventanas abiertas. Pendientes, Recuperan, No juegan y Duplicados arrancan plegados. */
+  const foldOpen = new Set();
 
   function fallbackWeek() {
     return filterWeek || $("fx-week")?.value.trim() || latestWeek(ctx.fixture) || "Fecha 1";
