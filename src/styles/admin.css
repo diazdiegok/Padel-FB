@@ -1274,6 +1274,15 @@ body.is-admin .tag:empty {
   color: #ffc448;
 }
 
+.fx-pair-recover {
+  display: block;
+  margin-top: 2px;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 .admin-msg {
   font-size: 13px;
   color: var(--muted);

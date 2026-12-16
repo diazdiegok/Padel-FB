@@ -636,7 +636,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   function pairWithRecovery(name, debt) {
     const label = escAttr(name || "—");
     const from = String(debt || "").trim();
-    return from ? `${label} <span class="admin-help">· Recuperan ${escAttr(from)}</span>` : label;
+    return from ? `${label}<span class="fx-pair-recover">Recuperan ${escAttr(from)}</span>` : label;
   }
 
   async function ensureContactsLoaded() {
