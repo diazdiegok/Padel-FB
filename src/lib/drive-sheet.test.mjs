@@ -319,7 +319,7 @@ const oldRecover = {
 const nextRecover = {
   ...oldRecover,
   categoria: "A Masculina",
-  pareja2: "Pamela Velazques / Santino Sayes · Recupera Fecha 2",
+  pareja2: "Pamela Velazques / Santino Sayes (Recupera Fecha 2)",
 };
 assert.equal(sameDriveMatch(oldRecover, nextRecover), true, "la leyenda de recupero no duplica el partido");
 const mergedRecover = mergeDriveFixtureRows([oldRecover], [nextRecover]);

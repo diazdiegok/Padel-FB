@@ -74,7 +74,7 @@ export function sortMatchesForExport(matches = [], mode = "fecha") {
 function pairExportName(name, note) {
   const label = String(name || "").trim();
   const debt = String(note || "").trim();
-  return debt ? `${label} · ${debt}` : label;
+  return debt ? `${label} (${debt})` : label;
 }
 
 export function fixtureExportRows(matches = []) {
