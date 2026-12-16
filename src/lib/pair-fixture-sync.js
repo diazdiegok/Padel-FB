@@ -492,21 +492,36 @@ export function relabelPairsInMatches(matches = [], fromPairs = [], toPairs = []
 export function splitMatchToPending(match, pairs = []) {
   if (!match || isPendingMatch(match) || !isRealPairMatch(match)) return [];
   const temp = String(match.temp || "").toUpperCase();
-  const week = match.week || "";
+  const playing = String(match.recoveredIn || match.week || "").trim();
   const cat = match.cat || "";
-  const reason = "Partido marcado como pendiente desde el fixture.";
   const out = [];
   for (const side of ["home", "away"]) {
     const name = String(match[side] || "").trim();
     if (!name || isPlaceholderPair(name)) continue;
     const entry = pairEntry(pairs, name, temp, cat);
-    out.push(
-      asPending({
-        week,
+    const home = entry ? pairLabel(entry) : name;
+    const debt = String((side === "away" ? match.recoverFromAway : match.recoverFrom) || "").trim();
+    if (debt) {
+      const row = asPending({
+        week: debt,
         temp,
         cat: entry?.cat || cat,
-        home: entry ? pairLabel(entry) : name,
-        reason,
+        home,
+        reason: `Tiene 0 partidos en ${debt}. Recupera esa fecha.`,
+        days: entry?.days,
+      });
+      row.recoverFrom = debt;
+      row.recoveredIn = playing;
+      out.push(row);
+      continue;
+    }
+    out.push(
+      asPending({
+        week: playing,
+        temp,
+        cat: entry?.cat || cat,
+        home,
+        reason: "Partido marcado como pendiente desde el fixture.",
         days: entry?.days,
       })
     );

@@ -1,4 +1,4 @@
-import { PENDING_AWAY, isPendingMatch, isPlaceholderPair, recoveryFixtureNote } from "../lib/fixturer.js";
+import { PENDING_AWAY, isPendingMatch, isPlaceholderPair, sideRecoveryNote } from "../lib/fixturer.js";
 import { parseCourtSlotRows } from "../lib/slots.js";
 import { CAT_MAP, CATS, RANK_COLS, VENUE_MAP } from "./constants.js";
 import { num } from "./ui.js";
@@ -71,6 +71,12 @@ export function sortMatchesForExport(matches = [], mode = "fecha") {
   );
 }
 
+function pairExportName(name, note) {
+  const label = String(name || "").trim();
+  const debt = String(note || "").trim();
+  return debt ? `${label} · ${debt}` : label;
+}
+
 export function fixtureExportRows(matches = []) {
   return matches.map((m) => {
     const pending = isPendingMatch(m);
@@ -79,11 +85,11 @@ export function fixtureExportRows(matches = []) {
       // Pendiente sin rival: no lleva día/horario/sede (aunque el admin haya reservado cancha).
       dia: pending ? "" : m.day || "",
       horario: pending ? "" : m.time || "",
-      categoria: recoveryFixtureNote(m) ? `${m.cat || ""} · ${recoveryFixtureNote(m)}` : m.cat || "",
+      categoria: m.cat || "",
       complejo: pending ? "" : m.venue || "",
       cancha: pending ? "" : m.court || "",
-      pareja1: m.home || "",
-      pareja2: pending ? PENDING_AWAY : m.away || "",
+      pareja1: pairExportName(m.home, sideRecoveryNote(m, "home")),
+      pareja2: pending ? PENDING_AWAY : pairExportName(m.away, sideRecoveryNote(m, "away")),
       resultado: pending ? "" : m.result || "",
     };
   });

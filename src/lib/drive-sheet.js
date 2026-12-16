@@ -74,9 +74,13 @@ function onePlayerContinues(oldLabel, newLabel) {
   return shared === 1;
 }
 
+function categoryKey(cat) {
+  return fold(String(cat || "").replace(/\s*(?:·\s*)?recupera\b.*$/i, ""));
+}
+
 function sameCategory(a, b) {
-  const catA = fold(a?.categoria);
-  const catB = fold(b?.categoria);
+  const catA = categoryKey(a?.categoria);
+  const catB = categoryKey(b?.categoria);
   return !catA || !catB || catA === catB;
 }
 

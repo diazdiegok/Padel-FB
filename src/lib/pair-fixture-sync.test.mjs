@@ -174,6 +174,51 @@ const pairs = [
   assert.ok(rows.every((r) => !r.venue && !r.day));
   assert.ok(rows.some((r) => pairsMatch(r.home, "Marien Robledo / Valeria Joubert")));
   assert.ok(rows.some((r) => pairsMatch(r.home, "Milagros Solaro / Ana Paula Croce")));
+  assert.ok(rows.every((r) => !r.recoverFrom));
+}
+
+{
+  const rows = splitMatchToPending(
+    {
+      week: "Fecha 5",
+      recoveredIn: "Fecha 5",
+      recoverFromAway: "Fecha 2",
+      temp,
+      cat: "C Femenino",
+      home: "Mariano Markowsky / Niki García",
+      away: "Pamela Velazques / Santino Sayes",
+    },
+    pairs
+  );
+  const mariano = rows.find((r) => pairsMatch(r.home, "Mariano Markowsky / Niki García"));
+  const pamela = rows.find((r) => pairsMatch(r.home, "Pamela Velazques / Santino Sayes"));
+  assert.equal(mariano.week, "Fecha 5");
+  assert.equal(mariano.recoverFrom, undefined, "la pendiente vuelve a Pendientes");
+  assert.equal(pamela.recoverFrom, "Fecha 2");
+  assert.equal(pamela.recoveredIn, "Fecha 5");
+  assert.equal(pamela.week, "Fecha 2", "la que recuperaba vuelve a Recuperan fecha");
+}
+
+{
+  const rows = splitMatchToPending(
+    {
+      week: "Fecha 5",
+      recoveredIn: "Fecha 5",
+      recoverFrom: "Fecha 1",
+      recoverFromAway: "Fecha 3",
+      temp,
+      cat: "C Femenino",
+      home: "Marien Robledo / Valeria Joubert",
+      away: "Milagros Solaro / Ana Paula Croce",
+    },
+    pairs
+  );
+  assert.equal(rows.length, 2);
+  assert.ok(rows.every((r) => r.recoverFrom && r.recoveredIn === "Fecha 5"));
+  assert.deepEqual(
+    rows.map((r) => r.recoverFrom).sort(),
+    ["Fecha 1", "Fecha 3"]
+  );
 }
 
 {

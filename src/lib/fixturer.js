@@ -289,6 +289,13 @@ export function recoveryFixtureNote(m) {
   return `Recupera ${home} y ${away}`;
 }
 
+/** Leyenda de una sola punta. Vacío si esa pareja no está recuperando. */
+export function sideRecoveryNote(m, side) {
+  const debt =
+    side === "away" ? String(m?.recoverFromAway || "").trim() : String(m?.recoverFrom || "").trim();
+  return debt ? `Recupera ${debt}` : "";
+}
+
 /**
  * Si quien cubre también está en Recuperan de esta fecha, consume una sola deuda
  * (la misma fecha si existe; si no, la más vieja) y la devuelve para anotarla en el partido.

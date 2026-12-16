@@ -2114,6 +2114,14 @@ footer strong { color: var(--cream); }
 }
 .pair { display: grid; gap: 4px; min-width: 0; }
 .pair strong { overflow-wrap: anywhere; }
+.pair-recover {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.pair-b .pair-recover { text-align: right; }
 .pair-link:hover { color: var(--lime); }
 .pair-a { justify-items: start; text-align: left; }
 .pair-b { justify-items: end; text-align: right; }

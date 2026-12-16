@@ -882,7 +882,13 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   assert.equal(recoveryFixtureNote({ ...covered, recoverFromAway: "Fecha 2" }), "Recupera Fecha 2");
   const row = fixtureExportRows([{ ...both, week: "Fecha 4" }])[0];
   assert.equal(row.fecha, "Fecha 4");
-  assert.match(row.categoria, /Recupera Fecha 2 y Fecha 1/);
+  assert.equal(row.categoria, "C Masculina");
+  assert.match(row.pareja1, /Recupera Fecha 2/);
+  assert.match(row.pareja2, /Recupera Fecha 1/);
+  const onlyAway = fixtureExportRows([{ ...covered, week: "Fecha 4", recoverFrom: "", recoverFromAway: "Fecha 2" }])[0];
+  assert.equal(onlyAway.categoria, "C Masculina");
+  assert.doesNotMatch(onlyAway.pareja1, /Recupera/);
+  assert.match(onlyAway.pareja2, /Recupera Fecha 2/);
 
   const f1 = { week: "Fecha 1", temp: "T5", cat: "C Masculina", home: alem, away: "Otra / Pareja" };
   const f2 = { week: "Fecha 2", temp: "T5", cat: "C Masculina", home: "Otra / A", away: "Otra / B" };

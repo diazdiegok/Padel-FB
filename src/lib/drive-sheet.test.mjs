@@ -4,6 +4,7 @@ import {
   parseDriveSheetValues,
   pendingDriveRows,
   recoverDriveRows,
+  sameDriveMatch,
   sortDriveFixtureRows,
 } from "./drive-sheet.js";
 import { pairsMatch } from "./scoring.js";
@@ -307,5 +308,23 @@ const byFecha = sortDriveFixtureRows(messy, "fecha");
 assert.equal(byFecha[0].dia, "Martes");
 assert.equal(byFecha[0].horario, "20:30 - 22:00", "por fecha, el martes más temprano va primero");
 assert.equal(byFecha[1].complejo, "Palermo Padel");
+
+const oldRecover = {
+  fecha: "Fecha 5",
+  categoria: "A Masculina · Recupera Fecha 2",
+  pareja1: "Mariano Markowsky / Niki García",
+  pareja2: "Pamela Velazques / Santino Sayes",
+  resultado: "",
+};
+const nextRecover = {
+  ...oldRecover,
+  categoria: "A Masculina",
+  pareja2: "Pamela Velazques / Santino Sayes · Recupera Fecha 2",
+};
+assert.equal(sameDriveMatch(oldRecover, nextRecover), true, "la leyenda de recupero no duplica el partido");
+const mergedRecover = mergeDriveFixtureRows([oldRecover], [nextRecover]);
+assert.equal(mergedRecover.rows.length, 1);
+assert.match(mergedRecover.rows[0].pareja2, /Recupera Fecha 2/);
+assert.equal(mergedRecover.rows[0].categoria, "A Masculina");
 
 console.log("drive-sheet.test.mjs passed");

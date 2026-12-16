@@ -29,7 +29,6 @@ import {
   isPendingMatch,
   isPlaceholderPair,
   isRealPairMatch,
-  recoveryFixtureNote,
   releaseRecoveryDebt,
   rematchWeeks,
   takeOpponentRecovery,
@@ -632,6 +631,12 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
 
   function phonesOfPending(m) {
     return phonesOfPairLabel(m?.home, m?.cat);
+  }
+
+  function pairWithRecovery(name, debt) {
+    const label = escAttr(name || "—");
+    const from = String(debt || "").trim();
+    return from ? `${label} <span class="admin-help">· Recupera ${escAttr(from)}</span>` : label;
   }
 
   async function ensureContactsLoaded() {
@@ -1591,13 +1596,13 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         ? filtered.shown
             .map(
               (m) => `<tr>
-          <td>${escAttr(m.cat || "—")}${recoveryFixtureNote(m) ? ` · ${escAttr(recoveryFixtureNote(m))}` : ""}</td>
+          <td>${escAttr(m.cat || "—")}</td>
           <td>${escAttr(m.day || "—")}</td>
           <td>${escAttr(m.time || "—")}</td>
           <td>${escAttr(m.venue || "—")}</td>
           <td>${escAttr(m.court || "—")}</td>
-          <td>${escAttr(m.home)}</td>
-          <td>${escAttr(m.away)}</td>
+          <td>${pairWithRecovery(m.home, m.recoverFrom)}</td>
+          <td>${pairWithRecovery(m.away, m.recoverFromAway)}</td>
           <td class="col-actions"></td>
         </tr>`
             )
@@ -1690,7 +1695,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           .filter(Boolean)
           .join(" ");
         return `<tr data-i="${i}"${cls ? ` class="${cls}"` : ""}${titles.length ? ` title="${escAttr(titles.join(" "))}"` : ""}>
-          <td>${on ? field("cat", "A Masculina") : `${escAttr(m.cat || "—")}${recoveryFixtureNote(m) ? ` · ${escAttr(recoveryFixtureNote(m))}` : ""}`}</td>
+          <td>${on ? field("cat", "A Masculina") : escAttr(m.cat || "—")}</td>
           <td>${field("day", "Jueves")}</td>
           <td>${field("time", "19:00 - 20:30")}</td>
           ${
@@ -1699,8 +1704,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
               : `<td>${field("venue", "Complejo")}</td>
           <td>${field("court", "Cancha 1")}</td>`
           }
-          <td>${field("home", "Pareja 1")}</td>
-          <td>${field("away", "Pareja 2")}</td>
+          <td>${on ? field("home", "Pareja 1") : pairWithRecovery(m.home, m.recoverFrom)}</td>
+          <td>${on ? field("away", "Pareja 2") : pairWithRecovery(m.away, m.recoverFromAway)}</td>
           <td class="col-actions">
             <button class="admin-del admin-edit${on ? " on" : ""}" type="button" data-fx-edit="${i}" aria-label="${on ? "Cerrar edición" : "Editar"}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5V20h3.5L18.8 8.7l-3.5-3.5L4 16.5zm15.7-9.2a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0l-1.1 1.1 3.5 3.5 1.6-1.6z"/></svg>
@@ -3114,13 +3119,14 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           );
           return;
         }
-        const madeNote = wasMakeup || taken.debt ? recoveryFixtureNote(next) : "";
         if (wasMakeup || taken.debt) {
+          const who = [];
+          if (String(next.recoverFrom || "").trim()) who.push(`${next.home} recupera ${next.recoverFrom}`);
+          if (String(next.recoverFromAway || "").trim()) who.push(`${next.away} recupera ${next.recoverFromAway}`);
           toast(
-            `${madeNote ? `${madeNote} · ` : ""}queda en el fixture de ${playingWeek} · ${courtOptionText(opt)}`,
+            `${who.length ? `${who.join(" · ")} · ` : ""}queda en el fixture de ${playingWeek} · ${courtOptionText(opt)}`,
             "ok"
           );
-          pasteDrives({ ask: false, openSheets: false });
           return;
         }
         toast(
@@ -3196,17 +3202,40 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     $("fx-recover-box")?.addEventListener("change", onCoverChange);
     $("fx-dup-box")?.addEventListener("change", onCoverChange);
 
+    function noteRestoredRows(rows) {
+      if ((rows || []).some((row) => row.recoverFrom)) foldOpen.add("recover");
+      if ((rows || []).some((row) => !row.recoverFrom)) foldOpen.add("pending");
+    }
+
+    function restoredRowsToast(rows) {
+      const recover = (rows || []).filter((row) => row.recoverFrom).length;
+      const pending = (rows || []).length - recover;
+      if (recover && pending) return "Una volvió a Pendientes y la otra a Recuperan fecha";
+      if (recover) return recover === 1 ? "Volvió a Recuperan fecha" : "Volvieron a Recuperan fecha";
+      return "Volvieron a Pendientes";
+    }
+
     const onDelete = async (e) => {
       const btn = e.target.closest("[data-fx-del]");
       if (!btn) return;
       const i = Number(btn.dataset.fxDel);
       const match = ctx.fixture[i];
-      // Quitar de Duplicados → ambas puntas vuelven a Pendientes (no se borran).
+      // Quitar de Duplicados desarma el cruce: cada punta vuelve a Pendientes o a Recuperan.
       if (match?.dupHold && isRealPairMatch(match) && !isPending(match)) {
+        const dupHome = String(match.recoverFrom || "").trim();
+        const dupAway = String(match.recoverFromAway || "").trim();
+        let dupBody = `Se anula el cruce repetido y ${match.home} y ${match.away} vuelven a Pendientes para cubrirlas de nuevo.`;
+        if (dupHome && dupAway) {
+          dupBody = `Se anula el cruce repetido. ${match.home} y ${match.away} vuelven a Recuperan fecha.`;
+        } else if (dupHome) {
+          dupBody = `Se anula el cruce repetido. ${match.home} vuelve a Recuperan fecha y ${match.away} a Pendientes.`;
+        } else if (dupAway) {
+          dupBody = `Se anula el cruce repetido. ${match.away} vuelve a Recuperan fecha y ${match.home} a Pendientes.`;
+        }
         const ok = await confirmModal({
           title: "Quitar de Duplicados",
-          body: `Se anula el cruce repetido y ${match.home} y ${match.away} vuelven a Pendientes para cubrirlas de nuevo.`,
-          confirmLabel: "A pendientes",
+          body: dupBody,
+          confirmLabel: "Desarmar",
           danger: false,
         });
         if (!ok) return;
@@ -3222,10 +3251,10 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         }
         ctx.fixture.splice(i, 1, ...pendingRows);
         coverDraft.clear();
-        foldOpen.add("pending");
+        noteRestoredRows(pendingRows);
         shell.markDirty("fixture");
         render();
-        toast("Volvieron a Pendientes", "ok");
+        toast(restoredRowsToast(pendingRows), "ok");
         return;
       }
       const ok = await confirmModal({
@@ -3298,10 +3327,20 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         toast("Ese partido ya está pendiente o incompleto.", "err");
         return;
       }
+      const homeDebt = String(match.recoverFrom || "").trim();
+      const awayDebt = String(match.recoverFromAway || "").trim();
+      const undoBody =
+        homeDebt && awayDebt
+          ? `Se anula el partido. ${match.home} vuelve a Recuperan fecha (${homeDebt}) y ${match.away} vuelve a Recuperan fecha (${awayDebt}).`
+          : homeDebt
+            ? `Se anula el partido. ${match.home} vuelve a Recuperan fecha (${homeDebt}) y ${match.away} vuelve a Pendientes.`
+            : awayDebt
+              ? `Se anula el partido. ${match.away} vuelve a Recuperan fecha (${awayDebt}) y ${match.home} vuelve a Pendientes.`
+              : `Se anula el partido y ambas parejas quedan en pendientes (${match.home} y ${match.away}). El PJ baja ahora. Si salís sin publicar, vuelve al valor anterior.`;
       const ok = await confirmModal({
         title: "Marcar como pendiente",
-        body: `Se anula el partido y ambas parejas quedan en pendientes (${match.home} y ${match.away}). El PJ baja ahora. Si salís sin publicar, vuelve al valor anterior.`,
-        confirmLabel: "A pendientes",
+        body: undoBody,
+        confirmLabel: homeDebt || awayDebt ? "Desarmar" : "A pendientes",
         danger: false,
       });
       if (!ok) return;
@@ -3313,9 +3352,10 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       }
       ctx.fixture.splice(i, 1, ...pendingRows);
       editing = -1;
+      noteRestoredRows(pendingRows);
       shell.markDirty("fixture");
       render();
-      toast("Ambas parejas quedaron en pendientes", "ok");
+      toast(restoredRowsToast(pendingRows), "ok");
     });
 
     $("fx-body")?.addEventListener("click", (e) => {
