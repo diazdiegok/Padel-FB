@@ -3034,5 +3034,22 @@
     "away": "Pamela Velazques / Santino Sayes",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "recoverFromAway": "Fecha 2",
+    "dupReleased": true,
+    "week": "Fecha 5",
+    "day": "Viernes",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "17:30 - 19:00",
+    "venue": "Americas Padel",
+    "court": "Cancha 1",
+    "home": "Matias Minigutti / Omar Izza",
+    "away": "Martin Mendez / Diego Godoy",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]
