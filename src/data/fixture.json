@@ -2891,6 +2891,7 @@
     "appliedResult": ""
   },
   {
+    "recoverFromAway": "Fecha 4",
     "week": "Fecha 5",
     "day": "Viernes",
     "date": "",
@@ -2899,8 +2900,8 @@
     "time": "22:30 - 24:00",
     "venue": "Americas Padel",
     "court": "Cancha 3",
-    "home": "Diego Ramirez / Martin Rondan",
-    "away": "Mario Martin Sbarbaro / Ronaldo Antonio Fontana",
+    "home": "Mario Martin Sbarbaro / Ronaldo Antonio Fontana",
+    "away": "Sebastian Bregant / Luis Valla",
     "result": "",
     "appliedResult": ""
   },

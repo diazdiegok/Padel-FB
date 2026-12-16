@@ -2,6 +2,31 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 16:00 - 00:00 · Martes 16:00 - 00:00 · Miércoles 16:00 - 00:00 · Jueves 16:00 - 00:00 · Viernes 16:00 - 00:00 · Sábado 16:00 - 00:00",
+    "days": {
+      "Lunes": "16:00 - 00:00",
+      "Martes": "16:00 - 00:00",
+      "Miércoles": "16:00 - 00:00",
+      "Jueves": "16:00 - 00:00",
+      "Viernes": "16:00 - 00:00",
+      "Sábado": "16:00 - 00:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Diego Ramirez / Martin Rondan",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 17:00 - 19:00 · Miércoles 17:00 - 19:00 · Viernes 17:00 - 00:00",
     "days": {
       "Lunes": "17:00 - 19:00",
@@ -172,30 +197,6 @@
     "venue": "",
     "court": "",
     "home": "Mariano Markowsky / Niki García",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Martes 21:00 - 00:00 · Jueves 21:00 - 00:00 · Viernes 21:00 - 00:00",
-    "days": {
-      "Martes": "21:00 - 00:00",
-      "Jueves": "21:00 - 00:00",
-      "Viernes": "21:00 - 00:00"
-    },
-    "recoverFrom": "Fecha 4",
-    "recoveredIn": "Fecha 5",
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Sebastian Bregant / Luis Valla",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
