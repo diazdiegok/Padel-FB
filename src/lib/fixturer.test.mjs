@@ -959,4 +959,121 @@ function pairsMatchSafe(a, b) {
   return String(a || "") === String(b || "");
 }
 
+// Cubrir un pendiente normal con alguien de Recuperan baja una sola deuda.
+// Si era la única, sale de Recuperan. La fecha vieja no se vuelve a armar.
+{
+  const mariano = "Mariano Markowsky / Niki García";
+  const pamela = "Pamela Velazques / Santino Sayes";
+  const cat = "C Femenino";
+  const other = (week, home, away) => ({
+    week,
+    temp: "T5",
+    cat,
+    home,
+    away,
+    result: "6/3 6/3",
+    appliedResult: "6/3 6/3",
+  });
+  const debt = (from) => ({
+    pending: true,
+    recoverFrom: from,
+    recoveredIn: "Fecha 5",
+    week: from,
+    temp: "T5",
+    cat,
+    home: pamela,
+    away: PENDING_AWAY,
+  });
+  const pending = {
+    pending: true,
+    week: "Fecha 5",
+    temp: "T5",
+    cat,
+    home: mariano,
+    away: PENDING_AWAY,
+  };
+  const covered = {
+    week: "Fecha 5",
+    temp: "T5",
+    cat,
+    home: mariano,
+    away: pamela,
+    day: "Viernes",
+    time: "21:00 - 22:30",
+    venue: "Open Padel",
+    court: "Cancha 1",
+  };
+  const pairs = [
+    { temp: "T5", cat, p1: "Mariano Markowsky", p2: "Niki García" },
+    { temp: "T5", cat, p1: "Pamela Velazques", p2: "Santino Sayes" },
+    { temp: "T5", cat, p1: "Otra", p2: "Local" },
+    { temp: "T5", cat, p1: "Otra", p2: "Visita" },
+  ];
+  const base = [
+    other("Fecha 3", "Otra Local / Uno", "Otra Visita / Dos"),
+    other("Fecha 3", mariano, "Otra Visita / Dos"),
+    other("Fecha 4", "Otra Local / Uno", "Otra Visita / Dos"),
+    other("Fecha 4", mariano, "Otra Visita / Dos"),
+    other("Fecha 5", "Otra Local / Uno", "Otra Visita / Dos"),
+  ];
+  const taken = takeOpponentRecovery([pending, debt("Fecha 3"), debt("Fecha 4"), covered, ...base], covered, pamela);
+  assert.equal(taken.debt, "Fecha 3", "se consume la deuda más vieja");
+  covered.recoverFromAway = taken.debt;
+  const still = taken.matches.filter((m) => isMakeupPending(m) && m.home === pamela);
+  assert.equal(still.length, 1, "queda un partido por recuperar");
+  assert.equal(still[0].recoverFrom, "Fecha 4");
+  const groups = groupRecoverRows(still.map((m, i) => ({ m, i })));
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].count, 1);
+  assert.equal(groups[0].label, pamela, "con uno solo el nombre no lleva (2)");
+  const absorbed = absorbCoveredPending(taken.matches, covered, pamela);
+  assert.ok(!absorbed.some((m) => isPendingMatch(m) && m.home === mariano), "el pendiente cubierto sale");
+  const again = importRecoveryDebts(absorbed, { temp: "T5", week: "Fecha 5", history: absorbed, pairs });
+  const left = again.matches.filter((m) => isMakeupPending(m) && m.home === pamela);
+  assert.equal(left.length, 1, "no se rearma la fecha ya recuperada");
+  assert.equal(left[0].recoverFrom, "Fecha 4");
+  assert.equal(recoveryFixtureNote(covered), "Recupera Fecha 3");
+
+  const soloCovered = { ...covered, recoverFromAway: "" };
+  const only = takeOpponentRecovery(
+    [debt("Fecha 4"), soloCovered, other("Fecha 3", pamela, "Otra Local / Uno"), ...base],
+    soloCovered,
+    pamela
+  );
+  assert.equal(only.debt, "Fecha 4");
+  soloCovered.recoverFromAway = only.debt;
+  const afterOne = importRecoveryDebts(only.matches, {
+    temp: "T5",
+    week: "Fecha 5",
+    history: only.matches,
+    pairs,
+  });
+  assert.equal(
+    afterOne.matches.some((m) => isMakeupPending(m) && m.home === pamela),
+    false,
+    "con una sola deuda sale de Recuperan fecha"
+  );
+  const nextWeek = importRecoveryDebts(afterOne.matches, {
+    temp: "T5",
+    week: "Fecha 6",
+    history: afterOne.matches,
+    pairs,
+  });
+  assert.equal(
+    nextWeek.matches.some((m) => isMakeupPending(m) && m.home === pamela && m.recoverFrom === "Fecha 4"),
+    false,
+    "la fecha recuperada no vuelve en la fecha siguiente"
+  );
+  assert.equal(
+    nextWeek.matches.some((m) => isMakeupPending(m) && m.home === pamela && m.recoverFrom === "Fecha 5"),
+    true,
+    "ese partido no le cuenta como el de esta fecha"
+  );
+  assert.equal(
+    nextWeek.matches.some((m) => isMakeupPending(m) && m.home === mariano),
+    false,
+    "al local sí le cuenta el partido de esta fecha"
+  );
+}
+
 console.log("ok");

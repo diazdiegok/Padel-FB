@@ -3091,16 +3091,15 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         delete next.reason;
         delete next.avail;
         if (!opt.near) delete next.flexAvail;
-        if (!wasMakeup) delete next.recoverFromAway;
         // Si el cruce ya se jugó → Duplicados (no entra al fixture hasta Autorizar).
         const rematch = holdIfRematch(next);
         ctx.fixture[i] = next;
-        if (wasMakeup) {
-          const taken = takeOpponentRecovery(ctx.fixture, next, cover);
-          ctx.fixture = taken.matches;
-          if (taken.debt) next.recoverFromAway = taken.debt;
-          else delete next.recoverFromAway;
-        }
+        // Quien cubre puede estar en Recuperan aunque el pendiente sea de esta fecha.
+        // Se consume una sola deuda: si era la única, sale de Recuperan fecha.
+        const taken = takeOpponentRecovery(ctx.fixture, next, cover);
+        ctx.fixture = taken.matches;
+        if (taken.debt) next.recoverFromAway = taken.debt;
+        else delete next.recoverFromAway;
         // Si quien cubre también estaba pendiente, sale de la lista (ambas van al partido).
         const before = ctx.fixture.length;
         ctx.fixture = absorbCoveredPending(ctx.fixture, next, cover);
@@ -3115,8 +3114,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           );
           return;
         }
-        const madeNote = wasMakeup ? recoveryFixtureNote(next) : "";
-        if (wasMakeup) {
+        const madeNote = wasMakeup || taken.debt ? recoveryFixtureNote(next) : "";
+        if (wasMakeup || taken.debt) {
           toast(
             `${madeNote ? `${madeNote} · ` : ""}queda en el fixture de ${playingWeek} · ${courtOptionText(opt)}`,
             "ok"

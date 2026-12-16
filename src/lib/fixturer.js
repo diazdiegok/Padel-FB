@@ -235,19 +235,32 @@ function isWeekMatch(m) {
  * el ausente no suma PJ y esa fecha sigue debiendo recuperarse,
  * salvo que además tenga otro partido armado en la misma fecha.
  */
+/**
+ * Fecha que este partido le cubre a esa pareja.
+ * Quien recupera una fecha anterior no suma la fecha en que se juega.
+ * El local de un pendiente normal sí suma esa fecha, aunque el visitante esté recuperando.
+ */
+function weekCreditForPair(m, name) {
+  if (!m || !name || !isRealPairMatch(m) || isPendingMatch(m)) return "";
+  if (pairsMatch(m.home, name)) {
+    return String(m.recoverFrom || "").trim() || String(m.week || "").trim();
+  }
+  if (pairsMatch(m.away, name)) {
+    const awayDebt = String(m.recoverFromAway || "").trim();
+    if (awayDebt) return awayDebt;
+    if (String(m.recoverFrom || "").trim()) return "";
+    return String(m.week || "").trim();
+  }
+  return "";
+}
+
 function weekCoveredForPair(pool, name, week, season) {
   const target = String(week || "").trim();
   if (!target || !name) return false;
   return (pool || []).some((m) => {
     if (!sameSeason(m, season)) return false;
-    if (!isRealPairMatch(m) || isPendingMatch(m) || m.dupHold) return false;
-    if (!involvesPair(m, name)) return false;
-    const homeDebt = String(m.recoverFrom || "").trim();
-    const awayDebt = String(m.recoverFromAway || "").trim();
-    if (homeDebt || awayDebt) {
-      const owed = pairsMatch(m.home, name) ? homeDebt : awayDebt;
-      if (owed !== target) return false;
-    } else if ((m.week || "") !== target) return false;
+    if (m.dupHold) return false;
+    if (weekCreditForPair(m, name) !== target) return false;
     const result = String(m.appliedResult || m.result || "").trim();
     if (!result) return true;
     const wo = parseWalkover(result);
@@ -272,7 +285,7 @@ export function recoveryFixtureNote(m) {
   const home = String(m?.recoverFrom || "").trim();
   const away = String(m?.recoverFromAway || "").trim();
   if (!home && !away) return "";
-  if (!away || away === home) return `Recupera ${home || away}`;
+  if (!home || !away || away === home) return `Recupera ${home || away}`;
   return `Recupera ${home} y ${away}`;
 }
 
@@ -417,8 +430,9 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
   const previousPartnerCovers = (label, week) => {
     if (!inscribedLabels.some((name) => pairsMatch(name, label))) return false;
     return seasonRows.some((row) => {
-      if ((row.week || "") !== week || !isWeekMatch(row)) return false;
-      if (involvesPair(row, label)) return true;
+      if ((row.week || "") !== week || !isRealPairMatch(row) || isPendingMatch(row)) return false;
+      if (weekCreditForPair(row, label) === week) return true;
+      if (String(row.recoverFrom || "").trim()) return false;
       return [row.home, row.away].some(
         (side) =>
           onePlayerContinues(side, label) && !inscribedLabels.some((name) => pairsMatch(name, side))
@@ -494,7 +508,7 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
     for (const m of seasonRows) {
       if (!want.has(m.week || "")) continue;
       if (!isRealPairMatch(m) || isPendingMatch(m) || m.dupHold) continue;
-      if (!names.some((name) => involvesPair(m, name))) continue;
+      if (!names.some((name) => weekCreditForPair(m, name) === (m.week || ""))) continue;
       const result = String(m.appliedResult || m.result || "").trim();
       if (result) {
         const wo = parseWalkover(result);
@@ -565,7 +579,10 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
       if (totalOk(names, cat, playedWeeks)) continue;
       const missed = playedWeeks.filter((from) => {
         const inWeek = seasonRows.filter((m) => (m.week || "") === from);
-        return !inWeek.some((m) => isWeekMatch(m) && names.some((n) => involvesPair(m, n))) && !previousPartnerCovers(person.name, from);
+        const covered = inWeek.some(
+          (m) => !m.dupHold && names.some((n) => weekCreditForPair(m, n) === from)
+        );
+        return !covered && !previousPartnerCovers(person.name, from);
       });
       if (!missed.length) continue;
       for (const from of missed) {
