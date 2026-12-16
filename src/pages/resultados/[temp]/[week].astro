@@ -161,6 +161,10 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
       return strict.length ? strict : a;
     }
     const played = (m) => m.homeWin === true || m.homeWin === false;
+    function recoverTag(debt) {
+      const from = String(debt || "").trim();
+      return from ? `<span class="pair-recover">(Recuperan ${esc(from)})</span>` : "";
+    }
     function pairName(name) {
       const label = String(name || "").trim();
       const key = fold(label).replace(/[^a-z0-9]+/g, " ").trim();
@@ -179,6 +183,7 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
           <div class="pair pair-a${m.homeWin ? " winner" : known ? " loser" : ""}">
             <span class="pair-label">Pareja 1</span>
             <strong>${pairName(m.home)}</strong>
+            ${recoverTag(m.recoverFrom)}
             ${m.homeWin ? `<span class="pair-won">Ganó</span>` : ""}
             ${known ? `<span class="pair-pts">${m.homePts} pts</span>` : ""}
           </div>
@@ -186,6 +191,7 @@ const courts = [...new Set(list.map((m) => m.venue).filter(Boolean))].sort((a, b
           <div class="pair pair-b${known && !m.homeWin ? " winner" : known ? " loser" : ""}">
             <span class="pair-label">Pareja 2</span>
             <strong>${pairName(m.away)}</strong>
+            ${recoverTag(m.recoverFromAway)}
             ${known && !m.homeWin ? `<span class="pair-won">Ganó</span>` : ""}
             ${known ? `<span class="pair-pts">${m.awayPts} pts</span>` : ""}
           </div>
