@@ -3033,5 +3033,20 @@
     "result": "",
     "appliedResult": "",
     "flexAvail": true
+  },
+  {
+    "recoverFromAway": "Fecha 2",
+    "week": "Fecha 5",
+    "day": "Viernes",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "17:00 - 18:30",
+    "venue": "Palermo Padel",
+    "court": "Cancha 1",
+    "home": "Mariano Markowsky / Niki García",
+    "away": "Pamela Velazques / Santino Sayes",
+    "result": "",
+    "appliedResult": ""
   }
 ]
