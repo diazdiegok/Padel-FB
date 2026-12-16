@@ -2116,7 +2116,7 @@ footer strong { color: var(--cream); }
 .pair strong { overflow-wrap: anywhere; }
 .pair-recover {
   display: block;
-  color: var(--muted);
+  color: var(--lime);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
