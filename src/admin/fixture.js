@@ -3381,55 +3381,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         ctx.fixture = normalized.matches;
         shell.markDirty("fixture");
       }
-      // Antes de publicar: si algún partido viola inscripción, ambas puntas a pendientes.
-      // Frenamos acá para que veas el cambio en la grilla y vuelvas a tocar Publicar a propósito.
-      const heldNow = (ctx.fixture || []).filter((m) => m.dupHold);
-      const audited = parkAvailabilityViolations(
-        attachPairDaysFromPairs(
-          (ctx.fixture || []).filter((m) => !m.dupHold),
-          pairsWithChanges()
-        )
-      );
-      if (audited.parked) {
-        ctx.fixture = [
-          ...audited.matches.map((m) => {
-          if (isPending(m)) {
-            return cleanMatch(
-              {
-                ...m,
-                pending: true,
-                away: PENDING_AWAY,
-                days: m.days || m.homeDays,
-                homeDays: m.homeDays || m.days,
-              },
-              {},
-              season
-            );
-          }
-          const { days: _d, homeDays: _h, awayDays: _a, ...rest } = m;
-          return cleanMatch(rest, {}, season);
-        }),
-          ...heldNow,
-        ];
-        shell.markDirty("fixture");
-        render();
-        const n = audited.parked;
-        const why = (audited.details || []).slice(0, 3).join(" | ");
-        setMsg(
-          $("fx-msg"),
-          `${n} partido${n === 1 ? "" : "s"} fuera de la disponibilidad de inscripción → pendientes` +
-            (why ? ` (${why})` : "") +
-            `. Revisá la grilla y tocá Publicar fixture de nuevo (los pendientes no salen al sitio).`,
-          "err"
-        );
-        toast(
-          why
-            ? `${n} → pendientes · ${why}`
-            : `${n} partido${n === 1 ? "" : "s"} → pendientes · revisá y publicá de nuevo`,
-          "err"
-        );
-        return;
-      }
+      // Lo que está en la grilla se publica así. Armar fixture sigue respetando la inscripción;
+      // un cruce cargado a mano (aunque el turno pase la hora de inscripción) no vuelve a pendientes.
       const draft = ctx.fixture.map((m) => cleanMatch(m, {}, season)).filter((m) => m.home || m.away);
       const draftLive = draft.filter((m) => !isPending(m) && !m.dupHold);
       const draftPending = draft.filter((m) => isPending(m));
