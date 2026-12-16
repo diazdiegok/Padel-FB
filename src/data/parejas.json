@@ -1298,8 +1298,10 @@
     "p1": "Raquel Habitzreuter",
     "p2": "Valeria Basa",
     "days": {
-      "Miércoles": "15:00 - 23:00",
-      "Viernes": "15:00 - 23:00"
+      "Martes": "16:00 - 22:00",
+      "Miércoles": "16:00 - 22:00",
+      "Jueves": "16:00 - 22:00",
+      "Viernes": "16:00 - 22:00"
     },
     "note": ""
   },
