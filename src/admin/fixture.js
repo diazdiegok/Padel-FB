@@ -1527,7 +1527,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     );
   }
 
-  function renderTable() {
+  /** gridOnly: el buscador solo repinta la grilla. El render completo recalcula recuperan y es lo que trababa cada letra. */
+  function renderTable({ gridOnly = false } = {}) {
     const live = isLiveWeek(filterTemp, filterWeek);
     const detail = $("fx-detail");
     if (detail) detail.hidden = false;
@@ -1552,8 +1553,10 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     if (add) add.hidden = !hasGames;
     if (bar) bar.hidden = !live;
     if (dl) dl.hidden = !filterWeek;
-    renderAdvanced();
-    renderNewMatch();
+    if (!gridOnly) {
+      renderAdvanced();
+      renderNewMatch();
+    }
     const sched = scheduleOpts();
 
     if (!live) {
@@ -1590,7 +1593,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       if ($("fx-sitout-panel")) $("fx-sitout-panel").hidden = true;
       if ($("fx-dup-box")) $("fx-dup-box").hidden = true;
       const filtered = filterGridMatches(arch);
-      renderGridFilters(arch, filtered);
+      if (!gridOnly) renderGridFilters(arch, filtered);
       updateGridCount(weekStats(filterTemp, filterWeek), filtered.shown.length);
       $("fx-body").innerHTML = filtered.shown.length
         ? filtered.shown
@@ -1611,29 +1614,33 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       return;
     }
 
-    parkVisibleRematches();
-    syncRecoveries();
-    renderPending();
-    renderRecover();
-    renderSitOut();
-    renderSitOutPanel();
-    renderDuplicates();
-    ensureContactsLoaded().then((fresh) => {
-      if (!fresh) return;
+    if (!gridOnly) {
+      parkVisibleRematches();
+      syncRecoveries();
       renderPending();
       renderRecover();
       renderSitOut();
+      renderSitOutPanel();
       renderDuplicates();
-    });
+      ensureContactsLoaded().then((fresh) => {
+        if (!fresh) return;
+        renderPending();
+        renderRecover();
+        renderSitOut();
+        renderDuplicates();
+      });
+    }
     const games = ctx.fixture
       .map((m, i) => ({ m, i }))
       .filter(({ m }) => !isPending(m) && !m.dupHold && seasonOf(m) === filterTemp && (m.week || "") === filterWeek)
       .sort((a, b) => compareByDayTime(a.m, b.m));
     const filtered = filterGridMatches(games.map(({ m }) => m));
-    renderGridFilters(
-      games.map(({ m }) => m),
-      filtered
-    );
+    if (!gridOnly) {
+      renderGridFilters(
+        games.map(({ m }) => m),
+        filtered
+      );
+    }
     const shownGames = games.filter(({ m, i }) => filtered.shown.includes(m) || editing === i);
     updateGridCount(weekStats(filterTemp, filterWeek), filtered.shown.length);
     const warnings = renderWarnings(games) || { rematch: new Set(), conflict: new Set() };
@@ -2870,13 +2877,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       const search = e.target.closest("[data-fx-grid-search]");
       if (!search) return;
       gridTerm = search.value;
-      render();
-      const again = $("fx-filters")?.querySelector("[data-fx-grid-search]");
-      if (again) {
-        again.focus();
-        const len = again.value.length;
-        again.setSelectionRange(len, len);
-      }
+      renderTable({ gridOnly: true });
     });
 
     $("fx-sitout")?.addEventListener("click", () => {
