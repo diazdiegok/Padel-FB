@@ -285,15 +285,15 @@ export function recoveryFixtureNote(m) {
   const home = String(m?.recoverFrom || "").trim();
   const away = String(m?.recoverFromAway || "").trim();
   if (!home && !away) return "";
-  if (!home || !away || away === home) return `Recupera ${home || away}`;
-  return `Recupera ${home} y ${away}`;
+  if (!home || !away || away === home) return `Recuperan ${home || away}`;
+  return `Recuperan ${home} y ${away}`;
 }
 
 /** Leyenda de una sola punta. Vacío si esa pareja no está recuperando. */
 export function sideRecoveryNote(m, side) {
   const debt =
     side === "away" ? String(m?.recoverFromAway || "").trim() : String(m?.recoverFrom || "").trim();
-  return debt ? `Recupera ${debt}` : "";
+  return debt ? `Recuperan ${debt}` : "";
 }
 
 /**

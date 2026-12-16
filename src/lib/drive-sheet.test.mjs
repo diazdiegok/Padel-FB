@@ -319,12 +319,12 @@ const oldRecover = {
 const nextRecover = {
   ...oldRecover,
   categoria: "A Masculina",
-  pareja2: "Pamela Velazques / Santino Sayes (Recupera Fecha 2)",
+  pareja2: "Pamela Velazques / Santino Sayes (Recuperan Fecha 2)",
 };
 assert.equal(sameDriveMatch(oldRecover, nextRecover), true, "la leyenda de recupero no duplica el partido");
 const mergedRecover = mergeDriveFixtureRows([oldRecover], [nextRecover]);
 assert.equal(mergedRecover.rows.length, 1);
-assert.match(mergedRecover.rows[0].pareja2, /Recupera Fecha 2/);
+assert.match(mergedRecover.rows[0].pareja2, /Recuperan Fecha 2/);
 assert.equal(mergedRecover.rows[0].categoria, "A Masculina");
 
 console.log("drive-sheet.test.mjs passed");

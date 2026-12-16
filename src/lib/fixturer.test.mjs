@@ -862,7 +862,7 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   };
   const norm = normalizeRecoveryWeeks([{ ...scheduled }]);
   assert.equal(norm.matches[0].week, "Fecha 4", "el recupero armado se ve en la fecha en que se juega");
-  assert.equal(recoveryFixtureNote(scheduled), "Recupera Fecha 2");
+  assert.equal(recoveryFixtureNote(scheduled), "Recuperan Fecha 2");
   const awayDebt = {
     pending: true,
     recoverFrom: "Fecha 1",
@@ -878,17 +878,17 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   assert.equal(taken.debt, "Fecha 1");
   assert.equal(taken.matches.includes(awayDebt), false, "la otra pareja sale de Recuperan");
   const both = { ...covered, recoverFromAway: "Fecha 1" };
-  assert.equal(recoveryFixtureNote(both), "Recupera Fecha 2 y Fecha 1");
-  assert.equal(recoveryFixtureNote({ ...covered, recoverFromAway: "Fecha 2" }), "Recupera Fecha 2");
+  assert.equal(recoveryFixtureNote(both), "Recuperan Fecha 2 y Fecha 1");
+  assert.equal(recoveryFixtureNote({ ...covered, recoverFromAway: "Fecha 2" }), "Recuperan Fecha 2");
   const row = fixtureExportRows([{ ...both, week: "Fecha 4" }])[0];
   assert.equal(row.fecha, "Fecha 4");
   assert.equal(row.categoria, "C Masculina");
-  assert.match(row.pareja1, /\(Recupera Fecha 2\)/);
-  assert.match(row.pareja2, /\(Recupera Fecha 1\)/);
+  assert.match(row.pareja1, /\(Recuperan Fecha 2\)/);
+  assert.match(row.pareja2, /\(Recuperan Fecha 1\)/);
   const onlyAway = fixtureExportRows([{ ...covered, week: "Fecha 4", recoverFrom: "", recoverFromAway: "Fecha 2" }])[0];
   assert.equal(onlyAway.categoria, "C Masculina");
   assert.doesNotMatch(onlyAway.pareja1, /Recupera/);
-  assert.match(onlyAway.pareja2, /\(Recupera Fecha 2\)/);
+  assert.match(onlyAway.pareja2, /\(Recuperan Fecha 2\)/);
 
   const f1 = { week: "Fecha 1", temp: "T5", cat: "C Masculina", home: alem, away: "Otra / Pareja" };
   const f2 = { week: "Fecha 2", temp: "T5", cat: "C Masculina", home: "Otra / A", away: "Otra / B" };
@@ -1038,7 +1038,7 @@ function pairsMatchSafe(a, b) {
   const left = again.matches.filter((m) => isMakeupPending(m) && m.home === pamela);
   assert.equal(left.length, 1, "no se rearma la fecha ya recuperada");
   assert.equal(left[0].recoverFrom, "Fecha 4");
-  assert.equal(recoveryFixtureNote(covered), "Recupera Fecha 3");
+  assert.equal(recoveryFixtureNote(covered), "Recuperan Fecha 3");
 
   const soloCovered = { ...covered, recoverFromAway: "" };
   const only = takeOpponentRecovery(
