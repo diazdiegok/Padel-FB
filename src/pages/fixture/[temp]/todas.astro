@@ -141,7 +141,7 @@ const openCount = list.filter((m) => !m.played).length;
     }
     function recoverTag(debt) {
       const from = String(debt || "").trim();
-      return from ? `<span class="pair-recover">Recuperan ${esc(from)}</span>` : "";
+      return from ? `<span class="pair-recover">(Recuperan ${esc(from)})</span>` : "";
     }
     function pairName(name) {
       const label = String(name || "").trim();

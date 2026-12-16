@@ -636,7 +636,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   function pairWithRecovery(name, debt) {
     const label = escAttr(name || "—");
     const from = String(debt || "").trim();
-    return from ? `${label}<span class="fx-pair-recover">Recuperan ${escAttr(from)}</span>` : label;
+    return from ? `${label}<span class="fx-pair-recover">(Recuperan ${escAttr(from)})</span>` : label;
   }
 
   async function ensureContactsLoaded() {
@@ -728,7 +728,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         .map(({ m, i }) => {
           const from = m.recoverFrom || m.week || "";
           return `<div class="fx-recover-debt">
-            <p class="admin-help" style="margin:8px 0 0">Recuperan ${escAttr(from)}</p>
+            <p class="admin-help" style="margin:8px 0 0">(Recuperan ${escAttr(from)})</p>
             ${coverActions(i, m, { makeup: true, cat })}
           </div>`;
         })
@@ -3121,8 +3121,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         }
         if (wasMakeup || taken.debt) {
           const who = [];
-          if (String(next.recoverFrom || "").trim()) who.push(`${next.home} · Recuperan ${next.recoverFrom}`);
-          if (String(next.recoverFromAway || "").trim()) who.push(`${next.away} · Recuperan ${next.recoverFromAway}`);
+          if (String(next.recoverFrom || "").trim()) who.push(`${next.home} (Recuperan ${next.recoverFrom})`);
+          if (String(next.recoverFromAway || "").trim()) who.push(`${next.away} (Recuperan ${next.recoverFromAway})`);
           toast(
             `${who.length ? `${who.join(" · ")} · ` : ""}queda en el fixture de ${playingWeek} · ${courtOptionText(opt)}`,
             "ok"
