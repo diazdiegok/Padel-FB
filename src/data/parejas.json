@@ -1194,8 +1194,10 @@
     "p1": "Pamela Velazques",
     "p2": "Santino Sayes",
     "days": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
+      "Lunes": "15:30 - 21:00",
+      "Miércoles": "15:30 - 21:00",
+      "Jueves": "15:30 - 21:00",
+      "Viernes": "15:30 - 21:00"
     },
     "note": "",
     "source": "admin"
@@ -1499,5 +1501,21 @@
       "Sábado": "09:00 - 12:00"
     },
     "note": "Este martes 8 feriado no estamos en la ciudad"
+  },
+  {
+    "id": "pmxngoxbn58ee",
+    "createdAt": "2026-12-14T16:03:06.035Z",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "p1": "Emiliano Politi",
+    "p2": "Matias Romeou",
+    "days": {
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
+    },
+    "note": "",
+    "source": "admin"
   }
 ]

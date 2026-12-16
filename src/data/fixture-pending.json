@@ -2,11 +2,51 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Martes 17:00 - 22:00 · Jueves 17:00 - 22:00 · Viernes 17:00 - 22:00",
+    "avail": "Viernes 14:00 - 22:00",
     "days": {
-      "Martes": "17:00 - 22:00",
-      "Jueves": "17:00 - 22:00",
-      "Viernes": "17:00 - 22:00"
+      "Viernes": "14:00 - 22:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Denis Márquez / Omar Ramira",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 20:30 - 22:30 · Viernes 20:00 - 22:30",
+    "days": {
+      "Lunes": "20:30 - 22:30",
+      "Viernes": "20:00 - 22:30"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Valentin Beltzer / Ariel Jaureguiberry",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 18:00 - 20:00 · Viernes 18:00 - 21:00",
+    "days": {
+      "Lunes": "18:00 - 20:00",
+      "Viernes": "18:00 - 21:00"
     },
     "week": "Fecha 5",
     "day": "",
@@ -16,7 +56,30 @@
     "time": "",
     "venue": "",
     "court": "",
-    "home": "Daiana Bastidas / Jesica Michelin",
+    "home": "Andrea Scoreanzi / Gisela Mansilla",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Miércoles 18:00 - 00:00 · Jueves 18:00 - 00:00 · Viernes 18:00 - 00:00 · Sábado 10:00 - 18:00",
+    "days": {
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "18:00 - 00:00",
+      "Viernes": "18:00 - 00:00",
+      "Sábado": "10:00 - 18:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Jorgelina Garbarino / Laura Ramírez Kunzi",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
@@ -40,74 +103,6 @@
     "venue": "",
     "court": "",
     "home": "Morena Jaureguiberry / Mariela Jaureguiberry",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Martes 08:00 - 21:00 · Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
-    "days": {
-      "Martes": "08:00 - 21:00",
-      "Miércoles": "11:00 - 21:00",
-      "Jueves": "08:00 - 20:00",
-      "Viernes": "08:00 - 19:00",
-      "Sábado": "08:00 - 14:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Manuela Vinuales / Delfina Vinuales",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 19:00 - 22:00 · Miércoles 19:00 - 22:00 · Viernes 19:30 - 22:00",
-    "days": {
-      "Lunes": "19:00 - 22:00",
-      "Miércoles": "19:00 - 22:00",
-      "Viernes": "19:30 - 22:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Micaela González / Daiana Romero",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Jueves 18:00 - 20:00 · Viernes 20:00 - 22:30 · Sábado 09:00 - 13:00",
-    "days": {
-      "Jueves": "18:00 - 20:00",
-      "Viernes": "20:00 - 22:30",
-      "Sábado": "09:00 - 13:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Lucia Rausch / Luciana Marconi",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
@@ -399,10 +394,12 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 15:30 - 18:00 · Jueves 20:00 - 23:00",
+    "avail": "Lunes 15:30 - 21:00 · Miércoles 15:30 - 21:00 · Jueves 15:30 - 21:00 · Viernes 15:30 - 21:00",
     "days": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
+      "Lunes": "15:30 - 21:00",
+      "Miércoles": "15:30 - 21:00",
+      "Jueves": "15:30 - 21:00",
+      "Viernes": "15:30 - 21:00"
     },
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 5",
@@ -1145,27 +1142,6 @@
   },
   {
     "pending": true,
-    "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
-    "avail": "Lunes 15:30 - 18:00 · Jueves 20:00 - 23:00",
-    "days": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Pamela Velazques / Santino Sayes",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 19:00 - 21:30 · Miércoles 18:30 - 21:30 · Jueves 19:00 - 21:30 · Viernes 18:00 - 20:00 · Sábado 16:00 - 18:00",
     "days": {
@@ -1212,28 +1188,6 @@
   },
   {
     "pending": true,
-    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 20:00 - 21:30 · Miércoles 20:00 - 21:30 · Viernes 20:00 - 21:30",
-    "days": {
-      "Lunes": "20:00 - 21:30",
-      "Miércoles": "20:00 - 21:30",
-      "Viernes": "20:00 - 21:30"
-    },
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Miguel Darío Screpis / Facundo Roberto Capatto",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Tiene 0 partidos en Fecha 4. Recupera esa fecha.",
     "avail": "Lunes 20:00 - 23:00 · Martes 20:00 - 22:00 · Viernes 20:00 - 00:00",
     "days": {
@@ -1258,6 +1212,106 @@
   },
   {
     "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 23:00 · Martes 21:30 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 21:30 - 23:00",
+    "days": {
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
+    },
+    "recoverFrom": "Fecha 1",
+    "recoveredIn": "Fecha 5",
+    "week": "Fecha 1",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Emiliano Politi / Matias Romeou",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 23:00 · Martes 21:30 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 21:30 - 23:00",
+    "days": {
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
+    },
+    "recoverFrom": "Fecha 2",
+    "recoveredIn": "Fecha 5",
+    "week": "Fecha 2",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Emiliano Politi / Matias Romeou",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 23:00 · Martes 21:30 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 21:30 - 23:00",
+    "days": {
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
+    },
+    "recoverFrom": "Fecha 3",
+    "recoveredIn": "Fecha 5",
+    "week": "Fecha 3",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Emiliano Politi / Matias Romeou",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Tiene 0 partidos en Fecha 4. Recupera esa fecha.",
+    "avail": "Lunes 18:00 - 23:00 · Martes 21:30 - 00:00 · Miércoles 18:00 - 00:00 · Jueves 21:30 - 23:00",
+    "days": {
+      "Lunes": "18:00 - 23:00",
+      "Martes": "21:30 - 00:00",
+      "Miércoles": "18:00 - 00:00",
+      "Jueves": "21:30 - 23:00"
+    },
+    "recoverFrom": "Fecha 4",
+    "recoveredIn": "Fecha 5",
+    "week": "Fecha 4",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Emiliano Politi / Matias Romeou",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
     "reason": "No se presentó (W.O.).",
     "avail": "Lunes 16:30 - 20:30 · Viernes 16:00 - 21:00 · Sábado 15:00 - 20:00",
     "days": {
@@ -1265,6 +1319,8 @@
       "Viernes": "16:00 - 21:00",
       "Sábado": "15:00 - 20:00"
     },
+    "woKey": "T5|jeronimo acuna lucio acuna|Fecha 2|wo",
+    "woWinner": "Diego Ramirez / Martin Rondan",
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
@@ -1292,6 +1348,8 @@
       "Viernes": "18:00 - 00:00",
       "Sábado": "18:00 - 00:00"
     },
+    "woKey": "T5|soraya campostrini labour catalina otamendi|Fecha 2|wo",
+    "woWinner": "Milagros Solaro / Ana Paula Croce",
     "recoverFrom": "Fecha 2",
     "week": "Fecha 2",
     "day": "",
@@ -1316,6 +1374,8 @@
       "Viernes": "18:30 - 23:00",
       "Sábado": "09:30 - 20:00"
     },
+    "woKey": "T5|florencia gabriela esquivel natalia ivana frickel|Fecha 2|wo",
+    "woWinner": "Lucia Rausch / Luciana Marconi",
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 2",
@@ -1341,6 +1401,8 @@
       "Jueves": "18:00 - 23:00",
       "Viernes": "18:00 - 23:00"
     },
+    "woKey": "T5|morena jaureguiberry mariela jaureguiberry|Fecha 3|wo",
+    "woWinner": "Rocio Feltes / Sofia Kamlopky",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
@@ -1367,6 +1429,8 @@
       "Jueves": "19:30 - 22:30",
       "Viernes": "19:30 - 22:30"
     },
+    "woKey": "T5|ramiro romero angelica alcaraz|Fecha 3|wo",
+    "woWinner": "Valentino Sánchez / Thiago Rivera",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 3",
@@ -1392,6 +1456,8 @@
       "Miércoles": "20:30 - 00:00",
       "Jueves": "20:30 - 00:00"
     },
+    "woKey": "T5|milton reatto joaquin lucero|Fecha 4|wo",
+    "woWinner": "Ramiro Romero / Angelica Alcaraz",
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
@@ -1418,6 +1484,8 @@
       "Viernes": "17:00 - 22:00",
       "Sábado": "15:00 - 20:00"
     },
+    "woKey": "T5|matias minigutti omar izza|Fecha 4|wo",
+    "woWinner": "Martin Mendez / Diego Godoy",
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
@@ -1436,11 +1504,15 @@
   {
     "pending": true,
     "reason": "No se presentó (W.O.).",
-    "avail": "Lunes 15:30 - 18:00 · Jueves 20:00 - 23:00",
+    "avail": "Lunes 15:30 - 21:00 · Miércoles 15:30 - 21:00 · Jueves 15:30 - 21:00 · Viernes 15:30 - 21:00",
     "days": {
-      "Lunes": "15:30 - 18:00",
-      "Jueves": "20:00 - 23:00"
+      "Lunes": "15:30 - 21:00",
+      "Miércoles": "15:30 - 21:00",
+      "Jueves": "15:30 - 21:00",
+      "Viernes": "15:30 - 21:00"
     },
+    "woKey": "T5|pamela velazques santino sayes|Fecha 4|wo",
+    "woWinner": "Imanol Agnoli / Hernan Masine",
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 5",
     "week": "Fecha 4",
