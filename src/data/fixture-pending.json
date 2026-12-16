@@ -2,6 +2,26 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Viernes 14:00 - 22:00",
+    "days": {
+      "Viernes": "14:00 - 22:00"
+    },
+    "week": "Fecha 5",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "A Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Denis Márquez / Omar Ramira",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 20:30 - 22:30 · Viernes 20:00 - 22:30",
     "days": {
       "Lunes": "20:30 - 22:30",
