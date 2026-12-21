@@ -1,6 +1,29 @@
 [
   {
     "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 18:00 - 22:30 · Martes 18:00 - 22:30 · Miércoles 18:00 - 22:30 · Jueves 18:00 - 22:30",
+    "days": {
+      "Lunes": "18:00 - 22:30",
+      "Martes": "18:00 - 22:30",
+      "Miércoles": "18:00 - 22:30",
+      "Jueves": "18:00 - 22:30"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Gonzalo Fabian Bircher / Leonardo Javier Maggioni",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
     "reason": "Tiene 0 partidos en Fecha 4. Recupera esa fecha.",
     "avail": "Lunes 20:00 - 21:30 · Miércoles 20:00 - 21:30 · Viernes 20:00 - 21:30",
     "days": {
@@ -64,28 +87,6 @@
     "venue": "",
     "court": "",
     "home": "Nestor Sione / Ulises Almarante",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 18:00 - 22:00 · Miércoles 18:00 - 22:00 · Jueves 18:00 - 22:00",
-    "days": {
-      "Lunes": "18:00 - 22:00",
-      "Miércoles": "18:00 - 22:00",
-      "Jueves": "18:00 - 22:00"
-    },
-    "week": "Fecha 6",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Cristian Fontana / Pablo Ramos",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
