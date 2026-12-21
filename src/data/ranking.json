@@ -8861,7 +8861,7 @@
     "pts": 4,
     "pj": 5,
     "dif": -6,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9095,7 +9095,7 @@
     "pts": 6,
     "pj": 5,
     "dif": -3,
-    "pos": 18,
+    "pos": 19,
     "temp": "T5"
   },
   {
@@ -9131,7 +9131,7 @@
     "pts": 3,
     "pj": 3,
     "dif": -2,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9203,7 +9203,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 20,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -9227,10 +9227,10 @@
   {
     "name": "Mariano Markowsky / Niki García",
     "cat": "A Masculina",
-    "pts": 2,
-    "pj": 3,
-    "dif": -4,
-    "pos": 13,
+    "pts": 5,
+    "pj": 4,
+    "dif": -2,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9248,7 +9248,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -2,
-    "pos": 22,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9380,10 +9380,10 @@
   {
     "name": "Lucia Rausch / Luciana Marconi",
     "cat": "C Femenino",
-    "pts": 3,
-    "pj": 4,
-    "dif": -4,
-    "pos": 24,
+    "pts": 6,
+    "pj": 5,
+    "dif": -2,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9401,7 +9401,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 21,
+    "pos": 22,
     "temp": "T5"
   },
   {
@@ -9518,7 +9518,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -2,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9644,7 +9644,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 19,
+    "pos": 20,
     "temp": "T5"
   },
   {
@@ -9653,7 +9653,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 23,
+    "pos": 24,
     "temp": "T5"
   },
   {
@@ -9689,7 +9689,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   }
 ]
