@@ -1200,7 +1200,9 @@
       "Viernes": "15:30 - 21:00"
     },
     "note": "",
-    "source": "admin"
+    "source": "admin",
+    "abandoned": true,
+    "abandonedAt": "2026-12-21T14:26:42.138Z"
   },
   {
     "id": "pmwl7tras11df",
