@@ -3040,6 +3040,7 @@
     "flexAvail": true
   },
   {
+    "recoverFromAway": "Fecha 4",
     "week": "Fecha 6",
     "day": "Lunes",
     "date": "",
@@ -3048,10 +3049,11 @@
     "time": "17:00 - 18:30",
     "venue": "Americas Padel",
     "court": "Cancha 1",
-    "home": "José Luis López / Martín Leguizamón",
-    "away": "Diego Ramirez / Martin Rondan",
+    "home": "Diego Ramirez / Martin Rondan",
+    "away": "Miguel Darío Screpis / Facundo Roberto Capatto",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 6",

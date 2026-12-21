@@ -2,6 +2,28 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 16:30 - 19:00 · Martes 16:30 - 19:00 · Jueves 16:30 - 19:00",
+    "days": {
+      "Lunes": "16:30 - 19:00",
+      "Martes": "16:30 - 19:00",
+      "Jueves": "16:30 - 19:00"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "José Luis López / Martín Leguizamón",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 21:00 - 23:00 · Jueves 21:00 - 23:00 · Viernes 21:00 - 23:00 · Sábado 09:00 - 12:00",
     "days": {
       "Lunes": "21:00 - 23:00",
@@ -610,30 +632,6 @@
     "venue": "",
     "court": "",
     "home": "Florencia Cavallaro / Luisina Yancovich",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 20:00 - 21:30 · Miércoles 20:00 - 21:30 · Viernes 20:00 - 21:30",
-    "days": {
-      "Lunes": "20:00 - 21:30",
-      "Miércoles": "20:00 - 21:30",
-      "Viernes": "20:00 - 21:30"
-    },
-    "recoverFrom": "Fecha 4",
-    "recoveredIn": "Fecha 6",
-    "week": "Fecha 4",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Miguel Darío Screpis / Facundo Roberto Capatto",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
@@ -1695,33 +1693,6 @@
     "venue": "",
     "court": "",
     "home": "Pablo Cerdan / Mario Oviedo",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 20:00 - 21:30 · Miércoles 20:00 - 21:30 · Viernes 20:00 - 21:30",
-    "days": {
-      "Lunes": "20:00 - 21:30",
-      "Miércoles": "20:00 - 21:30",
-      "Viernes": "20:00 - 21:30"
-    },
-    "homeDays": {
-      "Lunes": "20:00 - 21:30",
-      "Miércoles": "20:00 - 21:30",
-      "Viernes": "20:00 - 21:30"
-    },
-    "week": "Fecha 6",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Miguel Darío Screpis / Facundo Roberto Capatto",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
