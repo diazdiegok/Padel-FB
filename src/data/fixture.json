@@ -3473,5 +3473,20 @@
     "away": "Florencia Cavallaro / Luisina Yancovich",
     "result": "",
     "appliedResult": ""
+  },
+  {
+    "week": "Fecha 6",
+    "day": "Lunes",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "17:00 - 18:30",
+    "venue": "Americas Padel",
+    "court": "Cancha 1",
+    "home": "Diego Ramirez / Martin Rondan",
+    "away": "Miguel Darío Screpis / Facundo Roberto Capatto",
+    "result": "",
+    "appliedResult": "",
+    "flexAvail": true
   }
 ]
