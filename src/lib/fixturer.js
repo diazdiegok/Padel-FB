@@ -158,6 +158,21 @@ export function countPairMatches(name, cat, temp, pools = []) {
   return n;
 }
 
+/** PJ de cada pareja, una sola pasada. La clave es nombre plegado + categoría + temporada. */
+export function pairPjIndex(pairs = [], pools = [], temp = "") {
+  const season = String(temp || "").toUpperCase();
+  const index = new Map();
+  for (const p of pairs || []) {
+    if (!p?.p1 || !p?.p2) continue;
+    const label = pairLabel(p);
+    const cat = p.cat || "";
+    const key = `${fold(label)}|${cat}|${season}`;
+    if (index.has(key)) continue;
+    index.set(key, countPairMatches(label, cat, season, pools));
+  }
+  return index;
+}
+
 /**
  * El borrador de una fecha reemplaza lo ya publicado de esa misma fecha.
  * Así, pasar un partido a pendiente baja el PJ en el admin antes de publicar.
@@ -838,7 +853,7 @@ export function releaseRecoveryDebt(matches = [], makeup) {
 }
 
 /** Candidatas de la misma categoría para cubrir un pendiente (doble jornada ok; tope 12 PJ). */
-export function coverCandidates({ match, pairs = [], pools = [], temp = "" } = {}) {
+export function coverCandidates({ match, pairs = [], pools = [], temp = "", pjIndex = null } = {}) {
   if (!match || !String(match.home || "").trim()) return [];
   const season = String(temp || match.temp || "").toUpperCase();
   const cat = match.cat || "";
@@ -852,7 +867,8 @@ export function coverCandidates({ match, pairs = [], pools = [], temp = "" } = {
     if (isPlaceholderPair(label) || pairsMatch(label, match.home)) continue;
     const key = fold(label);
     if (seen.has(key)) continue;
-    const pj = countPairMatches(label, cat, season, pools);
+    const cached = pjIndex?.get(`${key}|${cat}|${season}`);
+    const pj = cached == null ? countPairMatches(label, cat, season, pools) : cached;
     if (pj >= MAX_PAIR_MATCHES) continue;
     seen.add(key);
     out.push({ label, pj, cat: p.cat });
