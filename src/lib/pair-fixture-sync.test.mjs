@@ -191,12 +191,15 @@ const pairs = [
     pairs
   );
   const mariano = rows.find((r) => pairsMatch(r.home, "Mariano Markowsky / Niki García"));
-  const pamela = rows.find((r) => pairsMatch(r.home, "Pamela Velazques / Santino Sayes"));
+  const pamelaRecover = rows.find((r) => pairsMatch(r.home, "Pamela Velazques / Santino Sayes") && r.recoverFrom);
+  const pamelaLive = rows.find((r) => pairsMatch(r.home, "Pamela Velazques / Santino Sayes") && !r.recoverFrom);
+  assert.equal(rows.length, 3);
   assert.equal(mariano.week, "Fecha 5");
   assert.equal(mariano.recoverFrom, undefined, "la pendiente vuelve a Pendientes");
-  assert.equal(pamela.recoverFrom, "Fecha 2");
-  assert.equal(pamela.recoveredIn, "Fecha 5");
-  assert.equal(pamela.week, "Fecha 2", "la que recuperaba vuelve a Recuperan fecha");
+  assert.equal(pamelaRecover.recoverFrom, "Fecha 2");
+  assert.equal(pamelaRecover.recoveredIn, "Fecha 5");
+  assert.equal(pamelaRecover.week, "Fecha 2", "la que recuperaba vuelve a Recuperan fecha");
+  assert.equal(pamelaLive.week, "Fecha 5", "también sigue pendiente el partido de la fecha en juego");
 }
 
 {
@@ -213,12 +216,13 @@ const pairs = [
     },
     pairs
   );
-  assert.equal(rows.length, 2);
-  assert.ok(rows.every((r) => r.recoverFrom && r.recoveredIn === "Fecha 5"));
+  assert.equal(rows.length, 4);
+  assert.equal(rows.filter((r) => r.recoverFrom && r.recoveredIn === "Fecha 5").length, 2);
   assert.deepEqual(
-    rows.map((r) => r.recoverFrom).sort(),
+    rows.filter((r) => r.recoverFrom).map((r) => r.recoverFrom).sort(),
     ["Fecha 1", "Fecha 3"]
   );
+  assert.equal(rows.filter((r) => !r.recoverFrom && r.week === "Fecha 5").length, 2);
 }
 
 {

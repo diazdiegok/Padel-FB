@@ -50,6 +50,33 @@
   },
   {
     "pending": true,
+    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
+    "avail": "Lunes 20:00 - 21:30 · Miércoles 20:00 - 21:30 · Viernes 20:00 - 21:30",
+    "days": {
+      "Lunes": "20:00 - 21:30",
+      "Miércoles": "20:00 - 21:30",
+      "Viernes": "20:00 - 21:30"
+    },
+    "homeDays": {
+      "Lunes": "20:00 - 21:30",
+      "Miércoles": "20:00 - 21:30",
+      "Viernes": "20:00 - 21:30"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Miguel Darío Screpis / Facundo Roberto Capatto",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 16:30 - 19:00 · Martes 16:30 - 19:00 · Jueves 16:30 - 19:00",
     "days": {

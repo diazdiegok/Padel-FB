@@ -110,6 +110,17 @@ import {
 
 const isPending = (m) => isPendingMatch(m);
 
+function pendingAlreadyListed(rows, row, ignore) {
+  return (rows || []).some((m) => {
+    if (!m || m === ignore || !isPendingMatch(m)) return false;
+    if (String(m.temp || "").toUpperCase() !== String(row.temp || "").toUpperCase()) return false;
+    if ((m.cat || "") !== (row.cat || "")) return false;
+    if ((m.week || "") !== (row.week || "")) return false;
+    if (String(m.recoverFrom || "") !== String(row.recoverFrom || "")) return false;
+    return pairsMatch(m.home, row.home);
+  });
+}
+
 /** Orden de tabla: Lunes→Sábado, luego horario de inicio, luego complejo/cancha. */
 function timeStartMinutes(time) {
   const m = String(time || "").match(/(\d{1,2})\s*[:.]\s*(\d{2})/);
@@ -3275,7 +3286,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
           toast("No se pudieron armar las pendientes.", "err");
           return;
         }
-        ctx.fixture.splice(i, 1, ...pendingRows);
+        const kept = pendingRows.filter((row) => !pendingAlreadyListed(ctx.fixture, row, match));
+        ctx.fixture.splice(i, 1, ...kept);
         coverDraft.clear();
         noteRestoredRows(pendingRows);
         shell.markDirty("fixture");
@@ -3376,7 +3388,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         toast("No se pudieron armar las dos pendientes.", "err");
         return;
       }
-      ctx.fixture.splice(i, 1, ...pendingRows);
+      const kept = pendingRows.filter((row) => !pendingAlreadyListed(ctx.fixture, row, match));
+      ctx.fixture.splice(i, 1, ...kept);
       editing = -1;
       noteRestoredRows(pendingRows);
       shell.markDirty("fixture");
