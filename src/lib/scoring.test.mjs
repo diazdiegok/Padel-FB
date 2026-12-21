@@ -113,6 +113,22 @@ import { pairEdits } from "./pair-fixture-sync.js";
   assert.equal(playersMatch("Ana Paula Croce", "Ana Croce"), true);
   assert.equal(playersMatch("Martin Mendez", "Martin Rondan"), false, "mismo nombre ≠ misma persona");
   assert.equal(playersMatch("Diego Godoy", "Diego Ramirez"), false);
+  assert.equal(playersMatch("Sebastian Rodriguez", "Joaquin Rodriguez"), true, "el buscador de parejas sigue mirando el apellido");
+  const { sameContinuingPlayer, soleContinuingPair } = await import("./scoring.js");
+  assert.equal(sameContinuingPlayer("Gonzalo Barbero", "Gonzalo Barbero"), true);
+  assert.equal(sameContinuingPlayer("Ana Paula Croce", "Ana Croce"), true);
+  assert.equal(
+    sameContinuingPlayer("Sebastian Rodriguez", "Joaquin Rodriguez"),
+    false,
+    "cambiar de compañero no une a dos jugadores solo por el apellido"
+  );
+  assert.equal(
+    soleContinuingPair("Sebastian Rodriguez / Gonzalo Barbero", [
+      "Daian Maldonado / Gonzalo Barbero",
+      "Francisco Espinoza / Joaquin Rodriguez",
+    ]),
+    "Daian Maldonado / Gonzalo Barbero"
+  );
   assert.equal(
     pairsMatch("Martin Mendez / Diego Godoy", "Diego Ramirez / Martin Rondan"),
     false,

@@ -518,6 +518,7 @@ const pairs = [
   const pairs = [
     { id: "g", temp, cat: "B Masculina", p1: "Daian Maldonado", p2: "Gonzalo Barbero" },
     { id: "r", temp, cat: "B Masculina", p1: "Ramiro Romero", p2: "Angelica Alcaraz" },
+    { id: "e", temp, cat: "B Masculina", p1: "Francisco Espinoza", p2: "Joaquin Rodriguez" },
   ];
   const matches = [
     {

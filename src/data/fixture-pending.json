@@ -1607,24 +1607,6 @@
   },
   {
     "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 5. Recupera esa fecha.",
-    "recoverFrom": "Fecha 5",
-    "recoveredIn": "Fecha 6",
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Sebastian Rodriguez / Gonzalo Barbero",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
     "avail": "Martes 16:00 - 21:00 · Jueves 16:00 - 21:00",
     "days": {
