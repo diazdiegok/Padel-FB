@@ -75,8 +75,11 @@ export function confirmModal({ title, body, confirmLabel = "Confirmar", danger =
     };
     okBtn.onclick = () => cleanup(true);
     cancelBtn.onclick = () => cleanup(false);
-    dialog.onclose = () => cleanup(false);
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+    // Si venimos de otro modal, su evento close llega después: no tiene que cancelar este.
+    setTimeout(() => {
+      if (!settled) dialog.onclose = () => cleanup(false);
+    }, 0);
     // Confirmar a la vista (en angosto a veces quedaba cortado a la derecha).
     requestAnimationFrame(() => okBtn.scrollIntoView({ block: "nearest", inline: "nearest" }));
   });
@@ -128,8 +131,11 @@ export function choiceModal({ title, body, choices = [], cancelLabel = "Cancelar
       cleanup(btn.dataset.choiceId || null);
     };
     cancelBtn.onclick = () => cleanup(null);
-    dialog.onclose = () => cleanup(null);
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+    // El cierre del modal anterior llega después y no tiene que cancelar esta elección.
+    setTimeout(() => {
+      if (!settled) dialog.onclose = () => cleanup(null);
+    }, 0);
   });
 }
 
@@ -224,8 +230,10 @@ export function noticeModal({ title, body, confirmLabel = "Listo" }) {
       resolve();
     };
     okBtn.onclick = () => cleanup();
-    dialog.onclose = () => cleanup();
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+    setTimeout(() => {
+      if (!settled) dialog.onclose = () => cleanup();
+    }, 0);
   });
 }
 
