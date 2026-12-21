@@ -513,6 +513,19 @@ export function splitMatchToPending(match, pairs = []) {
       row.recoverFrom = debt;
       row.recoveredIn = playing;
       out.push(row);
+      // Recuperar una fecha anterior no juega la fecha en curso: esa sigue pendiente.
+      if (playing && playing !== debt) {
+        out.push(
+          asPending({
+            week: playing,
+            temp,
+            cat: entry?.cat || cat,
+            home,
+            reason: "Partido marcado como pendiente desde el fixture.",
+            days: entry?.days,
+          })
+        );
+      }
       continue;
     }
     out.push(

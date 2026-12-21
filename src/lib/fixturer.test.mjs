@@ -331,6 +331,31 @@ console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "))
   assert.ok(!out2.includes(makeup));
 }
 
+// Si quien cubre solo recupera una fecha anterior, su pendiente de esta fecha sigue.
+{
+  const screpisPending = {
+    week: "Fecha 6",
+    temp: "T5",
+    cat: "B Masculina",
+    home: "Miguel Darío Screpis / Facundo Roberto Capatto",
+    away: PENDING_AWAY,
+    pending: true,
+  };
+  const covered = {
+    week: "Fecha 6",
+    temp: "T5",
+    cat: "B Masculina",
+    home: "Diego Ramirez / Martin Rondan",
+    away: screpisPending.home,
+    recoverFromAway: "Fecha 4",
+  };
+  const out = absorbCoveredPending([screpisPending, covered], covered, screpisPending.home);
+  assert.ok(out.includes(screpisPending), "recuperar Fecha 4 no saca el pendiente de Fecha 6");
+  const live = { ...covered, recoverFromAway: "" };
+  const gone = absorbCoveredPending([screpisPending, live], live, screpisPending.home);
+  assert.ok(!gone.includes(screpisPending), "si el partido es fecha en juego, el pendiente de esa fecha sale");
+}
+
 // Cubrir pendiente / recupero con un rival ya enfrentado → rematchWeeks (Duplicados).
 {
   const played = {

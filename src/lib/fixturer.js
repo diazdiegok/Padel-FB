@@ -121,6 +121,14 @@ function samePendingKind(a, b) {
   return pendingKind(a) === pendingKind(b);
 }
 
+/** El pendiente sale solo si este partido cubre esa misma fecha para la pareja. */
+function pendingCoveredByMatch(pending, covered, name) {
+  if (!samePendingKind(pending, covered)) return false;
+  if (pendingKind(pending) === "makeup") return true;
+  const credit = weekCreditForPair(covered, name);
+  return !!credit && credit === String(pending.week || "").trim();
+}
+
 /** Partidos contables (ambas puntas reales) de una pareja en la temporada. */
 export function countPairMatches(name, cat, temp, pools = []) {
   if (!String(name || "").trim() || isPlaceholderPair(name)) return 0;
@@ -181,8 +189,8 @@ export function absorbCoveredPending(matches = [], covered, coverLabel = "") {
     if (!isPendingMatch(m)) return true;
     if ((m.week || "") !== week) return true;
     if (String(m.temp || "").toUpperCase() !== temp) return true;
-    if (home && pairsMatch(m.home, home)) return !samePendingKind(m, covered);
-    if (cover && !isPlaceholderPair(cover) && pairsMatch(m.home, cover)) return !samePendingKind(m, covered);
+    if (home && pairsMatch(m.home, home)) return !pendingCoveredByMatch(m, covered, home);
+    if (cover && !isPlaceholderPair(cover) && pairsMatch(m.home, cover)) return !pendingCoveredByMatch(m, covered, cover);
     return true;
   });
 }
