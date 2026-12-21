@@ -237,10 +237,11 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     const arch = (ctx.results || []).filter((m) => seasonOf(m) === temp && (m.week || "") === week);
     const games = (live.length ? live : arch).filter((m) => !isPending(m) && !m.dupHold && isRealPairMatch(m));
     const pending = live.filter((m) => isPending(m) && !isMakeupPending(m) && !isNotPlaying(m)).length;
-    const recovering = groupedRecover(
-      seasonRows.filter(
-        (m) => isMakeupPending(m) && ((m.recoveredIn || "") === week || (!m.recoveredIn && (m.week || "") === week))
-      )
+    const recovering = seasonRows.filter(
+      (m) =>
+        isMakeupPending(m) &&
+        !isNotPlaying(m) &&
+        ((m.recoveredIn || "") === week || (!m.recoveredIn && (m.week || "") === week))
     ).length;
     const duplicates = seasonRows.filter((m) => {
       if (!m.dupHold || !isRealPairMatch(m)) return false;
@@ -905,7 +906,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   function renderRecover() {
     const box = $("fx-recover-box");
     if (!box) return;
-    const groups = groupedRecover(recoverRows());
+    const rows = recoverRows();
+    const groups = groupedRecover(rows);
     const cats = [...new Set(groups.map((g) => g.cat || "Sin categoría"))];
     const open = foldOpen.has("recover");
     const body = !open
@@ -925,8 +927,8 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       key: "recover",
       title: "Recuperan fecha",
       tone: "is-recover",
-      count: groups.length,
-      help: "Vienen de pendientes y de recuperan de la fecha anterior. Si deben más de una, el nombre lleva (2) y no se repite.",
+      count: rows.length,
+      help: "Total de partidos a recuperar. Si una pareja debe más de una fecha, el nombre lleva (2) y no se repite.",
       body,
     });
   }
