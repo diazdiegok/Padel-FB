@@ -1,6 +1,6 @@
 import { DAYS, isAbandonedPair, pairLabel } from "./disponibilidad.js";
 import { weekKey, weekNumber } from "./liga.js";
-import { findPairIndex, fold, pairsMatch, parseWalkover, playersMatch, splitPair } from "./scoring.js";
+import { findPairIndex, fold, pairsMatch, parseWalkover, playersMatch, soleContinuingPair, splitPair } from "./scoring.js";
 
 export const MATCH_MINUTES = 90;
 export const PENDING_AWAY = "Pendiente / Pendiente";
@@ -529,11 +529,12 @@ export function importRecoveryDebts(matches = [], { temp = "", week = "", histor
   for (const oldLabel of historical) {
     if (groupOf(oldLabel)) continue;
     const oldCats = catsOfLabel(oldLabel);
-    const hits = activePairs.filter((a) => oldCats.has(a.cat) && onePlayerContinues(oldLabel, a.label));
-    if (hits.length !== 1) continue;
-    const group = groupOf(hits[0].label);
+    const candidates = activePairs.filter((a) => oldCats.has(a.cat)).map((a) => a.label);
+    const continued = soleContinuingPair(oldLabel, candidates);
+    if (!continued) continue;
+    const group = groupOf(continued);
     if (group) group.names.push(oldLabel);
-    else groups.push({ names: [hits[0].label, oldLabel] });
+    else groups.push({ names: [continued, oldLabel] });
   }
   const namesOf = (label) => {
     const group = groupOf(label);
@@ -788,6 +789,15 @@ export function renamedPairAlreadyPlayed(match, { week = "", aliases = [], pools
   const active = (pairs || []).filter(
     (p) => !isAbandonedPair(p) && String(p?.temp || "").toUpperCase() === season && p?.p1 && p?.p2 && (!cat || p.cat === cat)
   );
+  // El recupero puede haber quedado con el nombre anterior. Si esa ficha siguió
+  // con un solo compañero nuevo, cuenta lo que ya jugó la pareja actual.
+  if (!active.some((p) => pairsMatch(pairLabel(p), home))) {
+    const continued = soleContinuingPair(
+      home,
+      active.map((p) => pairLabel(p))
+    );
+    if (continued && !names.some((name) => pairsMatch(name, continued))) names.push(continued);
+  }
   for (const pool of pools || []) {
     for (const row of Array.isArray(pool) ? pool : []) {
       if (String(row?.temp || "").toUpperCase() !== season) continue;

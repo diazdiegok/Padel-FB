@@ -1,7 +1,7 @@
 import { DAYS, isAbandonedPair, pairLabel } from "./disponibilidad.js";
 import { PENDING_AWAY, isPendingMatch, isPlaceholderPair, isRealPairMatch } from "./fixturer.js";
 import { weekNumber } from "./liga.js";
-import { describeResult, fold, pairsMatch, playersMatch, splitPair } from "./scoring.js";
+import { describeResult, fold, pairsMatch, playersMatch, soleContinuingPair, splitPair } from "./scoring.js";
 
 export const WALKOVER_PENDING_REASON = "No se presentó (W.O.).";
 
@@ -147,11 +147,12 @@ function continuingPartner(oldLabel, newLabel) {
 
 function claimRenamedSide(sideName, cat, inscribed) {
   if (!sideName || isPlaceholderPair(sideName)) return null;
-  const hits = inscribed.filter((p) => {
-    if (cat && p.cat && p.cat !== cat) return false;
-    return continuingPartner(sideName, pairLabel(p));
-  });
-  return hits.length === 1 ? hits[0] : null;
+  const pool = inscribed.filter((p) => !cat || !p.cat || p.cat === cat);
+  const chosen = soleContinuingPair(
+    sideName,
+    pool.map((p) => pairLabel(p))
+  );
+  return chosen ? pool.find((p) => pairLabel(p) === chosen) || null : null;
 }
 
 /** Fecha en curso o futura: el lado que ya no coincide con la ficha pasa al nombre nuevo. */

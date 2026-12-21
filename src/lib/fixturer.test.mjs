@@ -995,6 +995,65 @@ assert.deepEqual(
   assert.ok(out.matches.some((m) => m.home === viejo && m.away === rival));
 }
 
+// Cambio de compañero: la ficha sigue. El nombre viejo no queda debiendo una fecha
+// que la pareja nueva ya jugó, aunque otro jugador comparta el apellido.
+{
+  const viejo = "Sebastian Rodriguez / Gonzalo Barbero";
+  const nuevo = "Daian Maldonado / Gonzalo Barbero";
+  const cat = "B Masculina";
+  const row = (week, home, away, result = "") => ({
+    week,
+    temp: "T5",
+    cat,
+    home,
+    away,
+    result,
+    appliedResult: result,
+  });
+  const debt = {
+    pending: true,
+    recoverFrom: "Fecha 5",
+    recoveredIn: "Fecha 6",
+    week: "Fecha 5",
+    temp: "T5",
+    cat,
+    home: viejo,
+    away: PENDING_AWAY,
+    reason: "Tiene 0 partidos en Fecha 5. Recupera esa fecha.",
+  };
+  const matches = [
+    row("Fecha 1", viejo, "Sebastian Diaz / Pablo Zarate", "2/6 2/6"),
+    row("Fecha 2", viejo, "Ramiro Romero / Angelica Alcaraz", "6/1 6/3"),
+    row("Fecha 3", viejo, "Sebastian Bregant / Luis Valla", "6/1 6/0"),
+    row("Fecha 4", viejo, "Gustavo Zappala / Gonzalo Pérez", "6/2 6/2"),
+    row("Fecha 5", nuevo, "Claudio Roldán / Joaquin Roldán", "7/6 7/5"),
+    row("Fecha 6", nuevo, "Francisco Martinez / Lucas Lanzi"),
+    debt,
+  ];
+  const pairs = [
+    { id: "g", temp: "T5", cat, p1: "Daian Maldonado", p2: "Gonzalo Barbero" },
+    { id: "e", temp: "T5", cat, p1: "Francisco Espinoza", p2: "Joaquin Rodriguez" },
+    { id: "r", temp: "T5", cat, p1: "Ramiro Romero", p2: "Angelica Alcaraz" },
+  ];
+  const out = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 6", history: matches, pairs });
+  assert.equal(
+    out.matches.some((m) => isMakeupPending(m) && (m.home === viejo || m.home === nuevo)),
+    false,
+    "la pareja que siguió con otro compañero no debe Fecha 5"
+  );
+  assert.equal(
+    renamedPairAlreadyPlayed(debt, { week: "Fecha 6", aliases: [], pools: [matches], pairs }),
+    true,
+    "el nombre viejo no se muestra en Recuperan si la pareja nueva ya jugó esa fecha"
+  );
+  const next = importRecoveryDebts(matches, { temp: "T5", week: "Fecha 7", history: matches, pairs });
+  assert.equal(
+    next.matches.some((m) => isMakeupPending(m) && m.home === viejo),
+    false,
+    "al pasar de fecha no se arma otra deuda con el nombre anterior"
+  );
+}
+
 function pairsMatchSafe(a, b) {
   return String(a || "") === String(b || "");
 }

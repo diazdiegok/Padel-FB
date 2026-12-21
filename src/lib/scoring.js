@@ -51,6 +51,39 @@ export function playersMatch(a, b) {
   return false;
 }
 
+/**
+ * Misma persona al seguir una ficha que cambió de compañero.
+ * Tienen que coincidir los nombres: el apellido solo no alcanza
+ * (Sebastian Rodriguez y Joaquin Rodriguez son personas distintas).
+ */
+export function sameContinuingPlayer(a, b) {
+  const ta = playerTokens(a);
+  const tb = playerTokens(b);
+  if (!ta.length || !tb.length) return false;
+  const [short, longSet] = ta.length <= tb.length ? [ta, new Set(tb)] : [tb, new Set(ta)];
+  return short.every((t) => longSet.has(t));
+}
+
+function oneSharedPlayer(oldLabel, newLabel, samePlayer) {
+  if (!oldLabel || !newLabel || pairsMatch(oldLabel, newLabel)) return false;
+  const oldP = splitPair(oldLabel);
+  const newP = splitPair(newLabel);
+  if (oldP.length < 2 || newP.length < 2) return false;
+  return newP.filter((player) => oldP.some((other) => samePlayer(player, other))).length === 1;
+}
+
+/**
+ * De varias fichas, la única que sigue con un compañero cambiado.
+ * Si el apellido alcanza para más de una, se queda con la que comparte el nombre completo.
+ */
+export function soleContinuingPair(oldLabel, labels = []) {
+  const list = (labels || []).map((label) => String(label || "").trim()).filter(Boolean);
+  const loose = list.filter((label) => oneSharedPlayer(oldLabel, label, playersMatch));
+  if (loose.length === 1) return loose[0];
+  const strict = list.filter((label) => oneSharedPlayer(oldLabel, label, sameContinuingPlayer));
+  return strict.length === 1 ? strict[0] : "";
+}
+
 const pairMatchCache = new Map();
 
 export function pairsMatch(a, b) {
