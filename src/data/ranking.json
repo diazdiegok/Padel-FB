@@ -8798,7 +8798,7 @@
     "pts": 5,
     "pj": 4,
     "dif": -2,
-    "pos": 17,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -8807,7 +8807,7 @@
     "pts": 11,
     "pj": 5,
     "dif": 4,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -8822,36 +8822,36 @@
   {
     "name": "Stefania Benedetich / Florencia Benedetich",
     "cat": "C Femenino",
-    "pts": 10,
-    "pj": 4,
-    "dif": 3,
-    "pos": 3,
+    "pts": 13,
+    "pj": 5,
+    "dif": 5,
+    "pos": 1,
     "temp": "T5"
   },
   {
     "name": "Francisco Benedetich / Facundo Llover",
     "cat": "B Masculina",
-    "pts": 9,
-    "pj": 4,
-    "dif": 3,
-    "pos": 7,
+    "pts": 12,
+    "pj": 5,
+    "dif": 4,
+    "pos": 4,
     "temp": "T5"
   },
   {
     "name": "Florencia Gabriela Esquivel / Natalia Ivana Frickel",
     "cat": "C Femenino",
-    "pts": 6,
-    "pj": 3,
-    "dif": 1,
-    "pos": 14,
+    "pts": 7,
+    "pj": 4,
+    "dif": 0,
+    "pos": 11,
     "temp": "T5"
   },
   {
     "name": "Sebastian Diaz / Pablo Zarate",
     "cat": "B Masculina",
     "pts": 3,
-    "pj": 4,
-    "dif": -4,
+    "pj": 5,
+    "dif": -6,
     "pos": 26,
     "temp": "T5"
   },
@@ -8859,36 +8859,36 @@
     "name": "Diego Diaz / Emiliano Fontanetto",
     "cat": "A Masculina",
     "pts": 4,
-    "pj": 4,
-    "dif": -4,
+    "pj": 5,
+    "dif": -6,
     "pos": 10,
     "temp": "T5"
   },
   {
     "name": "Claudio Francisco Montero / Federico Mullor",
     "cat": "C Masculina",
-    "pts": 3,
-    "pj": 4,
-    "dif": -4,
+    "pts": 6,
+    "pj": 5,
+    "dif": -3,
     "pos": 16,
     "temp": "T5"
   },
   {
     "name": "Nahuel Mayor / Exequiel Lyardet",
     "cat": "C Masculina",
-    "pts": 10,
-    "pj": 4,
-    "dif": 4,
-    "pos": 4,
+    "pts": 11,
+    "pj": 5,
+    "dif": 3,
+    "pos": 5,
     "temp": "T5"
   },
   {
     "name": "Cynthia Atum / Cynthia Hereñu",
     "cat": "C Femenino",
-    "pts": 9,
-    "pj": 4,
-    "dif": 4,
-    "pos": 7,
+    "pts": 10,
+    "pj": 5,
+    "dif": 3,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -8903,9 +8903,9 @@
   {
     "name": "Maximiliano Ivan Sanchez / Ezequiel Mangona",
     "cat": "C Masculina",
-    "pts": 12,
-    "pj": 4,
-    "dif": 7,
+    "pts": 15,
+    "pj": 5,
+    "dif": 8,
     "pos": 1,
     "temp": "T5"
   },
@@ -8922,9 +8922,9 @@
     "name": "Florencia Lell / Erica Aguiar",
     "cat": "C Femenino",
     "pts": 12,
-    "pj": 4,
-    "dif": 7,
-    "pos": 1,
+    "pj": 5,
+    "dif": 5,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -8933,7 +8933,7 @@
     "pts": 3,
     "pj": 4,
     "dif": -4,
-    "pos": 24,
+    "pos": 25,
     "temp": "T5"
   },
   {
@@ -8948,37 +8948,37 @@
   {
     "name": "Brenda Cauvet / Valeria Santamaria",
     "cat": "C Femenino",
-    "pts": 9,
-    "pj": 3,
-    "dif": 6,
-    "pos": 4,
+    "pts": 12,
+    "pj": 4,
+    "dif": 8,
+    "pos": 2,
     "temp": "T5"
   },
   {
     "name": "Agustin Grippo / Franco Sanchez",
     "cat": "A Masculina",
-    "pts": 7,
-    "pj": 4,
-    "dif": 0,
-    "pos": 6,
+    "pts": 10,
+    "pj": 5,
+    "dif": 2,
+    "pos": 4,
     "temp": "T5"
   },
   {
     "name": "Mario Martin Sbarbaro / Ronaldo Antonio Fontana",
     "cat": "B Masculina",
-    "pts": 3,
-    "pj": 4,
-    "dif": -4,
-    "pos": 25,
+    "pts": 6,
+    "pj": 5,
+    "dif": -3,
+    "pos": 20,
     "temp": "T5"
   },
   {
     "name": "Nestor Sione / Ulises Almarante",
     "cat": "C Masculina",
-    "pts": 9,
-    "pj": 4,
-    "dif": 4,
-    "pos": 5,
+    "pts": 12,
+    "pj": 5,
+    "dif": 5,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -8987,25 +8987,25 @@
     "pts": 6,
     "pj": 4,
     "dif": 0,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
     "name": "Juan Leban / German Truffer",
     "cat": "B Masculina",
-    "pts": 4,
-    "pj": 3,
-    "dif": -1,
-    "pos": 19,
+    "pts": 7,
+    "pj": 4,
+    "dif": 1,
+    "pos": 10,
     "temp": "T5"
   },
   {
     "name": "Jeronimo Acuña / Lucio Acuña",
     "cat": "B Masculina",
-    "pts": 3,
-    "pj": 2,
-    "dif": -1,
-    "pos": 23,
+    "pts": 6,
+    "pj": 3,
+    "dif": 1,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -9014,16 +9014,16 @@
     "pts": 12,
     "pj": 5,
     "dif": 4,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
     "name": "Martin Mendez / Diego Godoy",
     "cat": "A Masculina",
-    "pts": 9,
-    "pj": 3,
-    "dif": 6,
-    "pos": 3,
+    "pts": 12,
+    "pj": 4,
+    "dif": 8,
+    "pos": 1,
     "temp": "T5"
   },
   {
@@ -9032,7 +9032,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 6,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9056,28 +9056,28 @@
   {
     "name": "Gaston Enrique / Abel Alejandro Flematti",
     "cat": "C Masculina",
-    "pts": 5,
-    "pj": 3,
-    "dif": 0,
-    "pos": 14,
+    "pts": 6,
+    "pj": 4,
+    "dif": -1,
+    "pos": 15,
     "temp": "T5"
   },
   {
     "name": "Sebastian Bregant / Luis Valla",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 3,
-    "dif": 0,
-    "pos": 13,
+    "pts": 7,
+    "pj": 4,
+    "dif": -1,
+    "pos": 12,
     "temp": "T5"
   },
   {
     "name": "Alexis Sostersich / José Sagasta",
     "cat": "B Masculina",
     "pts": 4,
-    "pj": 4,
-    "dif": -4,
-    "pos": 21,
+    "pj": 5,
+    "dif": -6,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9093,9 +9093,9 @@
     "name": "Yanina Pecker / Sandra Ripari",
     "cat": "C Femenino",
     "pts": 6,
-    "pj": 4,
-    "dif": -1,
-    "pos": 17,
+    "pj": 5,
+    "dif": -3,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9104,7 +9104,7 @@
     "pts": 6,
     "pj": 4,
     "dif": -1,
-    "pos": 15,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9113,7 +9113,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 3,
-    "pos": 6,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9122,7 +9122,7 @@
     "pts": 6,
     "pj": 4,
     "dif": 0,
-    "pos": 14,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9131,7 +9131,7 @@
     "pts": 3,
     "pj": 3,
     "dif": -2,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9140,7 +9140,7 @@
     "pts": 9,
     "pj": 3,
     "dif": 6,
-    "pos": 5,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9173,10 +9173,10 @@
   {
     "name": "Juan Ignacio Oldani / Lo Cascio Jose Carlos",
     "cat": "C Masculina",
-    "pts": 3,
-    "pj": 4,
-    "dif": -5,
-    "pos": 18,
+    "pts": 6,
+    "pj": 5,
+    "dif": -4,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9185,16 +9185,16 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 22,
+    "pos": 24,
     "temp": "T5"
   },
   {
     "name": "Claudio Roldán / Joaquin Roldán",
     "cat": "B Masculina",
     "pts": 7,
-    "pj": 4,
-    "dif": 1,
-    "pos": 9,
+    "pj": 5,
+    "dif": -1,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9203,15 +9203,15 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 19,
+    "pos": 20,
     "temp": "T5"
   },
   {
     "name": "Abril Diamela Migueles / Yamila Bertotti",
     "cat": "B Femenino",
-    "pts": 9,
-    "pj": 3,
-    "dif": 5,
+    "pts": 12,
+    "pj": 4,
+    "dif": 7,
     "pos": 1,
     "temp": "T5"
   },
@@ -9221,7 +9221,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 4,
-    "pos": 1,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9230,7 +9230,7 @@
     "pts": 2,
     "pj": 3,
     "dif": -4,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9239,7 +9239,7 @@
     "pts": 7,
     "pj": 4,
     "dif": 7,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9248,7 +9248,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -2,
-    "pos": 21,
+    "pos": 22,
     "temp": "T5"
   },
   {
@@ -9266,7 +9266,7 @@
     "pts": 1,
     "pj": 3,
     "dif": -5,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9281,9 +9281,9 @@
   {
     "name": "Maximiliano Satler / Daniel Grinovero",
     "cat": "C Masculina",
-    "pts": 12,
-    "pj": 4,
-    "dif": 7,
+    "pts": 13,
+    "pj": 5,
+    "dif": 6,
     "pos": 2,
     "temp": "T5"
   },
@@ -9291,9 +9291,9 @@
     "name": "Rocio Martinez / Candelaria Villarraza Girard",
     "cat": "C Femenino",
     "pts": 1,
-    "pj": 4,
-    "dif": -7,
-    "pos": 27,
+    "pj": 5,
+    "dif": -9,
+    "pos": 28,
     "temp": "T5"
   },
   {
@@ -9302,33 +9302,33 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
     "name": "Choco Muñoz / Felipe Muñoz",
     "cat": "C Masculina",
-    "pts": 10,
-    "pj": 4,
-    "dif": 4,
+    "pts": 13,
+    "pj": 5,
+    "dif": 5,
     "pos": 3,
     "temp": "T5"
   },
   {
     "name": "Joaquin Alberto Ijalba / Felipe Ijalba",
     "cat": "C Masculina",
-    "pts": 7,
-    "pj": 4,
-    "dif": 0,
-    "pos": 9,
+    "pts": 8,
+    "pj": 5,
+    "dif": -1,
+    "pos": 10,
     "temp": "T5"
   },
   {
     "name": "Daian Maldonado / Gonzalo Barbero",
     "cat": "B Masculina",
-    "pts": 12,
-    "pj": 4,
-    "dif": 8,
+    "pts": 15,
+    "pj": 5,
+    "dif": 10,
     "pos": 1,
     "temp": "T5"
   },
@@ -9345,18 +9345,18 @@
     "name": "Miguel Darío Screpis / Facundo Roberto Capatto",
     "cat": "B Masculina",
     "pts": 6,
-    "pj": 3,
-    "dif": 1,
-    "pos": 12,
+    "pj": 4,
+    "dif": -1,
+    "pos": 19,
     "temp": "T5"
   },
   {
     "name": "José Luis López / Martín Leguizamón",
     "cat": "B Masculina",
-    "pts": 10,
-    "pj": 4,
-    "dif": 5,
-    "pos": 5,
+    "pts": 11,
+    "pj": 5,
+    "dif": 4,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9392,7 +9392,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 11,
+    "pos": 15,
     "temp": "T5"
   },
   {
@@ -9401,34 +9401,34 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 20,
+    "pos": 21,
     "temp": "T5"
   },
   {
     "name": "Ramiro Romero / Angelica Alcaraz",
     "cat": "B Masculina",
-    "pts": 4,
-    "pj": 3,
-    "dif": -1,
-    "pos": 20,
+    "pts": 7,
+    "pj": 4,
+    "dif": 1,
+    "pos": 11,
     "temp": "T5"
   },
   {
     "name": "Camila Gauna / Luana Falcón",
     "cat": "C Femenino",
-    "pts": 0,
-    "pj": 4,
-    "dif": -8,
-    "pos": 28,
+    "pts": 3,
+    "pj": 5,
+    "dif": -6,
+    "pos": 26,
     "temp": "T5"
   },
   {
     "name": "Matias Minigutti / Omar Izza",
     "cat": "A Masculina",
     "pts": 9,
-    "pj": 3,
-    "dif": 4,
-    "pos": 4,
+    "pj": 4,
+    "dif": 2,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9446,34 +9446,34 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
     "name": "Delfina Olmedo / Vanina Antonella Vallejos",
     "cat": "C Femenino",
-    "pts": 3,
-    "pj": 3,
-    "dif": -2,
-    "pos": 23,
+    "pts": 6,
+    "pj": 4,
+    "dif": -1,
+    "pos": 17,
     "temp": "T5"
   },
   {
     "name": "Tomás Rodríguez / Sergio Alem",
     "cat": "C Masculina",
-    "pts": 9,
-    "pj": 4,
-    "dif": 3,
+    "pts": 10,
+    "pj": 5,
+    "dif": 2,
     "pos": 7,
     "temp": "T5"
   },
   {
     "name": "Araceli Ferreyra / Agostina Bonilla",
     "cat": "C Femenino",
-    "pts": 9,
-    "pj": 4,
-    "dif": 4,
-    "pos": 6,
+    "pts": 12,
+    "pj": 5,
+    "dif": 5,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9482,7 +9482,7 @@
     "pts": 6,
     "pj": 4,
     "dif": 0,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9498,36 +9498,36 @@
     "name": "Nelson Fernando Montorfano / Jonatan Gaston Jerez",
     "cat": "C Masculina",
     "pts": 3,
-    "pj": 4,
-    "dif": -4,
-    "pos": 17,
+    "pj": 5,
+    "dif": -6,
+    "pos": 18,
     "temp": "T5"
   },
   {
     "name": "Marcos Saavedra / Luis Alberto Albornoz",
     "cat": "B Masculina",
     "pts": 5,
-    "pj": 4,
-    "dif": -2,
-    "pos": 16,
+    "pj": 5,
+    "dif": -4,
+    "pos": 22,
     "temp": "T5"
   },
   {
     "name": "Pamela Velazques / Santino Sayes",
     "cat": "A Masculina",
     "pts": 4,
-    "pj": 2,
-    "dif": 0,
+    "pj": 3,
+    "dif": -2,
     "pos": 9,
     "temp": "T5"
   },
   {
     "name": "Gonzalo Fabian Bircher / Leonardo Javier Maggioni",
     "cat": "C Masculina",
-    "pts": 8,
-    "pj": 4,
-    "dif": 1,
-    "pos": 8,
+    "pts": 11,
+    "pj": 5,
+    "dif": 2,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9545,16 +9545,16 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 10,
+    "pos": 14,
     "temp": "T5"
   },
   {
     "name": "Esteban Alva / Leandro Kler",
     "cat": "B Masculina",
-    "pts": 4,
-    "pj": 2,
-    "dif": 1,
-    "pos": 18,
+    "pts": 7,
+    "pj": 3,
+    "dif": 3,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9563,7 +9563,7 @@
     "pts": 1,
     "pj": 4,
     "dif": -7,
-    "pos": 26,
+    "pos": 27,
     "temp": "T5"
   },
   {
@@ -9581,25 +9581,25 @@
     "pts": 6,
     "pj": 2,
     "dif": 3,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
     "name": "Alejandro Abrego / Valentin Vukonich",
     "cat": "C Masculina",
-    "pts": 7,
-    "pj": 4,
-    "dif": -1,
-    "pos": 10,
+    "pts": 8,
+    "pj": 5,
+    "dif": -2,
+    "pos": 11,
     "temp": "T5"
   },
   {
     "name": "Hernan Alem / Alejandro Rios",
     "cat": "C Masculina",
-    "pts": 5,
-    "pj": 4,
-    "dif": -2,
-    "pos": 15,
+    "pts": 8,
+    "pj": 5,
+    "dif": 0,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9608,7 +9608,7 @@
     "pts": 9,
     "pj": 3,
     "dif": 5,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9624,8 +9624,8 @@
     "name": "Priscila Oroño / Melanie Rivero",
     "cat": "B Femenino",
     "pts": 3,
-    "pj": 1,
-    "dif": 2,
+    "pj": 2,
+    "dif": 0,
     "pos": 3,
     "temp": "T5"
   },
@@ -9635,7 +9635,7 @@
     "pts": 6,
     "pj": 2,
     "dif": 4,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9644,7 +9644,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 18,
+    "pos": 19,
     "temp": "T5"
   },
   {
@@ -9653,7 +9653,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 22,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9686,10 +9686,10 @@
   {
     "name": "Emiliano Politi / Matias Romeou",
     "cat": "A Masculina",
-    "pts": 0,
-    "pj": 0,
-    "dif": 0,
-    "pos": 14,
+    "pts": 3,
+    "pj": 1,
+    "dif": 2,
+    "pos": 11,
     "temp": "T5"
   }
 ]
