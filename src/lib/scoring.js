@@ -51,16 +51,24 @@ export function playersMatch(a, b) {
   return false;
 }
 
+const pairMatchCache = new Map();
+
 export function pairsMatch(a, b) {
-  const pa = splitPair(a);
-  const pb = splitPair(b);
-  if (pa.length >= 2 && pb.length >= 2) {
-    return (
-      (playersMatch(pa[0], pb[0]) && playersMatch(pa[1], pb[1])) ||
-      (playersMatch(pa[0], pb[1]) && playersMatch(pa[1], pb[0]))
-    );
-  }
-  return playersMatch(a, b);
+  const left = String(a || "");
+  const right = String(b || "");
+  const key = left <= right ? `${left}\0${right}` : `${right}\0${left}`;
+  const cached = pairMatchCache.get(key);
+  if (cached !== undefined) return cached;
+  const pa = splitPair(left);
+  const pb = splitPair(right);
+  const matched =
+    pa.length >= 2 && pb.length >= 2
+      ? (playersMatch(pa[0], pb[0]) && playersMatch(pa[1], pb[1])) ||
+        (playersMatch(pa[0], pb[1]) && playersMatch(pa[1], pb[0]))
+      : playersMatch(left, right);
+  if (pairMatchCache.size > 20000) pairMatchCache.clear();
+  pairMatchCache.set(key, matched);
+  return matched;
 }
 
 export function parseResult(raw) {

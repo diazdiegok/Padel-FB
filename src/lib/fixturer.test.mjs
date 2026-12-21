@@ -9,6 +9,7 @@ import {
   parseWindow,
   countPairMatches,
   coverCandidates,
+  pairPjIndex,
   draftAwarePools,
   fileOwedRecoveries,
   groupRecoverRows,
@@ -248,6 +249,13 @@ assert.ok(!covers.some((c) => c.label.includes("Enrique")), "excluye a la pareja
 assert.ok(!covers.some((c) => c.label.includes("Otro")), "no mezcla B Masculina en A Masculina");
 assert.ok(covers.some((c) => c.label.includes("Fusse")), "incluye rivales con PJ < 12");
 console.log("--- cover", covers.map((c) => `${c.label} (${c.pj})`).join(" · "));
+const pjIndex = pairPjIndex(pairs, [played], "T5");
+const coversCached = coverCandidates({ match: pendingSlot, pairs, pools: [played], temp: "T5", pjIndex });
+assert.deepEqual(
+  coversCached.map((c) => `${c.label}:${c.pj}`),
+  covers.map((c) => `${c.label}:${c.pj}`),
+  "el índice de PJ arma la misma lista de cubrir"
+);
 
 // Cubrir pendiente con otra pendiente → ambas salen; queda el partido.
 {

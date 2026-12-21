@@ -19,6 +19,7 @@ import {
   buildFixture,
   countPairMatches,
   coverCandidates,
+  pairPjIndex,
   draftAwarePools,
   fileOwedRecoveries,
   importRecoveryDebts,
@@ -236,10 +237,11 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     const arch = (ctx.results || []).filter((m) => seasonOf(m) === temp && (m.week || "") === week);
     const games = (live.length ? live : arch).filter((m) => !isPending(m) && !m.dupHold && isRealPairMatch(m));
     const pending = live.filter((m) => isPending(m) && !isMakeupPending(m) && !isNotPlaying(m)).length;
-    const recovering = groupedRecover(
-      seasonRows.filter(
-        (m) => isMakeupPending(m) && ((m.recoveredIn || "") === week || (!m.recoveredIn && (m.week || "") === week))
-      )
+    const recovering = seasonRows.filter(
+      (m) =>
+        isMakeupPending(m) &&
+        !isNotPlaying(m) &&
+        ((m.recoveredIn || "") === week || (!m.recoveredIn && (m.week || "") === week))
     ).length;
     const duplicates = seasonRows.filter((m) => {
       if (!m.dupHold || !isRealPairMatch(m)) return false;
@@ -663,9 +665,40 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     }
   }
 
+  let pjIndex = null;
+  let pjIndexKey = "";
+  let recoverySyncKey = "";
+
+  function fixtureDataKey() {
+    const bits = [`${filterTemp}|${filterWeek}|${(ctx.pairs || []).length}|${(ctx.results || []).length}`];
+    for (const m of ctx.fixture || []) {
+      bits.push(
+        `${m.week || ""},${m.home || ""},${m.away || ""},${m.recoverFrom || ""},${m.recoveredIn || ""},${m.notPlaying ? 1 : 0},${m.result || ""},${m.appliedResult || ""}`
+      );
+    }
+    for (const m of ctx.results || []) {
+      bits.push(`r:${m.week || ""},${m.home || ""},${m.away || ""},${m.result || ""},${m.appliedResult || ""}`);
+    }
+    return bits.join("|");
+  }
+
+  function ensurePjIndex() {
+    const key = fixtureDataKey();
+    if (pjIndex && pjIndexKey === key) return pjIndex;
+    pjIndex = pairPjIndex(ctx.pairs || [], matchPools(), filterTemp || ctx.siteData.currentSeason || "");
+    pjIndexKey = key;
+    return pjIndex;
+  }
+
   function coverActions(i, m, { makeup = false, cat = "" } = {}) {
     const pools = matchPools();
-    const covers = coverCandidates({ match: m, pairs: ctx.pairs || [], pools, temp: filterTemp });
+    const covers = coverCandidates({
+      match: m,
+      pairs: ctx.pairs || [],
+      pools,
+      temp: filterTemp,
+      pjIndex: ensurePjIndex(),
+    });
     const draft = coverDraft.get(i) || "";
     const quit = makeup
       ? `<button class="btn btn-ghost" type="button" data-fx-recover-del="${i}">Quitar</button>`
@@ -814,18 +847,21 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         coverDraft.delete(key);
       }
     }
+    const open = foldOpen.has("pending");
     foldBox(box, {
       key: "pending",
       title: "Pendientes",
       tone: "",
       count: pending.length,
       help: "Sin rival con turno exacto en el Drive (o número impar). Al cubrir: primero exactos; si no hay, cercanos, estimables o cancha vacía.",
-      body: pending.length ? pendingCards(pending) : `<p class="admin-help">No hay pendientes en esta fecha.</p>`,
+      body: !open ? "" : pending.length ? pendingCards(pending) : `<p class="admin-help">No hay pendientes en esta fecha.</p>`,
     });
   }
 
   function syncRecoveries() {
     if (!filterTemp || !filterWeek || !isLiveWeek(filterTemp, filterWeek)) return;
+    const syncKey = fixtureDataKey();
+    if (syncKey === recoverySyncKey) return;
     const history = [...(ctx.results || []), ...(ctx.fixture || [])];
     const pulled = importRecoveryDebts(ctx.fixture, {
       temp: filterTemp,
@@ -834,13 +870,17 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
       pairs: ctx.pairs || [],
       aliases: ctx.rows || [],
     });
-    if (!pulled.added) return;
+    if (!pulled.added) {
+      recoverySyncKey = syncKey;
+      return;
+    }
     ctx.fixture = pulled.matches;
     // Alineación automática (recuperos / bajas abandonadas): no es edición del usuario.
     // Si marcamos dirty acá, el badge queda trabado en cada visita a Fixture.
     if (!ctx.dirty.has("fixture")) {
       ctx.fixturePublished = structuredClone(ctx.fixture);
     }
+    recoverySyncKey = fixtureDataKey();
   }
 
   function recoverRows() {
@@ -866,25 +906,29 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
   function renderRecover() {
     const box = $("fx-recover-box");
     if (!box) return;
-    const groups = groupedRecover(recoverRows());
+    const rows = recoverRows();
+    const groups = groupedRecover(rows);
     const cats = [...new Set(groups.map((g) => g.cat || "Sin categoría"))];
-    const body = groups.length
-      ? cats
-          .map((cat) => {
-            const list = groups.filter((g) => (g.cat || "Sin categoría") === cat);
-            return `<div class="fx-pending-cat">
+    const open = foldOpen.has("recover");
+    const body = !open
+      ? ""
+      : groups.length
+        ? cats
+            .map((cat) => {
+              const list = groups.filter((g) => (g.cat || "Sin categoría") === cat);
+              return `<div class="fx-pending-cat">
               <h4>${escAttr(cat)}</h4>
               ${list.map((g) => recoverGroupCard(g)).join("")}
             </div>`;
-          })
-          .join("")
-      : `<p class="admin-help">Nadie recupera en esta fecha.</p>`;
+            })
+            .join("")
+        : `<p class="admin-help">Nadie recupera en esta fecha.</p>`;
     foldBox(box, {
       key: "recover",
       title: "Recuperan fecha",
       tone: "is-recover",
-      count: groups.length,
-      help: "Vienen de pendientes y de recuperan de la fecha anterior. Si deben más de una, el nombre lleva (2) y no se repite.",
+      count: rows.length,
+      help: "Total de partidos a recuperar. Si una pareja debe más de una fecha, el nombre lleva (2) y no se repite.",
       body,
     });
   }
@@ -900,7 +944,10 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     if (!box) return;
     const rows = sitOutRows();
     const cats = [...new Set(rows.map(({ m }) => m.cat || "Sin categoría"))];
-    const body = rows.length
+    const open = foldOpen.has("sitout");
+    const body = !open
+      ? ""
+      : rows.length
       ? cats
           .map((cat) => {
             const group = rows.filter(({ m }) => (m.cat || "Sin categoría") === cat);
@@ -1101,7 +1148,10 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
     if (!box) return;
     const rows = duplicateRows();
     const cats = [...new Set(rows.map(({ m }) => m.cat || "Sin categoría"))];
-    const body = rows.length
+    const open = foldOpen.has("dup");
+    const body = !open
+      ? ""
+      : rows.length
       ? cats
           .map((cat) => {
             const group = rows.filter(({ m }) => (m.cat || "Sin categoría") === cat);
@@ -3193,6 +3243,7 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         pairs: ctx.pairs || [],
         pools: matchPools(),
         temp: filterTemp || slot.temp,
+        pjIndex: ensurePjIndex(),
       });
       if (!allowed.some((c) => pairsMatch(c.label, cover) || c.label === cover)) {
         toast("Esa pareja no puede cubrir (otra categoría o ya tiene 12 PJ).", "err");
