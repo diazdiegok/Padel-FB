@@ -296,24 +296,44 @@ export function sideRecoveryNote(m, side) {
   return debt ? `Recuperan ${debt}` : "";
 }
 
-/**
- * Si quien cubre también está en Recuperan de esta fecha, consume una sola deuda
- * (la misma fecha si existe; si no, la más vieja) y la devuelve para anotarla en el partido.
- */
-export function takeOpponentRecovery(matches = [], covered, coverLabel = "") {
-  const list = Array.isArray(matches) ? matches.slice() : [];
+function opponentRecoveryRows(matches, covered, coverLabel) {
+  const list = Array.isArray(matches) ? matches : [];
   const playing = covered?.recoveredIn || covered?.week || "";
-  const prefer = String(covered?.recoverFrom || "").trim();
-  const rows = list.filter((m) => {
+  return list.filter((m) => {
     if (!covered || m === covered || !isMakeupPending(m)) return false;
     if (!pairsMatch(m.home, coverLabel)) return false;
     if ((m.recoveredIn || "") === playing) return true;
     return !m.recoveredIn && (m.week || "") === playing;
   });
+}
+
+/** Fechas que quien cubre todavía tiene en Recuperan para la fecha en que se arma el partido. */
+export function opponentRecoveryDebts(matches = [], covered, coverLabel = "") {
+  const debts = [];
+  for (const m of opponentRecoveryRows(matches, covered, coverLabel)) {
+    const from = String(m.recoverFrom || m.week || "").trim();
+    if (from && !debts.includes(from)) debts.push(from);
+  }
+  return debts.sort((a, b) => weekNumber(a) - weekNumber(b));
+}
+
+/**
+ * Si quien cubre también está en Recuperan de esta fecha, consume una sola deuda
+ * y la devuelve para anotarla en el partido.
+ * Con `wanted`, consume esa fecha. Sin `wanted`, usa la misma fecha del pendiente
+ * si existe; si no, la más vieja.
+ */
+export function takeOpponentRecovery(matches = [], covered, coverLabel = "", wanted = "") {
+  const list = Array.isArray(matches) ? matches.slice() : [];
+  const rows = opponentRecoveryRows(list, covered, coverLabel);
   if (!rows.length) return { matches: list, debt: "" };
-  const pick =
-    rows.find((m) => String(m.recoverFrom || m.week || "").trim() === prefer) ||
-    rows.slice().sort((a, b) => weekNumber(a.recoverFrom || a.week) - weekNumber(b.recoverFrom || b.week))[0];
+  const want = String(wanted || "").trim();
+  const prefer = String(covered?.recoverFrom || "").trim();
+  const pick = want
+    ? rows.find((m) => String(m.recoverFrom || m.week || "").trim() === want)
+    : rows.find((m) => String(m.recoverFrom || m.week || "").trim() === prefer) ||
+      rows.slice().sort((a, b) => weekNumber(a.recoverFrom || a.week) - weekNumber(b.recoverFrom || b.week))[0];
+  if (!pick) return { matches: list, debt: "" };
   return {
     matches: list.filter((m) => m !== pick),
     debt: String(pick.recoverFrom || pick.week || "").trim(),

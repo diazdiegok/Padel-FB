@@ -20,6 +20,7 @@ import {
   isPendingMatch,
   isRealPairMatch,
   normalizeRecoveryWeeks,
+  opponentRecoveryDebts,
   recoveryFixtureNote,
   takeOpponentRecovery,
 } from "./fixturer.js";
@@ -1080,6 +1081,89 @@ function pairsMatchSafe(a, b) {
     false,
     "al local sí le cuenta el partido de esta fecha"
   );
+}
+
+// Al fixturear un pendiente, la deuda de quien cubre no se consume sola:
+// el admin elige fecha en juego o la fecha a recuperar.
+{
+  const local = "Diego Ramirez / Martin Rondan";
+  const visita = "Miguel Darío Screpis / Facundo Roberto Capatto";
+  const cat = "B Masculina";
+  const debt = (from) => ({
+    pending: true,
+    recoverFrom: from,
+    recoveredIn: "Fecha 6",
+    week: from,
+    temp: "T5",
+    cat,
+    home: visita,
+    away: PENDING_AWAY,
+  });
+  const pending = {
+    pending: true,
+    week: "Fecha 6",
+    temp: "T5",
+    cat,
+    home: local,
+    away: PENDING_AWAY,
+  };
+  const covered = {
+    week: "Fecha 6",
+    temp: "T5",
+    cat,
+    home: local,
+    away: visita,
+    day: "Lunes",
+    time: "17:00 - 18:30",
+    venue: "Americas Padel",
+    court: "Cancha 1",
+  };
+  const rows = [pending, debt("Fecha 4"), debt("Fecha 2"), covered];
+  assert.deepEqual(opponentRecoveryDebts(rows, covered, visita), ["Fecha 2", "Fecha 4"]);
+  const chosen = takeOpponentRecovery(rows, covered, visita, "Fecha 4");
+  assert.equal(chosen.debt, "Fecha 4");
+  assert.equal(
+    chosen.matches.some((m) => isMakeupPending(m) && m.recoverFrom === "Fecha 4"),
+    false,
+    "recupera la fecha elegida"
+  );
+  assert.equal(
+    chosen.matches.some((m) => isMakeupPending(m) && m.recoverFrom === "Fecha 2"),
+    true,
+    "la otra deuda sigue en Recuperan"
+  );
+  const missing = takeOpponentRecovery(rows, covered, visita, "Fecha 5");
+  assert.equal(missing.debt, "");
+  assert.equal(missing.matches.length, rows.length, "una fecha que no debe no consume otra deuda");
+  const live = { ...covered };
+  assert.equal(recoveryFixtureNote(live), "", "fecha en juego no dice Recuperan");
+  const stillOwes = importRecoveryDebts([live, debt("Fecha 4")], {
+    temp: "T5",
+    week: "Fecha 6",
+    history: [
+      { week: "Fecha 4", temp: "T5", cat, home: "Otra / A", away: "Otra / B", result: "6/3 6/3" },
+      { week: "Fecha 6", temp: "T5", cat, home: "Otra / A", away: "Otra / B", result: "6/3 6/3" },
+      live,
+      debt("Fecha 4"),
+    ],
+    pairs: [
+      { temp: "T5", cat, p1: "Diego Ramirez", p2: "Martin Rondan" },
+      { temp: "T5", cat, p1: "Miguel Darío Screpis", p2: "Facundo Roberto Capatto" },
+      { temp: "T5", cat, p1: "Otra", p2: "A" },
+      { temp: "T5", cat, p1: "Otra", p2: "B" },
+    ],
+  });
+  assert.equal(
+    stillOwes.matches.some((m) => isMakeupPending(m) && m.home === visita && m.recoverFrom === "Fecha 4"),
+    true,
+    "si el partido es fecha en juego, Fecha 4 sigue para recuperar"
+  );
+  assert.equal(weekCreditCheck(live, visita), "Fecha 6");
+}
+
+function weekCreditCheck(match, name) {
+  if (match.away === name) return match.recoverFromAway || match.week;
+  return match.recoverFrom || match.week;
 }
 
 console.log("ok");

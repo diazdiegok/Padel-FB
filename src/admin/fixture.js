@@ -29,6 +29,7 @@ import {
   isPendingMatch,
   isPlaceholderPair,
   isRealPairMatch,
+  opponentRecoveryDebts,
   releaseRecoveryDebt,
   rematchWeeks,
   takeOpponentRecovery,
@@ -87,7 +88,7 @@ import {
   rematchForCourts,
   summarizeCourtSlots,
 } from "../lib/slots.js";
-import { $, confirmModal, escAttr, noticeModal, setBusy, setMsg, toast } from "./ui.js";
+import { $, choiceModal, confirmModal, escAttr, noticeModal, setBusy, setMsg, toast } from "./ui.js";
 import { waIconsHtml } from "./whatsapp.js";
 import {
   availHint,
@@ -3072,6 +3073,28 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         }
         const wasMakeup = !!slot.recoverFrom;
         const playingWeek = wasMakeup ? filterWeek || slot.recoveredIn || slot.week : slot.week;
+        const coverDebts = opponentRecoveryDebts(
+          ctx.fixture,
+          { ...slot, week: playingWeek, recoveredIn: slot.recoveredIn || playingWeek },
+          cover
+        );
+        let chosenDebt = "";
+        if (coverDebts.length) {
+          const owed = coverDebts.join(" y ");
+          const pick = await choiceModal({
+            title: "¿Fecha en juego o recuperar?",
+            body: `${cover} tiene para recuperar ${owed}. Elegí qué cuenta este partido de ${playingWeek}.`,
+            choices: [
+              { id: "live", label: `Fecha en juego (${playingWeek})` },
+              ...coverDebts.map((from) => ({ id: from, label: `Recuperar ${from}` })),
+            ],
+          });
+          if (!pick) {
+            coverSlot.value = "";
+            return;
+          }
+          if (pick !== "live") chosenDebt = pick;
+        }
         const next = cleanMatch(
           {
             ...slot,
@@ -3100,9 +3123,11 @@ export function createFixture(ctx, api, shell, { onRankingChanged }) {
         // Si el cruce ya se jugó → Duplicados (no entra al fixture hasta Autorizar).
         const rematch = holdIfRematch(next);
         ctx.fixture[i] = next;
-        // Quien cubre puede estar en Recuperan aunque el pendiente sea de esta fecha.
-        // Se consume una sola deuda: si era la única, sale de Recuperan fecha.
-        const taken = takeOpponentRecovery(ctx.fixture, next, cover);
+        // Quien cubre puede estar en Recuperan. Solo se anota si el admin eligió recuperar esa fecha.
+        // Si eligió fecha en juego, la deuda sigue en Recuperan y el partido cuenta en esta fecha.
+        const taken = chosenDebt
+          ? takeOpponentRecovery(ctx.fixture, next, cover, chosenDebt)
+          : { matches: ctx.fixture, debt: "" };
         ctx.fixture = taken.matches;
         if (taken.debt) next.recoverFromAway = taken.debt;
         else delete next.recoverFromAway;
