@@ -3956,6 +3956,12 @@ body.is-admin .chk input[type="checkbox"] {
   white-space: normal;
 }
 
+.admin-modal-choices .admin-modal-choice.is-selected {
+  border-color: var(--lime);
+  color: var(--lime);
+  background: rgba(214, 255, 47, 0.12);
+}
+
 .admin-modal-actions {
   display: flex;
   flex-direction: column-reverse;
@@ -3968,6 +3974,16 @@ body.is-admin .chk input[type="checkbox"] {
   justify-content: center;
   min-height: 48px;
   box-sizing: border-box;
+}
+
+/* .btn { display: inline-flex } pisa el [hidden] del UA. */
+.admin-modal-actions .btn[hidden] {
+  display: none !important;
+}
+
+.admin-modal-actions .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* Específicos del modal: sin esto el OK (texto #111) queda invisible sobre el fondo oscuro. */

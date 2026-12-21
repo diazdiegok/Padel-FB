@@ -85,8 +85,8 @@ export function confirmModal({ title, body, confirmLabel = "Confirmar", danger =
   });
 }
 
-/** Modal con varias opciones. Resuelve el `id` elegido o `null` si cancela. */
-export function choiceModal({ title, body, choices = [], cancelLabel = "Cancelar" }) {
+/** Modal con varias opciones. Hay que marcar una y confirmar. Resuelve el `id` elegido o `null` si cancela. */
+export function choiceModal({ title, body, choices = [], cancelLabel = "Cancelar", confirmLabel = "Confirmar" }) {
   return new Promise((resolve) => {
     const dialog = $("admin-modal");
     const titleEl = $("admin-modal-title");
@@ -104,22 +104,37 @@ export function choiceModal({ title, body, choices = [], cancelLabel = "Cancelar
         ${list
           .map(
             (c) =>
-              `<button class="btn btn-ghost admin-modal-choice" type="button" data-choice-id="${escAttr(c.id)}">${escAttr(c.label)}</button>`
+              `<button class="btn btn-ghost admin-modal-choice" type="button" data-choice-id="${escAttr(c.id)}" aria-pressed="false">${escAttr(c.label)}</button>`
           )
           .join("")}
       </div>`;
-    okBtn.hidden = true;
+    okBtn.hidden = false;
+    okBtn.disabled = true;
+    okBtn.textContent = confirmLabel || "Confirmar";
+    okBtn.className = "btn btn-lime";
+    okBtn.style.background = "var(--lime)";
+    okBtn.style.borderColor = "var(--lime)";
+    okBtn.style.color = "#111";
     cancelBtn.hidden = false;
     cancelBtn.disabled = false;
     cancelBtn.textContent = cancelLabel || "Cancelar";
+    cancelBtn.style.background = "";
+    cancelBtn.style.borderColor = "";
+    cancelBtn.style.color = "";
+    let picked = "";
     let settled = false;
     const cleanup = (value) => {
       if (settled) return;
       settled = true;
       bodyEl.onclick = null;
+      okBtn.onclick = null;
       cancelBtn.onclick = null;
       dialog.onclose = null;
+      okBtn.disabled = false;
       okBtn.hidden = false;
+      okBtn.style.background = "";
+      okBtn.style.borderColor = "";
+      okBtn.style.color = "";
       bodyEl.textContent = "";
       cancelBtn.textContent = "Cancelar";
       if (dialog.open) dialog.close();
@@ -127,8 +142,18 @@ export function choiceModal({ title, body, choices = [], cancelLabel = "Cancelar
     };
     bodyEl.onclick = (e) => {
       const btn = e.target.closest("[data-choice-id]");
-      if (!btn) return;
-      cleanup(btn.dataset.choiceId || null);
+      if (!btn || settled) return;
+      picked = btn.dataset.choiceId || "";
+      for (const el of bodyEl.querySelectorAll("[data-choice-id]")) {
+        const on = el === btn;
+        el.classList.toggle("is-selected", on);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      okBtn.disabled = !picked;
+    };
+    okBtn.onclick = () => {
+      if (!picked) return;
+      cleanup(picked);
     };
     cancelBtn.onclick = () => cleanup(null);
     if (!dialog.open) dialog.showModal();
@@ -136,6 +161,7 @@ export function choiceModal({ title, body, choices = [], cancelLabel = "Cancelar
     setTimeout(() => {
       if (!settled) dialog.onclose = () => cleanup(null);
     }, 0);
+    requestAnimationFrame(() => okBtn.scrollIntoView({ block: "nearest", inline: "nearest" }));
   });
 }
 
