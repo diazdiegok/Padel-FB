@@ -3171,20 +3171,6 @@
     "date": "",
     "temp": "T5",
     "cat": "C Femenino",
-    "time": "16:30 - 18:00",
-    "venue": "Americas Padel",
-    "court": "Cancha 1",
-    "home": "Martina Benedetich / Belen Aruga",
-    "away": "Laura Martínez / Dalila Sosa",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "week": "Fecha 6",
-    "day": "Martes",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
     "time": "18:00 - 19:30",
     "venue": "Americas Padel",
     "court": "Cancha 1",
@@ -3541,20 +3527,6 @@
     "court": "Cancha 1",
     "home": "Priscila Oroño / Melanie Rivero",
     "away": "Florencia Cavallaro / Luisina Yancovich",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "week": "Fecha 6",
-    "day": "Sábado",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "18:00 - 19:30",
-    "venue": "Open Padel",
-    "court": "Cancha 1",
-    "home": "German Duarte / Emanuel Arteta Magnìn",
-    "away": "Jeronimo Acuña / Lucio Acuña",
     "result": "",
     "appliedResult": ""
   }
