@@ -2,6 +2,52 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Martes 08:00 - 21:00 · Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
+    "days": {
+      "Martes": "08:00 - 21:00",
+      "Miércoles": "11:00 - 21:00",
+      "Jueves": "08:00 - 20:00",
+      "Viernes": "08:00 - 19:00",
+      "Sábado": "08:00 - 14:00"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Manuela Vinuales / Delfina Vinuales",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Martes 18:00 - 21:00 · Viernes 18:30 - 22:00 · Sábado 09:00 - 22:00",
+    "days": {
+      "Martes": "18:00 - 21:00",
+      "Viernes": "18:30 - 22:00",
+      "Sábado": "09:00 - 22:00"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Agostina Florencia Ava / Johanna Melina Albornoz",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 18:30 - 23:00 · Miércoles 18:30 - 23:00 · Jueves 20:30 - 00:00 · Viernes 18:30 - 00:00 · Sábado 10:00 - 14:30",
     "days": {
       "Lunes": "18:30 - 23:00",
