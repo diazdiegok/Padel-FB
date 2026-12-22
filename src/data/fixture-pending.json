@@ -2,9 +2,8 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Martes 08:00 - 21:00 · Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
+    "avail": "Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
     "days": {
-      "Martes": "08:00 - 21:00",
       "Miércoles": "11:00 - 21:00",
       "Jueves": "08:00 - 20:00",
       "Viernes": "08:00 - 19:00",
@@ -2304,8 +2303,6 @@
       "Viernes": "16:00 - 21:00",
       "Sábado": "15:00 - 20:00"
     },
-    "woKey": "T5|jeronimo acuna lucio acuna|Fecha 2|wo",
-    "woWinner": "Diego Ramirez / Martin Rondan",
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 6",
     "week": "Fecha 2",
@@ -2333,8 +2330,6 @@
       "Viernes": "18:00 - 00:00",
       "Sábado": "18:00 - 00:00"
     },
-    "woKey": "T5|soraya campostrini labour catalina otamendi|Fecha 2|wo",
-    "woWinner": "Milagros Solaro / Ana Paula Croce",
     "recoverFrom": "Fecha 2",
     "week": "Fecha 2",
     "day": "",
@@ -2359,8 +2354,6 @@
       "Viernes": "18:30 - 23:00",
       "Sábado": "09:30 - 20:00"
     },
-    "woKey": "T5|florencia gabriela esquivel natalia ivana frickel|Fecha 2|wo",
-    "woWinner": "Lucia Rausch / Luciana Marconi",
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 6",
     "week": "Fecha 2",
@@ -2386,8 +2379,6 @@
       "Jueves": "18:00 - 23:00",
       "Viernes": "18:00 - 23:00"
     },
-    "woKey": "T5|morena jaureguiberry mariela jaureguiberry|Fecha 3|wo",
-    "woWinner": "Rocio Feltes / Sofia Kamlopky",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 6",
     "week": "Fecha 3",
@@ -2414,8 +2405,6 @@
       "Jueves": "19:30 - 22:30",
       "Viernes": "19:30 - 22:30"
     },
-    "woKey": "T5|ramiro romero angelica alcaraz|Fecha 3|wo",
-    "woWinner": "Valentino Sánchez / Thiago Rivera",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 6",
     "week": "Fecha 3",
@@ -2441,8 +2430,6 @@
       "Miércoles": "20:30 - 00:00",
       "Jueves": "20:30 - 00:00"
     },
-    "woKey": "T5|milton reatto joaquin lucero|Fecha 4|wo",
-    "woWinner": "Ramiro Romero / Angelica Alcaraz",
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 6",
     "week": "Fecha 4",
@@ -2469,8 +2456,6 @@
       "Viernes": "17:00 - 22:00",
       "Sábado": "15:00 - 20:00"
     },
-    "woKey": "T5|matias minigutti omar izza|Fecha 4|wo",
-    "woWinner": "Martin Mendez / Diego Godoy",
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 6",
     "week": "Fecha 4",
@@ -2489,16 +2474,13 @@
   {
     "pending": true,
     "reason": "No se presentó (W.O.).",
-    "avail": "Martes 08:00 - 21:00 · Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
+    "avail": "Miércoles 11:00 - 21:00 · Jueves 08:00 - 20:00 · Viernes 08:00 - 19:00 · Sábado 08:00 - 14:00",
     "days": {
-      "Martes": "08:00 - 21:00",
       "Miércoles": "11:00 - 21:00",
       "Jueves": "08:00 - 20:00",
       "Viernes": "08:00 - 19:00",
       "Sábado": "08:00 - 14:00"
     },
-    "woKey": "T5|manuela vinuales delfina vinuales|Fecha 5|wo",
-    "woWinner": "Lucia Rausch / Luciana Marconi",
     "recoverFrom": "Fecha 5",
     "recoveredIn": "Fecha 6",
     "week": "Fecha 5",
