@@ -8796,9 +8796,9 @@
     "name": "Valentino Sánchez / Thiago Rivera",
     "cat": "B Masculina",
     "pts": 5,
-    "pj": 4,
-    "dif": -2,
-    "pos": 21,
+    "pj": 5,
+    "dif": -4,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -8816,7 +8816,7 @@
     "pts": 9,
     "pj": 5,
     "dif": 2,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -8915,7 +8915,7 @@
     "pts": 6,
     "pj": 4,
     "dif": 0,
-    "pos": 16,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -8930,10 +8930,10 @@
   {
     "name": "Alberto Javier Martínez / José María Starck",
     "cat": "B Masculina",
-    "pts": 3,
-    "pj": 4,
-    "dif": -4,
-    "pos": 25,
+    "pts": 6,
+    "pj": 5,
+    "dif": -2,
+    "pos": 20,
     "temp": "T5"
   },
   {
@@ -8969,7 +8969,7 @@
     "pts": 6,
     "pj": 5,
     "dif": -3,
-    "pos": 20,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -8984,10 +8984,10 @@
   {
     "name": "Jorge Antonio Zapata / Gonzalo Damian Diaz",
     "cat": "C Masculina",
-    "pts": 6,
-    "pj": 4,
-    "dif": 0,
-    "pos": 14,
+    "pts": 9,
+    "pj": 5,
+    "dif": 2,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -8996,7 +8996,7 @@
     "pts": 7,
     "pj": 4,
     "dif": 1,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9059,16 +9059,16 @@
     "pts": 6,
     "pj": 4,
     "dif": -1,
-    "pos": 15,
+    "pos": 14,
     "temp": "T5"
   },
   {
     "name": "Sebastian Bregant / Luis Valla",
     "cat": "B Masculina",
     "pts": 7,
-    "pj": 4,
-    "dif": -1,
-    "pos": 13,
+    "pj": 5,
+    "dif": -3,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9077,7 +9077,7 @@
     "pts": 4,
     "pj": 5,
     "dif": -6,
-    "pos": 23,
+    "pos": 24,
     "temp": "T5"
   },
   {
@@ -9095,7 +9095,7 @@
     "pts": 6,
     "pj": 5,
     "dif": -3,
-    "pos": 20,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -9185,7 +9185,7 @@
     "pts": 3,
     "pj": 2,
     "dif": 0,
-    "pos": 24,
+    "pos": 25,
     "temp": "T5"
   },
   {
@@ -9248,7 +9248,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -2,
-    "pos": 22,
+    "pos": 23,
     "temp": "T5"
   },
   {
@@ -9320,7 +9320,7 @@
     "pts": 8,
     "pj": 5,
     "dif": -1,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9347,7 +9347,7 @@
     "pts": 9,
     "pj": 5,
     "dif": 0,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9383,16 +9383,16 @@
     "pts": 6,
     "pj": 5,
     "dif": -2,
-    "pos": 19,
+    "pos": 20,
     "temp": "T5"
   },
   {
     "name": "Pablo Cerdan / Mario Oviedo",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 3,
-    "dif": 2,
-    "pos": 18,
+    "pts": 9,
+    "pj": 4,
+    "dif": 4,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9401,7 +9401,7 @@
     "pts": 4,
     "pj": 4,
     "dif": -3,
-    "pos": 23,
+    "pos": 24,
     "temp": "T5"
   },
   {
@@ -9410,7 +9410,7 @@
     "pts": 7,
     "pj": 4,
     "dif": 1,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9446,7 +9446,7 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9455,7 +9455,7 @@
     "pts": 6,
     "pj": 4,
     "dif": -1,
-    "pos": 18,
+    "pos": 19,
     "temp": "T5"
   },
   {
@@ -9480,9 +9480,9 @@
     "name": "Agustin Alfonso / Ricardo Martin Ramirez",
     "cat": "C Masculina",
     "pts": 6,
-    "pj": 4,
-    "dif": 0,
-    "pos": 13,
+    "pj": 5,
+    "dif": -2,
+    "pos": 15,
     "temp": "T5"
   },
   {
@@ -9554,7 +9554,7 @@
     "pts": 7,
     "pj": 3,
     "dif": 3,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9572,7 +9572,7 @@
     "pts": 6,
     "pj": 4,
     "dif": 0,
-    "pos": 17,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9590,7 +9590,7 @@
     "pts": 8,
     "pj": 5,
     "dif": -2,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9599,7 +9599,7 @@
     "pts": 8,
     "pj": 5,
     "dif": 0,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9633,9 +9633,9 @@
     "name": "Romina Parra / Clarisa Bluotto",
     "cat": "C Femenino",
     "pts": 6,
-    "pj": 2,
-    "dif": 4,
-    "pos": 15,
+    "pj": 3,
+    "dif": 2,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -9644,16 +9644,16 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 21,
+    "pos": 22,
     "temp": "T5"
   },
   {
     "name": "Martina Benedetich / Belen Aruga",
     "cat": "C Femenino",
-    "pts": 3,
-    "pj": 1,
-    "dif": 2,
-    "pos": 24,
+    "pts": 6,
+    "pj": 2,
+    "dif": 4,
+    "pos": 15,
     "temp": "T5"
   },
   {
