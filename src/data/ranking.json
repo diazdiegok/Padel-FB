@@ -8861,7 +8861,7 @@
     "pts": 4,
     "pj": 5,
     "dif": -6,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -8885,10 +8885,10 @@
   {
     "name": "Cynthia Atum / Cynthia Hereñu",
     "cat": "C Femenino",
-    "pts": 10,
-    "pj": 5,
-    "dif": 3,
-    "pos": 6,
+    "pts": 13,
+    "pj": 6,
+    "dif": 5,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -8924,7 +8924,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 5,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -8951,7 +8951,7 @@
     "pts": 12,
     "pj": 4,
     "dif": 8,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -8996,7 +8996,7 @@
     "pts": 7,
     "pj": 4,
     "dif": 1,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9005,7 +9005,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 17,
+    "pos": 19,
     "temp": "T5"
   },
   {
@@ -9032,7 +9032,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 6,
-    "pos": 3,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9068,7 +9068,7 @@
     "pts": 7,
     "pj": 4,
     "dif": -1,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9101,10 +9101,10 @@
   {
     "name": "Diego Ramirez / Martin Rondan",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 4,
-    "dif": -1,
-    "pos": 18,
+    "pts": 7,
+    "pj": 5,
+    "dif": -2,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9122,16 +9122,16 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 15,
+    "pos": 16,
     "temp": "T5"
   },
   {
     "name": "Denis Márquez / Omar Ramira",
     "cat": "A Masculina",
     "pts": 3,
-    "pj": 3,
-    "dif": -2,
-    "pos": 13,
+    "pj": 4,
+    "dif": -4,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9194,7 +9194,7 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9263,10 +9263,10 @@
   {
     "name": "Juan Manuel Gonzalez / Fernando Munguia",
     "cat": "A Masculina",
-    "pts": 1,
-    "pj": 3,
-    "dif": -5,
-    "pos": 14,
+    "pts": 4,
+    "pj": 4,
+    "dif": -3,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9344,10 +9344,10 @@
   {
     "name": "Miguel Darío Screpis / Facundo Roberto Capatto",
     "cat": "B Masculina",
-    "pts": 6,
-    "pj": 4,
-    "dif": -1,
-    "pos": 19,
+    "pts": 9,
+    "pj": 5,
+    "dif": 0,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9363,8 +9363,8 @@
     "name": "Andrea Scoreanzi / Gisela Mansilla",
     "cat": "C Femenino",
     "pts": 7,
-    "pj": 3,
-    "dif": 3,
+    "pj": 4,
+    "dif": 1,
     "pos": 11,
     "temp": "T5"
   },
@@ -9392,7 +9392,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 2,
-    "pos": 16,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9410,7 +9410,7 @@
     "pts": 7,
     "pj": 4,
     "dif": 1,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9473,7 +9473,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 5,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9545,7 +9545,7 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 14,
+    "pos": 15,
     "temp": "T5"
   },
   {
@@ -9554,7 +9554,7 @@
     "pts": 7,
     "pj": 3,
     "dif": 3,
-    "pos": 9,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9689,7 +9689,7 @@
     "pts": 3,
     "pj": 1,
     "dif": 2,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   }
 ]

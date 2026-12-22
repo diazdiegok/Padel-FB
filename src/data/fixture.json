@@ -3050,8 +3050,8 @@
     "court": "Cancha 2",
     "home": "Andrea Scoreanzi / Gisela Mansilla",
     "away": "Cynthia Atum / Cynthia Hereñu",
-    "result": "",
-    "appliedResult": ""
+    "result": "1/6 3/6",
+    "appliedResult": "1/6 3/6"
   },
   {
     "week": "Fecha 6",
@@ -3064,8 +3064,8 @@
     "court": "Cancha 1",
     "home": "Denis Márquez / Omar Ramira",
     "away": "Juan Manuel Gonzalez / Fernando Munguia",
-    "result": "",
-    "appliedResult": ""
+    "result": "2/6 2/6",
+    "appliedResult": "2/6 2/6"
   },
   {
     "week": "Fecha 6",
@@ -3485,8 +3485,8 @@
     "court": "Cancha 1",
     "home": "Diego Ramirez / Martin Rondan",
     "away": "Miguel Darío Screpis / Facundo Roberto Capatto",
-    "result": "",
-    "appliedResult": "",
+    "result": "7/5 6/7 3/6",
+    "appliedResult": "7/5 6/7 3/6",
     "flexAvail": true
   }
 ]
