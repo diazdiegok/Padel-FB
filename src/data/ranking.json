@@ -9005,7 +9005,7 @@
     "pts": 6,
     "pj": 3,
     "dif": 1,
-    "pos": 19,
+    "pos": 18,
     "temp": "T5"
   },
   {
@@ -9065,10 +9065,10 @@
   {
     "name": "Sebastian Bregant / Luis Valla",
     "cat": "B Masculina",
-    "pts": 7,
+    "pts": 10,
     "pj": 5,
-    "dif": -3,
-    "pos": 18,
+    "dif": 1,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9389,10 +9389,10 @@
   {
     "name": "Pablo Cerdan / Mario Oviedo",
     "cat": "B Masculina",
-    "pts": 9,
+    "pts": 6,
     "pj": 4,
-    "dif": 4,
-    "pos": 8,
+    "dif": 0,
+    "pos": 19,
     "temp": "T5"
   },
   {
