@@ -2,6 +2,51 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Martes 17:00 - 22:00 · Jueves 17:00 - 22:00 · Viernes 17:00 - 22:00",
+    "days": {
+      "Martes": "17:00 - 22:00",
+      "Jueves": "17:00 - 22:00",
+      "Viernes": "17:00 - 22:00"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Daiana Bastidas / Jesica Michelin",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Martes 16:00 - 22:00 · Miércoles 16:00 - 22:00 · Jueves 16:00 - 22:00 · Viernes 16:00 - 22:00",
+    "days": {
+      "Martes": "16:00 - 22:00",
+      "Miércoles": "16:00 - 22:00",
+      "Jueves": "16:00 - 22:00",
+      "Viernes": "16:00 - 22:00"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "C Femenino",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Raquel Habitzreuter / Valeria Basa",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Miércoles 19:00 - 22:00 · Viernes 19:00 - 23:00",
     "days": {
       "Miércoles": "19:00 - 22:00",
