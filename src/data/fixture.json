@@ -3344,9 +3344,10 @@
     "venue": "Open Padel",
     "court": "Cancha 2",
     "home": "Gaston Enrique / Abel Alejandro Flematti",
-    "away": "Nelson Fernando Montorfano / Jonatan Gaston Jerez",
+    "away": "Joaquin Alberto Ijalba / Felipe Ijalba",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 6",
