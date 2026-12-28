@@ -8879,7 +8879,7 @@
     "pts": 11,
     "pj": 5,
     "dif": 3,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -8894,10 +8894,10 @@
   {
     "name": "Florencia Cavallaro / Luisina Yancovich",
     "cat": "B Femenino",
-    "pts": 0,
-    "pj": 2,
-    "dif": -4,
-    "pos": 6,
+    "pts": 3,
+    "pj": 3,
+    "dif": -2,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -8984,10 +8984,10 @@
   {
     "name": "Jorge Antonio Zapata / Gonzalo Damian Diaz",
     "cat": "C Masculina",
-    "pts": 9,
-    "pj": 5,
-    "dif": 2,
-    "pos": 9,
+    "pts": 12,
+    "pj": 6,
+    "dif": 3,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9056,10 +9056,10 @@
   {
     "name": "Gaston Enrique / Abel Alejandro Flematti",
     "cat": "C Masculina",
-    "pts": 6,
-    "pj": 4,
-    "dif": -1,
-    "pos": 14,
+    "pts": 9,
+    "pj": 5,
+    "dif": 0,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9113,7 +9113,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 3,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9317,9 +9317,9 @@
   {
     "name": "Joaquin Alberto Ijalba / Felipe Ijalba",
     "cat": "C Masculina",
-    "pts": 8,
-    "pj": 5,
-    "dif": -1,
+    "pts": 9,
+    "pj": 6,
+    "dif": -2,
     "pos": 11,
     "temp": "T5"
   },
@@ -9446,7 +9446,7 @@
     "pts": 7,
     "pj": 5,
     "dif": -1,
-    "pos": 13,
+    "pos": 14,
     "temp": "T5"
   },
   {
@@ -9464,7 +9464,7 @@
     "pts": 10,
     "pj": 5,
     "dif": 2,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9527,7 +9527,7 @@
     "pts": 11,
     "pj": 5,
     "dif": 2,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -9587,9 +9587,9 @@
   {
     "name": "Alejandro Abrego / Valentin Vukonich",
     "cat": "C Masculina",
-    "pts": 8,
-    "pj": 5,
-    "dif": -2,
+    "pts": 9,
+    "pj": 6,
+    "dif": -3,
     "pos": 12,
     "temp": "T5"
   },
@@ -9599,7 +9599,7 @@
     "pts": 8,
     "pj": 5,
     "dif": 0,
-    "pos": 10,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -9617,7 +9617,7 @@
     "pts": 0,
     "pj": 0,
     "dif": 0,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9671,7 +9671,7 @@
     "pts": 0,
     "pj": 0,
     "dif": 0,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
