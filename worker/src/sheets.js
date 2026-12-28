@@ -288,7 +288,7 @@ function isDefaultSheetTitle(title) {
 }
 
 /** Encabezado + datos centrados, filtro, y columnas autoajustadas (con anchos mínimos). */
-function driveSheetFormatRequests({ tabId, cols, endRow, minWidths = [] }) {
+function driveSheetFormatRequests({ tabId, cols, endRow, minWidths = [], headerBackground, headerForeground }) {
   const dataEnd = Math.max(endRow, 2);
   const requests = [
     {
@@ -296,8 +296,12 @@ function driveSheetFormatRequests({ tabId, cols, endRow, minWidths = [] }) {
         range: { sheetId: tabId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: cols },
         cell: {
           userEnteredFormat: {
-            textFormat: { bold: true, fontSize: 11 },
-            backgroundColor: { red: 0.93, green: 0.95, blue: 0.9 },
+            textFormat: {
+              bold: true,
+              fontSize: 11,
+              ...(headerForeground ? { foregroundColor: headerForeground } : {}),
+            },
+            backgroundColor: headerBackground || { red: 0.93, green: 0.95, blue: 0.9 },
             horizontalAlignment: "CENTER",
             verticalAlignment: "MIDDLE",
           },
@@ -802,25 +806,58 @@ function csvLine(row) {
     .join(",");
 }
 
+function camelWord(part) {
+  if (!part || /[\s,|/]+/.test(part)) return part;
+  if (part.includes("@") || /^\+?\d[\d:+.-]*$/.test(part)) return part;
+  return part.charAt(0).toLocaleUpperCase("es-AR") + part.slice(1);
+}
+
+function camelText(value) {
+  return String(value || "")
+    .split(/([\s,|/]+)/)
+    .map(camelWord)
+    .join("");
+}
+
+function seasonSheetTitle(temp) {
+  const code = String(temp || "").trim().toUpperCase();
+  const number = code.replace(/^T/, "");
+  return number && number !== code ? `Temporada ${number}` : camelText(temp) || "Temporada";
+}
+
+function pairStamp(value) {
+  const date = new Date(value || "");
+  if (Number.isNaN(date.getTime())) return camelText(value);
+  return new Intl.DateTimeFormat("es-AR", {
+    timeZone: "America/Argentina/Buenos_Aires",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+const PAIRS_HEADER = [
+  "Temporada",
+  "Categoría",
+  "Jugador 1",
+  "Whatsapp 1",
+  "Mail 1",
+  "Jugador 2",
+  "Whatsapp 2",
+  "Mail 2",
+  "Disponibilidad",
+  "Nota",
+  "Origen",
+  "Pago",
+  "Comprobante",
+  "Estado",
+  "Inscripta",
+];
+
 export function pairsDriveRows(pairs, contacts, payments) {
-  const header = [
-    "temporada",
-    "categoria",
-    "jugador1",
-    "whatsapp1",
-    "mail1",
-    "jugador2",
-    "whatsapp2",
-    "mail2",
-    "disponibilidad",
-    "nota",
-    "origen",
-    "pago",
-    "comprobante",
-    "estado",
-    "inscripta",
-  ];
-  const rows = [header];
+  const rows = [PAIRS_HEADER];
   const sorted = [...(pairs || [])].sort(
     (a, b) =>
       String(a.temp || "").localeCompare(String(b.temp || ""), "es") ||
@@ -830,25 +867,27 @@ export function pairsDriveRows(pairs, contacts, payments) {
   for (const pair of sorted) {
     const contact = contacts?.[pair.id] || {};
     const pay = payments?.[pair.id] || {};
-    const origin = pair.source === "ranking" ? "ranking" : pair.source === "admin" ? "admin" : "web";
+    const origin = pair.source === "ranking" ? "Ranking" : pair.source === "admin" ? "Admin" : "Web";
     rows.push([
-      pair.temp || "",
-      pair.cat || "",
-      pair.p1 || "",
+      seasonSheetTitle(pair.temp),
+      camelText(pair.cat),
+      camelText(pair.p1),
       contact.tel1 || "",
       contact.mail1 || "",
-      pair.p2 || "",
+      camelText(pair.p2),
       contact.tel2 || "",
       contact.mail2 || "",
-      Object.entries(pair.days || {})
-        .map(([day, hours]) => `${day} ${hours}`)
-        .join(" | "),
-      pair.note || "",
+      camelText(
+        Object.entries(pair.days || {})
+          .map(([day, hours]) => `${day} ${hours}`)
+          .join(" | ")
+      ),
+      camelText(pair.note),
       origin,
-      pay.verified ? "verificado" : "no verificado",
-      pay.hasReceipt ? "sí" : "no",
-      pair.abandoned || pair.abandonedAt ? "abandonó" : "activa",
-      pair.createdAt || "",
+      pay.verified ? "Verificado" : "No Verificado",
+      pay.hasReceipt ? "Sí" : "No",
+      pair.abandoned || pair.abandonedAt ? "Abandonó" : "Activa",
+      pairStamp(pair.createdAt),
     ]);
   }
   return rows;
@@ -925,23 +964,101 @@ export async function uploadPairsDriveSheet(env, rows) {
       url: json.webViewLink || `https://docs.google.com/spreadsheets/d/${json.id}/edit`,
     };
   }
-  const cleared = await sheetsFetch(token, `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/A:Z:clear`, {
-    method: "POST",
-    body: {},
-  });
-  if (!cleared.res.ok) throw sheetsAuthError(cleared.json.error?.message, sa, cleared.res.status);
-  const written = await sheetsFetch(
+  const groups = new Map();
+  for (const row of rows.slice(1)) {
+    const title = row[0] || "Temporada";
+    if (!groups.has(title)) groups.set(title, [rows[0]]);
+    groups.get(title).push(row);
+  }
+  if (!groups.size) groups.set("Temporada 5", rows);
+  const meta = await sheetsFetch(
     token,
-    `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/A1?valueInputOption=RAW`,
-    { method: "PUT", body: { values: rows } }
+    `https://sheets.googleapis.com/v4/spreadsheets/${fileId}?fields=sheets.properties(sheetId,title)`
   );
-  if (!written.res.ok) throw sheetsAuthError(written.json.error?.message, sa, written.res.status);
+  if (!meta.res.ok) throw sheetsAuthError(meta.json.error?.message, sa, meta.res.status);
+  const tabs = meta.json.sheets || [];
+  let firstGid = null;
+  let firstTitle = "";
+  for (const [title, values] of groups) {
+    let tab = tabs.find((sheet) => String(sheet.properties?.title || "").toLowerCase() === title.toLowerCase());
+    let tabId = tab?.properties?.sheetId;
+    if (tabId == null && tabs.length === 1 && groups.size === 1 && /^(hoja 1|sheet1)$/i.test(tabs[0].properties?.title || "")) {
+      tabId = tabs[0].properties.sheetId;
+      const renamed = await sheetsFetch(token, `https://sheets.googleapis.com/v4/spreadsheets/${fileId}:batchUpdate`, {
+        method: "POST",
+        body: {
+          requests: [
+            {
+              updateSheetProperties: {
+                properties: { sheetId: tabId, title },
+                fields: "title",
+              },
+            },
+          ],
+        },
+      });
+      if (!renamed.res.ok) throw sheetsAuthError(renamed.json.error?.message, sa, renamed.res.status);
+      tabs[0].properties.title = title;
+    }
+    if (tabId == null) {
+      const created = await sheetsFetch(token, `https://sheets.googleapis.com/v4/spreadsheets/${fileId}:batchUpdate`, {
+        method: "POST",
+        body: {
+          requests: [
+            {
+              addSheet: {
+                properties: {
+                  title,
+                  gridProperties: { frozenRowCount: 1, columnCount: values[0].length, rowCount: Math.max(50, values.length + 20) },
+                },
+              },
+            },
+          ],
+        },
+      });
+      if (!created.res.ok) throw sheetsAuthError(created.json.error?.message, sa, created.res.status);
+      tabId = created.json.replies?.[0]?.addSheet?.properties?.sheetId;
+    }
+    const quoted = `'${String(title).replace(/'/g, "''")}'`;
+    const cleared = await sheetsFetch(
+      token,
+      `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/${encodeURIComponent(`${quoted}!A:Z`)}:clear`,
+      { method: "POST", body: {} }
+    );
+    if (!cleared.res.ok) throw sheetsAuthError(cleared.json.error?.message, sa, cleared.res.status);
+    const written = await sheetsFetch(
+      token,
+      `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/${encodeURIComponent(`${quoted}!A1`)}?valueInputOption=RAW`,
+      { method: "PUT", body: { values } }
+    );
+    if (!written.res.ok) throw sheetsAuthError(written.json.error?.message, sa, written.res.status);
+    const format = await sheetsFetch(token, `https://sheets.googleapis.com/v4/spreadsheets/${fileId}:batchUpdate`, {
+      method: "POST",
+      body: {
+        requests: driveSheetFormatRequests({
+          tabId,
+          cols: values[0].length,
+          endRow: values.length,
+          minWidths: [130, 140, 180, 140, 220, 180, 140, 220, 280, 180, 110, 140, 130, 110, 150],
+          headerBackground: { red: 0.84, green: 1, blue: 0.18 },
+          headerForeground: { red: 0.06, green: 0.08, blue: 0.05 },
+        }),
+      },
+    });
+    if (!format.res.ok) throw sheetsAuthError(format.json.error?.message, sa, format.res.status);
+    if (firstGid == null) {
+      firstGid = tabId;
+      firstTitle = title;
+    }
+  }
   if (env.AUTH_KV) await env.AUTH_KV.put(PAIRS_DRIVE_KV, fileId);
+  const gid = firstGid == null ? "" : `#gid=${firstGid}`;
   return {
     ok: true,
     count: Math.max(0, rows.length - 1),
     id: fileId,
-    url: `https://docs.google.com/spreadsheets/d/${fileId}/edit`,
+    sheet: firstTitle,
+    url: `https://docs.google.com/spreadsheets/d/${fileId}/edit${gid}`,
   };
 }
 
