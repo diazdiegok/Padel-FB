@@ -825,10 +825,17 @@ function seasonSheetTitle(temp) {
   return number && number !== code ? `Temporada ${number}` : camelText(temp) || "Temporada";
 }
 
-function waLink(phone) {
-  const digits = String(phone || "").replace(/\D/g, "");
+function waDigits(phone) {
+  let digits = String(phone || "").replace(/\D/g, "");
   if (!digits) return "";
-  return `=HYPERLINK("https://wa.me/${digits}","${digits}")`;
+  if (digits.startsWith("0")) digits = digits.slice(1);
+  if (!digits.startsWith("54") && digits.length === 10) digits = `54${digits}`;
+  return digits;
+}
+
+function waUri(phone) {
+  const digits = waDigits(phone);
+  return digits ? `https://wa.me/${digits}` : "";
 }
 
 function pairStamp(value) {
@@ -844,26 +851,10 @@ function pairStamp(value) {
   }).format(date);
 }
 
-const PAIRS_HEADER = [
-  "Temporada",
-  "Categoría",
-  "Jugador 1",
-  "Whatsapp 1",
-  "Mail 1",
-  "Jugador 2",
-  "Whatsapp 2",
-  "Mail 2",
-  "Disponibilidad",
-  "Nota",
-  "Origen",
-  "Pago",
-  "Comprobante",
-  "Estado",
-  "Inscripta",
-];
+const PAIRS_HEADER = ["Categoría", "Jugador 1", "Wsp 1", "Jugador 2", "Wsp 2"];
 
 export function pairsDriveRows(pairs, contacts, payments) {
-  const rows = [PAIRS_HEADER];
+  const groups = new Map();
   const sorted = [...(pairs || [])].sort(
     (a, b) =>
       String(a.temp || "").localeCompare(String(b.temp || ""), "es") ||
@@ -871,35 +862,22 @@ export function pairsDriveRows(pairs, contacts, payments) {
       String(a.p1 || "").localeCompare(String(b.p1 || ""), "es")
   );
   for (const pair of sorted) {
+    const title = seasonSheetTitle(pair.temp);
+    if (!groups.has(title)) groups.set(title, [PAIRS_HEADER]);
     const contact = contacts?.[pair.id] || {};
-    const pay = payments?.[pair.id] || {};
-    const origin = pair.source === "ranking" ? "Ranking" : pair.source === "admin" ? "Admin" : "Web";
-    rows.push([
-      seasonSheetTitle(pair.temp),
+    groups.get(title).push([
       camelText(pair.cat),
       camelText(pair.p1),
-      waLink(contact.tel1),
-      contact.mail1 || "",
+      waDigits(contact.tel1),
       camelText(pair.p2),
-      waLink(contact.tel2),
-      contact.mail2 || "",
-      camelText(
-        Object.entries(pair.days || {})
-          .map(([day, hours]) => `${day} ${hours}`)
-          .join(" | ")
-      ),
-      camelText(pair.note),
-      origin,
-      pay.verified ? "Verificado" : "No Verificado",
-      pay.hasReceipt ? "Sí" : "No",
-      pair.abandoned || pair.abandonedAt ? "Abandonó" : "Activa",
-      pairStamp(pair.createdAt),
+      waDigits(contact.tel2),
     ]);
   }
-  return rows;
+  if (!groups.size) groups.set("Temporada 5", [PAIRS_HEADER]);
+  return [...groups.entries()].map(([title, rows]) => ({ title, rows }));
 }
 
-export async function uploadPairsDriveSheet(env, rows) {
+export async function uploadPairsDriveSheet(env, sheets) {
   const folderId = String(env.PAIRS_DRIVE_FOLDER_ID || "1imEWPKC1QP5UZByg84mUAfma4sjjfuVz").trim();
   const sa = await googleServiceAccount(env);
   if (!sa?.client_email || !sa?.private_key) {
@@ -937,7 +915,7 @@ export async function uploadPairsDriveSheet(env, rows) {
     });
     const body =
       `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n` +
-      `--${boundary}\r\nContent-Type: text/csv; charset=UTF-8\r\n\r\n${rows.map(csvLine).join("\n")}\n\r\n` +
+      `--${boundary}\r\nContent-Type: text/csv; charset=UTF-8\r\n\r\n${((sheets || [])[0]?.rows || [PAIRS_HEADER]).map(csvLine).join("\n")}\n\r\n` +
       `--${boundary}--`;
     const created = await fetch(
       "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,webViewLink",
@@ -965,18 +943,13 @@ export async function uploadPairsDriveSheet(env, rows) {
     if (env.AUTH_KV && json.id) await env.AUTH_KV.put(PAIRS_DRIVE_KV, json.id);
     return {
       ok: true,
-      count: Math.max(0, rows.length - 1),
+      count: (sheets || []).reduce((sum, sheet) => sum + Math.max(0, (sheet.rows || []).length - 1), 0),
       id: json.id,
       url: json.webViewLink || `https://docs.google.com/spreadsheets/d/${json.id}/edit`,
     };
   }
-  const groups = new Map();
-  for (const row of rows.slice(1)) {
-    const title = row[0] || "Temporada";
-    if (!groups.has(title)) groups.set(title, [rows[0]]);
-    groups.get(title).push(row);
-  }
-  if (!groups.size) groups.set("Temporada 5", rows);
+  const groups = new Map((sheets || []).map((sheet) => [sheet.title, sheet.rows]));
+  if (!groups.size) groups.set("Temporada 5", [PAIRS_HEADER]);
   const meta = await sheetsFetch(
     token,
     `https://sheets.googleapis.com/v4/spreadsheets/${fileId}?fields=sheets.properties(sheetId,title)`
@@ -1034,21 +1007,60 @@ export async function uploadPairsDriveSheet(env, rows) {
     if (!cleared.res.ok) throw sheetsAuthError(cleared.json.error?.message, sa, cleared.res.status);
     const written = await sheetsFetch(
       token,
-      `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/${encodeURIComponent(`${quoted}!A1`)}?valueInputOption=USER_ENTERED`,
+      `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/${encodeURIComponent(`${quoted}!A1`)}?valueInputOption=RAW`,
       { method: "PUT", body: { values } }
     );
     if (!written.res.ok) throw sheetsAuthError(written.json.error?.message, sa, written.res.status);
+    const linkRequests = [];
+    for (let rowIndex = 1; rowIndex < values.length; rowIndex++) {
+      for (const col of [2, 4]) {
+        const digits = waDigits(values[rowIndex][col]);
+        const uri = waUri(digits);
+        if (!uri) continue;
+        linkRequests.push({
+          updateCells: {
+            range: {
+              sheetId: tabId,
+              startRowIndex: rowIndex,
+              endRowIndex: rowIndex + 1,
+              startColumnIndex: col,
+              endColumnIndex: col + 1,
+            },
+            rows: [
+              {
+                values: [
+                  {
+                    userEnteredValue: { stringValue: digits },
+                    userEnteredFormat: {
+                      textFormat: {
+                        link: { uri },
+                        underline: true,
+                        foregroundColor: { red: 0.05, green: 0.28, blue: 0.63 },
+                      },
+                    },
+                  },
+                ],
+              },
+            ],
+            fields: "userEnteredValue,userEnteredFormat.textFormat",
+          },
+        });
+      }
+    }
     const format = await sheetsFetch(token, `https://sheets.googleapis.com/v4/spreadsheets/${fileId}:batchUpdate`, {
       method: "POST",
       body: {
-        requests: driveSheetFormatRequests({
-          tabId,
-          cols: values[0].length,
-          endRow: values.length,
-          minWidths: [130, 140, 180, 140, 220, 180, 140, 220, 280, 180, 110, 140, 130, 110, 150],
-          headerBackground: { red: 0.84, green: 1, blue: 0.18 },
-          headerForeground: { red: 0.06, green: 0.08, blue: 0.05 },
-        }),
+        requests: [
+          ...driveSheetFormatRequests({
+            tabId,
+            cols: values[0].length,
+            endRow: values.length,
+            minWidths: [150, 220, 160, 220, 160],
+            headerBackground: { red: 0.84, green: 1, blue: 0.18 },
+            headerForeground: { red: 0.06, green: 0.08, blue: 0.05 },
+          }),
+          ...linkRequests,
+        ],
       },
     });
     if (!format.res.ok) throw sheetsAuthError(format.json.error?.message, sa, format.res.status);
@@ -1061,7 +1073,7 @@ export async function uploadPairsDriveSheet(env, rows) {
   const gid = firstGid == null ? "" : `#gid=${firstGid}`;
   return {
     ok: true,
-    count: Math.max(0, rows.length - 1),
+    count: [...groups.values()].reduce((sum, values) => sum + Math.max(0, values.length - 1), 0),
     id: fileId,
     sheet: firstTitle,
     url: `https://docs.google.com/spreadsheets/d/${fileId}/edit${gid}`,
