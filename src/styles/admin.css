@@ -1475,6 +1475,10 @@ body.is-admin .chk input[type="checkbox"] {
   font-size: 13px;
 }
 
+.pairs-drive-btn {
+  margin-left: auto;
+}
+
 .admin-dropdown {
   position: relative;
 }
