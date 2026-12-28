@@ -8789,7 +8789,7 @@
     "pts": 9,
     "pj": 4,
     "dif": 3,
-    "pos": 10,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -8807,16 +8807,16 @@
     "pts": 11,
     "pj": 5,
     "dif": 4,
-    "pos": 3,
+    "pos": 5,
     "temp": "T5"
   },
   {
     "name": "Francisco Espinoza / Joaquin Rodriguez",
     "cat": "B Masculina",
-    "pts": 9,
-    "pj": 5,
-    "dif": 2,
-    "pos": 9,
+    "pts": 12,
+    "pj": 6,
+    "dif": 4,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -8825,7 +8825,7 @@
     "pts": 13,
     "pj": 5,
     "dif": 5,
-    "pos": 1,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -8834,7 +8834,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 4,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -8861,7 +8861,7 @@
     "pts": 4,
     "pj": 5,
     "dif": -6,
-    "pos": 12,
+    "pos": 13,
     "temp": "T5"
   },
   {
@@ -8888,7 +8888,7 @@
     "pts": 13,
     "pj": 6,
     "dif": 5,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -8915,7 +8915,7 @@
     "pts": 6,
     "pj": 4,
     "dif": 0,
-    "pos": 17,
+    "pos": 16,
     "temp": "T5"
   },
   {
@@ -8924,7 +8924,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 5,
-    "pos": 6,
+    "pos": 7,
     "temp": "T5"
   },
   {
@@ -8948,19 +8948,19 @@
   {
     "name": "Brenda Cauvet / Valeria Santamaria",
     "cat": "C Femenino",
-    "pts": 12,
-    "pj": 4,
-    "dif": 8,
-    "pos": 3,
+    "pts": 15,
+    "pj": 5,
+    "dif": 10,
+    "pos": 1,
     "temp": "T5"
   },
   {
     "name": "Agustin Grippo / Franco Sanchez",
     "cat": "A Masculina",
-    "pts": 10,
-    "pj": 5,
-    "dif": 2,
-    "pos": 4,
+    "pts": 13,
+    "pj": 6,
+    "dif": 4,
+    "pos": 1,
     "temp": "T5"
   },
   {
@@ -9011,10 +9011,10 @@
   {
     "name": "Francisco Martinez / Lucas Lanzi",
     "cat": "B Masculina",
-    "pts": 12,
-    "pj": 5,
-    "dif": 4,
-    "pos": 6,
+    "pts": 13,
+    "pj": 6,
+    "dif": 3,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9023,7 +9023,7 @@
     "pts": 12,
     "pj": 4,
     "dif": 8,
-    "pos": 1,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9032,7 +9032,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 6,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9068,7 +9068,7 @@
     "pts": 10,
     "pj": 5,
     "dif": 1,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9137,10 +9137,10 @@
   {
     "name": "Morena Jaureguiberry / Mariela Jaureguiberry",
     "cat": "C Femenino",
-    "pts": 9,
-    "pj": 3,
-    "dif": 6,
-    "pos": 7,
+    "pts": 12,
+    "pj": 4,
+    "dif": 8,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9156,9 +9156,9 @@
     "name": "Milagros Solaro / Ana Paula Croce",
     "cat": "C Femenino",
     "pts": 9,
-    "pj": 4,
-    "dif": 4,
-    "pos": 9,
+    "pj": 5,
+    "dif": 2,
+    "pos": 10,
     "temp": "T5"
   },
   {
@@ -9221,24 +9221,24 @@
     "pts": 12,
     "pj": 5,
     "dif": 4,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
     "name": "Mariano Markowsky / Niki García",
     "cat": "A Masculina",
     "pts": 5,
-    "pj": 4,
-    "dif": -2,
-    "pos": 9,
+    "pj": 5,
+    "dif": -4,
+    "pos": 10,
     "temp": "T5"
   },
   {
     "name": "Luciano Loizate / Carlos Dinamo",
     "cat": "A Masculina",
     "pts": 7,
-    "pj": 4,
-    "dif": 7,
+    "pj": 5,
+    "dif": 5,
     "pos": 6,
     "temp": "T5"
   },
@@ -9257,7 +9257,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 5,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9266,7 +9266,7 @@
     "pts": 4,
     "pj": 4,
     "dif": -3,
-    "pos": 11,
+    "pos": 12,
     "temp": "T5"
   },
   {
@@ -9275,7 +9275,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 6,
-    "pos": 3,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9326,9 +9326,9 @@
   {
     "name": "Daian Maldonado / Gonzalo Barbero",
     "cat": "B Masculina",
-    "pts": 15,
-    "pj": 5,
-    "dif": 10,
+    "pts": 18,
+    "pj": 6,
+    "dif": 11,
     "pos": 1,
     "temp": "T5"
   },
@@ -9356,7 +9356,7 @@
     "pts": 11,
     "pj": 5,
     "dif": 4,
-    "pos": 7,
+    "pos": 8,
     "temp": "T5"
   },
   {
@@ -9374,7 +9374,7 @@
     "pts": 6,
     "pj": 4,
     "dif": -1,
-    "pos": 8,
+    "pos": 9,
     "temp": "T5"
   },
   {
@@ -9425,10 +9425,10 @@
   {
     "name": "Matias Minigutti / Omar Izza",
     "cat": "A Masculina",
-    "pts": 9,
-    "pj": 4,
-    "dif": 2,
-    "pos": 5,
+    "pts": 12,
+    "pj": 5,
+    "dif": 4,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9473,7 +9473,7 @@
     "pts": 12,
     "pj": 5,
     "dif": 5,
-    "pos": 5,
+    "pos": 6,
     "temp": "T5"
   },
   {
@@ -9518,7 +9518,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -2,
-    "pos": 10,
+    "pos": 11,
     "temp": "T5"
   },
   {
@@ -9608,7 +9608,7 @@
     "pts": 12,
     "pj": 4,
     "dif": 6,
-    "pos": 2,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9633,9 +9633,9 @@
     "name": "Romina Parra / Clarisa Bluotto",
     "cat": "C Femenino",
     "pts": 6,
-    "pj": 3,
-    "dif": 2,
-    "pos": 16,
+    "pj": 4,
+    "dif": 0,
+    "pos": 17,
     "temp": "T5"
   },
   {
@@ -9686,10 +9686,10 @@
   {
     "name": "Emiliano Politi / Matias Romeou",
     "cat": "A Masculina",
-    "pts": 3,
-    "pj": 1,
-    "dif": 2,
-    "pos": 13,
+    "pts": 6,
+    "pj": 2,
+    "dif": 4,
+    "pos": 8,
     "temp": "T5"
   }
 ]
