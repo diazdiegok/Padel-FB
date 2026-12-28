@@ -84,7 +84,9 @@
       "Jueves": "17:00 - 21:00",
       "Viernes": "17:00 - 20:00"
     },
-    "note": ""
+    "note": "",
+    "abandoned": true,
+    "abandonedAt": "2026-12-28T12:51:33.063Z"
   },
   {
     "id": "pmvtrcesica54",

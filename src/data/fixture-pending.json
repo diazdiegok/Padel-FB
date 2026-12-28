@@ -47,29 +47,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 18:30 - 21:00 · Miércoles 18:30 - 21:00 · Jueves 17:00 - 21:00 · Viernes 17:00 - 20:00",
-    "days": {
-      "Lunes": "18:30 - 21:00",
-      "Miércoles": "18:30 - 21:00",
-      "Jueves": "17:00 - 21:00",
-      "Viernes": "17:00 - 20:00"
-    },
-    "week": "Fecha 7",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Francisco Benedetich / Facundo Llover",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Jueves 17:00 - 21:00 · Viernes 16:00 - 21:00 · Sábado 11:00 - 15:00",
     "days": {
       "Jueves": "17:00 - 21:00",
@@ -2385,84 +2362,6 @@
   },
   {
     "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 1. Recupera esa fecha.",
-    "avail": "Lunes 21:00 - 23:00 · Martes 21:00 - 23:00 · Miércoles 21:00 - 23:00 · Jueves 21:00 - 23:00 · Viernes 21:00 - 23:00",
-    "days": {
-      "Lunes": "21:00 - 23:00",
-      "Martes": "21:00 - 23:00",
-      "Miércoles": "21:00 - 23:00",
-      "Jueves": "21:00 - 23:00",
-      "Viernes": "21:00 - 23:00"
-    },
-    "recoverFrom": "Fecha 1",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 1",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Martina Benedetich / Belen Aruga",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 2. Recupera esa fecha.",
-    "avail": "Lunes 21:00 - 23:00 · Martes 21:00 - 23:00 · Miércoles 21:00 - 23:00 · Jueves 21:00 - 23:00 · Viernes 21:00 - 23:00",
-    "days": {
-      "Lunes": "21:00 - 23:00",
-      "Martes": "21:00 - 23:00",
-      "Miércoles": "21:00 - 23:00",
-      "Jueves": "21:00 - 23:00",
-      "Viernes": "21:00 - 23:00"
-    },
-    "recoverFrom": "Fecha 2",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 2",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Martina Benedetich / Belen Aruga",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 3. Recupera esa fecha.",
-    "avail": "Lunes 21:00 - 23:00 · Martes 21:00 - 23:00 · Miércoles 21:00 - 23:00 · Jueves 21:00 - 23:00 · Viernes 21:00 - 23:00",
-    "days": {
-      "Lunes": "21:00 - 23:00",
-      "Martes": "21:00 - 23:00",
-      "Miércoles": "21:00 - 23:00",
-      "Jueves": "21:00 - 23:00",
-      "Viernes": "21:00 - 23:00"
-    },
-    "recoverFrom": "Fecha 3",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 3",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Martina Benedetich / Belen Aruga",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 19:00 - 21:30 · Miércoles 18:30 - 21:30 · Jueves 19:00 - 21:30 · Viernes 18:00 - 20:00 · Sábado 16:00 - 18:00",
     "days": {
@@ -2752,31 +2651,6 @@
     "venue": "",
     "court": "",
     "home": "Ernesto Enz / Facundo Casals",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 18:30 - 21:00 · Miércoles 18:30 - 21:00 · Jueves 17:00 - 21:00 · Viernes 17:00 - 20:00",
-    "days": {
-      "Lunes": "18:30 - 21:00",
-      "Miércoles": "18:30 - 21:00",
-      "Jueves": "17:00 - 21:00",
-      "Viernes": "17:00 - 20:00"
-    },
-    "recoverFrom": "Fecha 6",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 6",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "B Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Francisco Benedetich / Facundo Llover",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
@@ -3076,6 +2950,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 6. Recupera esa fecha.",
+    "avail": "Lunes 16:30 - 21:00 · Martes 16:30 - 21:00 · Miércoles 16:30 - 21:00 · Jueves 16:30 - 21:00 · Viernes 16:30 - 23:00",
     "days": {
       "Lunes": "16:30 - 21:00",
       "Martes": "16:30 - 21:00",
@@ -3101,6 +2976,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 6. Recupera esa fecha.",
+    "avail": "Miércoles 21:00 - 00:00 · Jueves 21:00 - 00:00 · Viernes 21:00 - 00:00 · Sábado 10:00 - 18:00",
     "days": {
       "Miércoles": "21:00 - 00:00",
       "Jueves": "21:00 - 00:00",
@@ -3125,6 +3001,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 6. Recupera esa fecha.",
+    "avail": "Jueves 17:00 - 21:00 · Viernes 16:00 - 21:00 · Sábado 11:00 - 15:00",
     "days": {
       "Jueves": "17:00 - 21:00",
       "Viernes": "16:00 - 21:00",
@@ -3148,6 +3025,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 6. Recupera esa fecha.",
+    "avail": "Lunes 19:00 - 22:00 · Miércoles 19:00 - 22:00 · Viernes 19:30 - 22:00",
     "days": {
       "Lunes": "19:00 - 22:00",
       "Miércoles": "19:00 - 22:00",
@@ -3224,21 +3102,14 @@
       "Viernes": "18:00 - 20:00",
       "Sábado": "16:00 - 18:00"
     },
-    "homeDays": {
-      "Martes": "19:00 - 21:30",
-      "Miércoles": "18:30 - 21:30",
-      "Jueves": "19:00 - 21:30",
-      "Viernes": "18:00 - 20:00",
-      "Sábado": "16:00 - 18:00"
-    },
     "week": "Fecha 7",
-    "day": "Sábado",
+    "day": "",
     "date": "",
     "temp": "T5",
     "cat": "B Femenino",
-    "time": "16:30 - 18:00",
-    "venue": "La manzana Padel",
-    "court": "Cancha 2",
+    "time": "",
+    "venue": "",
+    "court": "",
     "home": "Florencia Cavallaro / Luisina Yancovich",
     "away": "Pendiente / Pendiente",
     "result": "",
@@ -3247,15 +3118,11 @@
   {
     "pending": true,
     "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
-    "avail": "Lunes 20:00 - 22:00 · Miércoles 20:00 - 22:00",
-    "note": "Solo este lunes 16/11 no podemos despues si.",
+    "avail": "Lunes 20:00 - 23:00 · Martes 20:00 - 22:00 · Viernes 20:00 - 00:00",
     "days": {
-      "Lunes": "20:00 - 22:00",
-      "Miércoles": "20:00 - 22:00"
-    },
-    "homeDays": {
-      "Lunes": "20:00 - 22:00",
-      "Miércoles": "20:00 - 22:00"
+      "Lunes": "20:00 - 23:00",
+      "Martes": "20:00 - 22:00",
+      "Viernes": "20:00 - 00:00"
     },
     "week": "Fecha 7",
     "day": "",
@@ -3279,11 +3146,6 @@
       "Martes": "19:00 - 23:00",
       "Viernes": "17:30 - 19:30"
     },
-    "homeDays": {
-      "Lunes": "18:30 - 23:00",
-      "Martes": "19:00 - 23:00",
-      "Viernes": "17:30 - 19:30"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3302,13 +3164,6 @@
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
     "avail": "Lunes 20:00 - 00:00 · Martes 20:00 - 00:00 · Miércoles 21:30 - 00:00 · Jueves 20:00 - 00:00 · Viernes 20:00 - 00:00",
     "days": {
-      "Lunes": "20:00 - 00:00",
-      "Martes": "20:00 - 00:00",
-      "Miércoles": "21:30 - 00:00",
-      "Jueves": "20:00 - 00:00",
-      "Viernes": "20:00 - 00:00"
-    },
-    "homeDays": {
       "Lunes": "20:00 - 00:00",
       "Martes": "20:00 - 00:00",
       "Miércoles": "21:30 - 00:00",
@@ -3338,12 +3193,6 @@
       "Miércoles": "18:30 - 21:30",
       "Jueves": "18:00 - 21:00"
     },
-    "homeDays": {
-      "Lunes": "18:30 - 21:30",
-      "Martes": "18:30 - 21:30",
-      "Miércoles": "18:30 - 21:30",
-      "Jueves": "18:00 - 21:00"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3360,12 +3209,12 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Miércoles 18:00 - 21:30",
+    "avail": "Lunes 18:30 - 00:00 · Martes 18:30 - 00:00 · Miércoles 18:30 - 21:00 · Jueves 18:30 - 00:00",
     "days": {
-      "Miércoles": "18:00 - 21:30"
-    },
-    "homeDays": {
-      "Miércoles": "18:00 - 21:30"
+      "Lunes": "18:30 - 00:00",
+      "Martes": "18:30 - 00:00",
+      "Miércoles": "18:30 - 21:00",
+      "Jueves": "18:30 - 00:00"
     },
     "week": "Fecha 7",
     "day": "",
@@ -3385,11 +3234,6 @@
     "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
     "avail": "Jueves 20:00 - 22:00 · Viernes 20:00 - 22:00 · Sábado 13:00 - 15:00",
     "days": {
-      "Jueves": "20:00 - 22:00",
-      "Viernes": "20:00 - 22:00",
-      "Sábado": "13:00 - 15:00"
-    },
-    "homeDays": {
       "Jueves": "20:00 - 22:00",
       "Viernes": "20:00 - 22:00",
       "Sábado": "13:00 - 15:00"
@@ -3416,11 +3260,6 @@
       "Miércoles": "20:00 - 00:00",
       "Viernes": "20:00 - 00:00"
     },
-    "homeDays": {
-      "Lunes": "20:00 - 00:00",
-      "Miércoles": "20:00 - 00:00",
-      "Viernes": "20:00 - 00:00"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3437,14 +3276,10 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 19:00 - 22:00 · Martes 19:00 - 22:00",
+    "avail": "Lunes 19:00 - 21:00 · Viernes 19:00 - 21:00",
     "days": {
-      "Lunes": "19:00 - 22:00",
-      "Martes": "19:00 - 22:00"
-    },
-    "homeDays": {
-      "Lunes": "19:00 - 22:00",
-      "Martes": "19:00 - 22:00"
+      "Lunes": "19:00 - 21:00",
+      "Viernes": "19:00 - 21:00"
     },
     "week": "Fecha 7",
     "day": "",
@@ -3462,14 +3297,12 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 19:30 - 22:00 · Martes 19:30 - 21:30",
+    "avail": "Martes 19:30 - 22:00 · Jueves 18:00 - 22:00 · Viernes 18:30 - 23:00 · Sábado 09:30 - 20:00",
     "days": {
-      "Lunes": "19:30 - 22:00",
-      "Martes": "19:30 - 21:30"
-    },
-    "homeDays": {
-      "Lunes": "19:30 - 22:00",
-      "Martes": "19:30 - 21:30"
+      "Martes": "19:30 - 22:00",
+      "Jueves": "18:00 - 22:00",
+      "Viernes": "18:30 - 23:00",
+      "Sábado": "09:30 - 20:00"
     },
     "week": "Fecha 7",
     "day": "",
@@ -3495,13 +3328,6 @@
       "Jueves": "20:00 - 22:30",
       "Viernes": "20:00 - 22:30"
     },
-    "homeDays": {
-      "Lunes": "19:00 - 22:30",
-      "Martes": "19:00 - 22:30",
-      "Miércoles": "19:00 - 22:30",
-      "Jueves": "20:00 - 22:30",
-      "Viernes": "20:00 - 22:30"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3518,12 +3344,12 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 19:30 - 22:30",
+    "avail": "Lunes 19:30 - 22:30 · Martes 19:30 - 22:30 · Miércoles 19:30 - 22:30 · Jueves 19:30 - 22:30",
     "days": {
-      "Lunes": "19:30 - 22:30"
-    },
-    "homeDays": {
-      "Lunes": "19:30 - 22:30"
+      "Lunes": "19:30 - 22:30",
+      "Martes": "19:30 - 22:30",
+      "Miércoles": "19:30 - 22:30",
+      "Jueves": "19:30 - 22:30"
     },
     "week": "Fecha 7",
     "day": "",
@@ -3547,11 +3373,6 @@
       "Jueves": "19:30 - 23:00",
       "Sábado": "10:30 - 00:00"
     },
-    "homeDays": {
-      "Martes": "19:30 - 23:00",
-      "Jueves": "19:30 - 23:00",
-      "Sábado": "10:30 - 00:00"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3568,16 +3389,10 @@
   {
     "pending": true,
     "reason": "Sin turno exacto en el Drive con otra pareja de su categoría (cercanos/estimables se cubren a mano).",
-    "avail": "Lunes 19:30 - 21:00 · Martes 19:30 - 21:00 · Miércoles 18:30 - 21:00",
+    "avail": "Lunes 19:00 - 22:00 · Viernes 19:00 - 22:00",
     "days": {
-      "Lunes": "19:30 - 21:00",
-      "Martes": "19:30 - 21:00",
-      "Miércoles": "18:30 - 21:00"
-    },
-    "homeDays": {
-      "Lunes": "19:30 - 21:00",
-      "Martes": "19:30 - 21:00",
-      "Miércoles": "18:30 - 21:00"
+      "Lunes": "19:00 - 22:00",
+      "Viernes": "19:00 - 22:00"
     },
     "week": "Fecha 7",
     "day": "",
@@ -3601,11 +3416,6 @@
       "Martes": "20:00 - 22:00",
       "Viernes": "21:00 - 22:30"
     },
-    "homeDays": {
-      "Lunes": "20:00 - 22:00",
-      "Martes": "20:00 - 22:00",
-      "Viernes": "21:00 - 22:30"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3624,12 +3434,6 @@
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
     "avail": "Lunes 18:00 - 22:30 · Martes 18:00 - 22:30 · Miércoles 18:00 - 22:30 · Jueves 18:00 - 22:30",
     "days": {
-      "Lunes": "18:00 - 22:30",
-      "Martes": "18:00 - 22:30",
-      "Miércoles": "18:00 - 22:30",
-      "Jueves": "18:00 - 22:30"
-    },
-    "homeDays": {
       "Lunes": "18:00 - 22:30",
       "Martes": "18:00 - 22:30",
       "Miércoles": "18:00 - 22:30",
@@ -3660,14 +3464,6 @@
       "Viernes": "20:30 - 22:30",
       "Sábado": "14:00 - 19:00"
     },
-    "homeDays": {
-      "Lunes": "21:00 - 22:30",
-      "Martes": "18:00 - 22:30",
-      "Miércoles": "21:00 - 23:00",
-      "Jueves": "19:00 - 22:00",
-      "Viernes": "20:30 - 22:30",
-      "Sábado": "14:00 - 19:00"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3686,11 +3482,6 @@
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
     "avail": "Lunes 18:30 - 00:00 · Martes 18:30 - 00:00 · Jueves 18:30 - 00:00",
     "days": {
-      "Lunes": "18:30 - 00:00",
-      "Martes": "18:30 - 00:00",
-      "Jueves": "18:30 - 00:00"
-    },
-    "homeDays": {
       "Lunes": "18:30 - 00:00",
       "Martes": "18:30 - 00:00",
       "Jueves": "18:30 - 00:00"
@@ -3718,12 +3509,6 @@
       "Viernes": "21:00 - 23:00",
       "Sábado": "09:00 - 12:00"
     },
-    "homeDays": {
-      "Lunes": "21:00 - 23:00",
-      "Jueves": "21:00 - 23:00",
-      "Viernes": "21:00 - 23:00",
-      "Sábado": "09:00 - 12:00"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3740,16 +3525,12 @@
   {
     "pending": true,
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
-    "avail": "Lunes 18:00 - 22:30 · Martes 18:00 - 22:30 · Miércoles 18:00 - 22:30",
+    "avail": "Lunes 18:00 - 22:30 · Martes 18:00 - 22:30 · Miércoles 18:00 - 22:30 · Jueves 18:00 - 22:30",
     "days": {
       "Lunes": "18:00 - 22:30",
       "Martes": "18:00 - 22:30",
-      "Miércoles": "18:00 - 22:30"
-    },
-    "homeDays": {
-      "Lunes": "18:00 - 22:30",
-      "Martes": "18:00 - 22:30",
-      "Miércoles": "18:00 - 22:30"
+      "Miércoles": "18:00 - 22:30",
+      "Jueves": "18:00 - 22:30"
     },
     "week": "Fecha 7",
     "day": "",
@@ -3769,13 +3550,6 @@
     "reason": "No quedó cancha libre en el Drive donde puedan jugar.",
     "avail": "Lunes 19:00 - 22:00 · Martes 19:00 - 22:00 · Miércoles 19:00 - 22:00 · Jueves 19:00 - 22:00 · Viernes 19:00 - 22:00",
     "days": {
-      "Lunes": "19:00 - 22:00",
-      "Martes": "19:00 - 22:00",
-      "Miércoles": "19:00 - 22:00",
-      "Jueves": "19:00 - 22:00",
-      "Viernes": "19:00 - 22:00"
-    },
-    "homeDays": {
       "Lunes": "19:00 - 22:00",
       "Martes": "19:00 - 22:00",
       "Miércoles": "19:00 - 22:00",
@@ -3805,12 +3579,6 @@
       "Miércoles": "14:00 - 00:00",
       "Viernes": "14:00 - 00:00"
     },
-    "homeDays": {
-      "Lunes": "17:00 - 19:00",
-      "Martes": "21:00 - 00:00",
-      "Miércoles": "14:00 - 00:00",
-      "Viernes": "14:00 - 00:00"
-    },
     "week": "Fecha 7",
     "day": "",
     "date": "",
@@ -3827,14 +3595,12 @@
   {
     "pending": true,
     "reason": "Las parejas con las que coincide en exacto ya tienen partido.",
-    "avail": "Lunes 20:00 - 23:00 · Martes 20:00 - 23:00",
+    "avail": "Martes 20:00 - 23:00 · Miércoles 20:00 - 23:00 · Jueves 20:00 - 23:00 · Viernes 20:30 - 23:00",
     "days": {
-      "Lunes": "20:00 - 23:00",
-      "Martes": "20:00 - 23:00"
-    },
-    "homeDays": {
-      "Lunes": "20:00 - 23:00",
-      "Martes": "20:00 - 23:00"
+      "Martes": "20:00 - 23:00",
+      "Miércoles": "20:00 - 23:00",
+      "Jueves": "20:00 - 23:00",
+      "Viernes": "20:30 - 23:00"
     },
     "week": "Fecha 7",
     "day": "",
@@ -3852,6 +3618,7 @@
   {
     "pending": true,
     "reason": "Avisó en Modificación de horarios que no juega esta fecha.",
+    "avail": "Lunes 16:00 - 22:00 · Martes 16:00 - 22:00 · Miércoles 16:00 - 17:30 · Jueves 16:00 - 22:00",
     "days": {
       "Lunes": "16:00 - 22:00",
       "Martes": "16:00 - 22:00",
@@ -3875,6 +3642,7 @@
   {
     "pending": true,
     "reason": "Avisó en Modificación de horarios que no juega esta fecha.",
+    "avail": "Martes 17:30 - 22:30 · Miércoles 17:30 - 22:30 · Jueves 17:30 - 22:30 · Viernes 17:30 - 22:00",
     "days": {
       "Martes": "17:30 - 22:30",
       "Miércoles": "17:30 - 22:30",
@@ -3898,6 +3666,7 @@
   {
     "pending": true,
     "reason": "Avisó en Modificación de horarios que no juega esta fecha.",
+    "avail": "Martes 20:00 - 00:00 · Miércoles 20:00 - 00:00 · Jueves 20:00 - 00:00 · Viernes 20:00 - 00:00",
     "days": {
       "Martes": "20:00 - 00:00",
       "Miércoles": "20:00 - 00:00",
@@ -3921,6 +3690,7 @@
   {
     "pending": true,
     "reason": "Avisó en Modificación de horarios que no juega esta fecha.",
+    "avail": "Miércoles 21:00 - 00:00 · Jueves 21:00 - 00:00 · Viernes 21:00 - 00:00 · Sábado 10:00 - 18:00",
     "days": {
       "Miércoles": "21:00 - 00:00",
       "Jueves": "21:00 - 00:00",
@@ -3944,6 +3714,7 @@
   {
     "pending": true,
     "reason": "Avisó en Modificación de horarios que no juega esta fecha.",
+    "avail": "Lunes 18:00 - 22:00 · Martes 17:00 - 22:00 · Jueves 17:00 - 22:00 · Viernes 18:00 - 22:00 · Sábado 09:00 - 17:00",
     "days": {
       "Lunes": "18:00 - 22:00",
       "Martes": "17:00 - 22:00",
@@ -3968,6 +3739,7 @@
   {
     "pending": true,
     "reason": "Avisó en Modificación de horarios que no juega esta fecha.",
+    "avail": "Lunes 20:00 - 00:00 · Martes 20:00 - 00:00 · Viernes 20:00 - 00:00",
     "days": {
       "Lunes": "20:00 - 00:00",
       "Martes": "20:00 - 00:00",
@@ -3990,6 +3762,7 @@
   {
     "pending": true,
     "reason": "Avisó en Modificación de horarios que no juega esta fecha.",
+    "avail": "Lunes 18:00 - 00:00 · Martes 18:00 - 00:00 · Miércoles 18:30 - 00:00 · Jueves 18:00 - 00:00 · Viernes 18:00 - 00:00 · Sábado 18:00 - 00:00",
     "days": {
       "Lunes": "18:00 - 00:00",
       "Martes": "18:00 - 00:00",
@@ -4015,6 +3788,7 @@
   {
     "pending": true,
     "reason": "Avisó en Modificación de horarios que no juega esta fecha.",
+    "avail": "Martes 18:00 - 21:00 · Viernes 18:30 - 22:00 · Sábado 09:00 - 22:00",
     "days": {
       "Martes": "18:00 - 21:00",
       "Viernes": "18:30 - 22:00",
@@ -4043,8 +3817,6 @@
       "Viernes": "16:00 - 21:00",
       "Sábado": "15:00 - 20:00"
     },
-    "woKey": "T5|jeronimo acuna lucio acuna|Fecha 2|wo",
-    "woWinner": "Diego Ramirez / Martin Rondan",
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 2",
@@ -4072,8 +3844,6 @@
       "Viernes": "18:00 - 00:00",
       "Sábado": "18:00 - 00:00"
     },
-    "woKey": "T5|soraya campostrini labour catalina otamendi|Fecha 2|wo",
-    "woWinner": "Milagros Solaro / Ana Paula Croce",
     "recoverFrom": "Fecha 2",
     "week": "Fecha 2",
     "day": "",
@@ -4098,8 +3868,6 @@
       "Viernes": "18:30 - 23:00",
       "Sábado": "09:30 - 20:00"
     },
-    "woKey": "T5|florencia gabriela esquivel natalia ivana frickel|Fecha 2|wo",
-    "woWinner": "Lucia Rausch / Luciana Marconi",
     "recoverFrom": "Fecha 2",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 2",
@@ -4125,8 +3893,6 @@
       "Jueves": "18:00 - 23:00",
       "Viernes": "18:00 - 23:00"
     },
-    "woKey": "T5|morena jaureguiberry mariela jaureguiberry|Fecha 3|wo",
-    "woWinner": "Rocio Feltes / Sofia Kamlopky",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 3",
@@ -4153,8 +3919,6 @@
       "Jueves": "19:30 - 22:30",
       "Viernes": "19:30 - 22:30"
     },
-    "woKey": "T5|ramiro romero angelica alcaraz|Fecha 3|wo",
-    "woWinner": "Valentino Sánchez / Thiago Rivera",
     "recoverFrom": "Fecha 3",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 3",
@@ -4180,8 +3944,6 @@
       "Miércoles": "20:30 - 00:00",
       "Jueves": "20:30 - 00:00"
     },
-    "woKey": "T5|milton reatto joaquin lucero|Fecha 4|wo",
-    "woWinner": "Ramiro Romero / Angelica Alcaraz",
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 4",
@@ -4208,8 +3970,6 @@
       "Viernes": "17:00 - 22:00",
       "Sábado": "15:00 - 20:00"
     },
-    "woKey": "T5|matias minigutti omar izza|Fecha 4|wo",
-    "woWinner": "Martin Mendez / Diego Godoy",
     "recoverFrom": "Fecha 4",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 4",
@@ -4235,8 +3995,6 @@
       "Viernes": "08:00 - 19:00",
       "Sábado": "08:00 - 14:00"
     },
-    "woKey": "T5|manuela vinuales delfina vinuales|Fecha 5|wo",
-    "woWinner": "Lucia Rausch / Luciana Marconi",
     "recoverFrom": "Fecha 5",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 5",
@@ -4260,8 +4018,6 @@
       "Miércoles": "17:00 - 20:00",
       "Viernes": "17:00 - 20:00"
     },
-    "woKey": "T5|esteban alva leandro kler|Fecha 6|wo",
-    "woWinner": "Francisco Espinoza / Joaquin Rodriguez",
     "recoverFrom": "Fecha 6",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 6",
@@ -4286,8 +4042,6 @@
       "Miércoles": "17:00 - 19:00",
       "Viernes": "17:00 - 00:00"
     },
-    "woKey": "T5|ariel enrique marcelo enrique|Fecha 6|wo",
-    "woWinner": "Agustin Grippo / Franco Sanchez",
     "recoverFrom": "Fecha 6",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 6",
@@ -4314,8 +4068,6 @@
       "Viernes": "22:00 - 23:30",
       "Sábado": "10:00 - 22:00"
     },
-    "woKey": "T5|priscila orono melanie rivero|Fecha 6|wo",
-    "woWinner": "Florencia Cavallaro / Luisina Yancovich",
     "recoverFrom": "Fecha 6",
     "recoveredIn": "Fecha 7",
     "week": "Fecha 6",
@@ -4334,6 +4086,7 @@
   {
     "pending": true,
     "reason": "Tiene 0 partidos en Fecha 6. Recupera esa fecha.",
+    "avail": "Lunes 13:00 - 22:00 · Martes 13:00 - 22:00 · Miércoles 13:00 - 22:00",
     "days": {
       "Lunes": "13:00 - 22:00",
       "Martes": "13:00 - 22:00",
