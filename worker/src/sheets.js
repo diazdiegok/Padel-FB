@@ -790,6 +790,161 @@ export async function writePendingDriveSheet(env, opts = {}) {
   });
 }
 
+const PAIRS_DRIVE_NAME = "Inscripciones de parejas";
+const PAIRS_DRIVE_KV = "drive:pairs-sheet";
+
+function csvLine(row) {
+  return row
+    .map((cell) => {
+      const text = String(cell ?? "");
+      return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    })
+    .join(",");
+}
+
+export function pairsDriveRows(pairs, contacts, payments) {
+  const header = [
+    "temporada",
+    "categoria",
+    "jugador1",
+    "whatsapp1",
+    "mail1",
+    "jugador2",
+    "whatsapp2",
+    "mail2",
+    "disponibilidad",
+    "nota",
+    "origen",
+    "pago",
+    "comprobante",
+    "estado",
+    "inscripta",
+  ];
+  const rows = [header];
+  const sorted = [...(pairs || [])].sort(
+    (a, b) =>
+      String(a.temp || "").localeCompare(String(b.temp || ""), "es") ||
+      String(a.cat || "").localeCompare(String(b.cat || ""), "es") ||
+      String(a.p1 || "").localeCompare(String(b.p1 || ""), "es")
+  );
+  for (const pair of sorted) {
+    const contact = contacts?.[pair.id] || {};
+    const pay = payments?.[pair.id] || {};
+    const origin = pair.source === "ranking" ? "ranking" : pair.source === "admin" ? "admin" : "web";
+    rows.push([
+      pair.temp || "",
+      pair.cat || "",
+      pair.p1 || "",
+      contact.tel1 || "",
+      contact.mail1 || "",
+      pair.p2 || "",
+      contact.tel2 || "",
+      contact.mail2 || "",
+      Object.entries(pair.days || {})
+        .map(([day, hours]) => `${day} ${hours}`)
+        .join(" | "),
+      pair.note || "",
+      origin,
+      pay.verified ? "verificado" : "no verificado",
+      pay.hasReceipt ? "sí" : "no",
+      pair.abandoned || pair.abandonedAt ? "abandonó" : "activa",
+      pair.createdAt || "",
+    ]);
+  }
+  return rows;
+}
+
+export async function uploadPairsDriveSheet(env, rows) {
+  const folderId = String(env.PAIRS_DRIVE_FOLDER_ID || "1imEWPKC1QP5UZByg84mUAfma4sjjfuVz").trim();
+  const sa = await googleServiceAccount(env);
+  if (!sa?.client_email || !sa?.private_key) {
+    const err = new Error("Falta la cuenta de Google en el Worker.");
+    err.status = 500;
+    throw err;
+  }
+  const token = await googleAccessToken(
+    sa,
+    "https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/spreadsheets"
+  );
+  let fileId = env.AUTH_KV ? await env.AUTH_KV.get(PAIRS_DRIVE_KV) : "";
+  if (fileId) {
+    const check = await sheetsFetch(
+      token,
+      `https://www.googleapis.com/drive/v3/files/${fileId}?fields=id,trashed&supportsAllDrives=true`
+    );
+    if (!check.res.ok || check.json.trashed) fileId = "";
+  }
+  if (!fileId) {
+    const q = encodeURIComponent(`'${folderId}' in parents and name = '${PAIRS_DRIVE_NAME}' and trashed = false`);
+    const found = await sheetsFetch(
+      token,
+      `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&supportsAllDrives=true&includeItemsFromAllDrives=true`
+    );
+    if (!found.res.ok) throw sheetsAuthError(found.json.error?.message, sa, found.res.status);
+    fileId = found.json.files?.[0]?.id || "";
+  }
+  if (!fileId) {
+    const boundary = `padelfb${Date.now()}`;
+    const meta = JSON.stringify({
+      name: PAIRS_DRIVE_NAME,
+      parents: [folderId],
+      mimeType: "application/vnd.google-apps.spreadsheet",
+    });
+    const body =
+      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n` +
+      `--${boundary}\r\nContent-Type: text/csv; charset=UTF-8\r\n\r\n${rows.map(csvLine).join("\n")}\n\r\n` +
+      `--${boundary}--`;
+    const created = await fetch(
+      "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,webViewLink",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": `multipart/related; boundary=${boundary}`,
+        },
+        body,
+      }
+    );
+    const json = await created.json().catch(() => ({}));
+    if (!created.ok) {
+      const message = json.error?.message || "No se pudo crear la planilla en Drive.";
+      if (/storage quota|do not have storage quota/i.test(message)) {
+        const err = new Error(
+          "Google no deja crear la planilla desde acá. En la carpeta de Drive tiene que existir Inscripciones de parejas."
+        );
+        err.status = 403;
+        throw err;
+      }
+      throw sheetsAuthError(message, sa, created.status);
+    }
+    if (env.AUTH_KV && json.id) await env.AUTH_KV.put(PAIRS_DRIVE_KV, json.id);
+    return {
+      ok: true,
+      count: Math.max(0, rows.length - 1),
+      id: json.id,
+      url: json.webViewLink || `https://docs.google.com/spreadsheets/d/${json.id}/edit`,
+    };
+  }
+  const cleared = await sheetsFetch(token, `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/A:Z:clear`, {
+    method: "POST",
+    body: {},
+  });
+  if (!cleared.res.ok) throw sheetsAuthError(cleared.json.error?.message, sa, cleared.res.status);
+  const written = await sheetsFetch(
+    token,
+    `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/A1?valueInputOption=RAW`,
+    { method: "PUT", body: { values: rows } }
+  );
+  if (!written.res.ok) throw sheetsAuthError(written.json.error?.message, sa, written.res.status);
+  if (env.AUTH_KV) await env.AUTH_KV.put(PAIRS_DRIVE_KV, fileId);
+  return {
+    ok: true,
+    count: Math.max(0, rows.length - 1),
+    id: fileId,
+    url: `https://docs.google.com/spreadsheets/d/${fileId}/edit`,
+  };
+}
+
 export async function writeFreeCourtsDriveSheet(env, opts = {}) {
   return writeTabDriveSheet(env, {
     ...opts,

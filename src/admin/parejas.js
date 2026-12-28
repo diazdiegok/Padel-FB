@@ -795,6 +795,29 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     toast("Parejas exportadas", "ok");
   }
 
+  async function pasteDrive() {
+    const gate = api.usePublishToken();
+    if (!gate.ok) return toast(gate.message, "err");
+    if (ctx.dirty.has("parejas")) {
+      toast("Publicá las parejas antes de pegarlas en Drive.", "err");
+      return;
+    }
+    const btn = $("pairs-drive");
+    setBusy(btn, true, "Pegando…");
+    setMsg($("pairs-msg"), "Pegando inscripciones en Drive…");
+    try {
+      const res = await api.worker("/pairs/drive", {});
+      setMsg($("pairs-msg"), `Inscripciones pegadas en Drive: ${res.count} parejas. ${res.url || ""}`, "ok");
+      toast("Inscripciones pegadas en Drive", "ok");
+    } catch (err) {
+      const message = err?.message || "No se pudieron pegar las inscripciones en Drive.";
+      setMsg($("pairs-msg"), message, "err");
+      toast(message, "err");
+    } finally {
+      setBusy(btn, false);
+    }
+  }
+
   function resetFilters() {
     filterCat = "";
     filterOrigin = "";
@@ -920,6 +943,7 @@ export function createParejas(ctx, api, shell, { onRankingChanged, onPairsChange
     });
     $("pairs-reload")?.addEventListener("click", () => reload({ quiet: false }));
     $("pairs-export")?.addEventListener("click", exportCsv);
+    $("pairs-drive")?.addEventListener("click", pasteDrive);
     $("pairs-add")?.addEventListener("click", () => {
       const cat = filterCat || CATS[0];
       ctx.pairs.push({

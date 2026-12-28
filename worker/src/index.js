@@ -20,6 +20,7 @@ import {
   listContacts,
   listPairs,
   listPayments,
+  readPairs,
   readPayment,
   registerPair,
   registrationState,
@@ -32,7 +33,9 @@ import {
   FIXED_FREE_COURTS_DRIVE_SHEET,
   FIXED_PENDING_DRIVE_SHEET,
   FIXED_RECOVER_DRIVE_SHEET,
+  pairsDriveRows,
   readCourtsSheetCsv,
+  uploadPairsDriveSheet,
   writeFixtureDriveSheet,
   writeFreeCourtsDriveSheet,
   writePendingDriveSheet,
@@ -310,6 +313,12 @@ export default {
       if (url.pathname === "/horarios" && request.method === "POST") {
         if (!(await validSession(request, env))) return response(request, env, { message: "Sesión vencida." }, 401);
         return response(request, env, await adminSaveSchedule(env, await request.json().catch(() => ({}))));
+      }
+
+      if (url.pathname === "/pairs/drive" && request.method === "POST") {
+        if (!(await validSession(request, env))) return response(request, env, { message: "Sesión vencida." }, 401);
+        const [pairs, contacts, payments] = await Promise.all([readPairs(env), listContacts(env), listPayments(env)]);
+        return response(request, env, await uploadPairsDriveSheet(env, pairsDriveRows(pairs.json, contacts, payments)));
       }
 
       if (url.pathname === "/pairs/contacts") {

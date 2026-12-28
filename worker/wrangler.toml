@@ -14,6 +14,7 @@ VERCEL_PROJECT_ID = "prj_MYtqAmmAs6hRyGVUbQTL7JBc1zgP"
 VERCEL_TEAM_ID = "team_ZlKmAsskJLTZIY6tF1pCChpk"
 CF_ACCOUNT_ID = "ff7f55ced3d00a37fe21f7768acec554"
 STORE_MAIL_USER = "padelfbtienda@gmail.com"
+PAIRS_DRIVE_FOLDER_ID = "1imEWPKC1QP5UZByg84mUAfma4sjjfuVz"
 
 [[kv_namespaces]]
 binding = "AUTH_KV"
