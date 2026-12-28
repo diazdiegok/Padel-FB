@@ -825,6 +825,12 @@ function seasonSheetTitle(temp) {
   return number && number !== code ? `Temporada ${number}` : camelText(temp) || "Temporada";
 }
 
+function waLink(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (!digits) return "";
+  return `=HYPERLINK("https://wa.me/${digits}","${digits}")`;
+}
+
 function pairStamp(value) {
   const date = new Date(value || "");
   if (Number.isNaN(date.getTime())) return camelText(value);
@@ -872,10 +878,10 @@ export function pairsDriveRows(pairs, contacts, payments) {
       seasonSheetTitle(pair.temp),
       camelText(pair.cat),
       camelText(pair.p1),
-      contact.tel1 || "",
+      waLink(contact.tel1),
       contact.mail1 || "",
       camelText(pair.p2),
-      contact.tel2 || "",
+      waLink(contact.tel2),
       contact.mail2 || "",
       camelText(
         Object.entries(pair.days || {})
@@ -1028,7 +1034,7 @@ export async function uploadPairsDriveSheet(env, rows) {
     if (!cleared.res.ok) throw sheetsAuthError(cleared.json.error?.message, sa, cleared.res.status);
     const written = await sheetsFetch(
       token,
-      `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/${encodeURIComponent(`${quoted}!A1`)}?valueInputOption=RAW`,
+      `https://sheets.googleapis.com/v4/spreadsheets/${fileId}/values/${encodeURIComponent(`${quoted}!A1`)}?valueInputOption=USER_ENTERED`,
       { method: "PUT", body: { values } }
     );
     if (!written.res.ok) throw sheetsAuthError(written.json.error?.message, sa, written.res.status);
