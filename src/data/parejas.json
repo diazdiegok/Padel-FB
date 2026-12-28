@@ -1153,7 +1153,9 @@
       "Miércoles": "17:00 - 19:00",
       "Viernes": "17:00 - 00:00"
     },
-    "note": ""
+    "note": "",
+    "abandoned": true,
+    "abandonedAt": "2026-12-28T12:58:20.752Z"
   },
   {
     "id": "pmwkmuj8re8bb",

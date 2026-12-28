@@ -2,28 +2,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 17:00 - 19:00 · Miércoles 17:00 - 19:00 · Viernes 17:00 - 00:00",
-    "days": {
-      "Lunes": "17:00 - 19:00",
-      "Miércoles": "17:00 - 19:00",
-      "Viernes": "17:00 - 00:00"
-    },
-    "week": "Fecha 7",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Ariel Enrique / Marcelo Enrique",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Martes 17:00 - 21:00 · Miércoles 17:00 - 21:00 · Viernes 17:00 - 21:00 · Sábado 14:00 - 20:00",
     "days": {
       "Martes": "17:00 - 21:00",
@@ -1302,30 +1280,6 @@
     "venue": "",
     "court": "",
     "home": "Luciano Loizate / Carlos Dinamo",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 17:00 - 19:00 · Miércoles 17:00 - 19:00 · Viernes 17:00 - 00:00",
-    "days": {
-      "Lunes": "17:00 - 19:00",
-      "Miércoles": "17:00 - 19:00",
-      "Viernes": "17:00 - 00:00"
-    },
-    "recoverFrom": "Fecha 5",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 5",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Ariel Enrique / Marcelo Enrique",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
@@ -4029,30 +3983,6 @@
     "venue": "",
     "court": "",
     "home": "Esteban Alva / Leandro Kler",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "No se presentó (W.O.).",
-    "avail": "Lunes 17:00 - 19:00 · Miércoles 17:00 - 19:00 · Viernes 17:00 - 00:00",
-    "days": {
-      "Lunes": "17:00 - 19:00",
-      "Miércoles": "17:00 - 19:00",
-      "Viernes": "17:00 - 00:00"
-    },
-    "recoverFrom": "Fecha 6",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 6",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "A Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Ariel Enrique / Marcelo Enrique",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
