@@ -516,22 +516,24 @@ import "../styles/admin.css";
             </div>
           </div>
           <p class="admin-help" id="pairs-archive-note" hidden>Temporada anterior. Los textos, precios y el cierre de la inscripción se editan en la temporada del sistema. Acá ves y corregís las parejas de esta temporada.</p>
-          <div class="admin-section-tools">
-            <button class="btn btn-ghost" type="button" id="pairs-reload">Actualizar lista</button>
-            <button class="btn btn-ghost" type="button" id="pairs-add">+ Pareja</button>
-            <button class="btn btn-ghost" type="button" id="pairs-export">Exportar con WhatsApp</button>
-            <button class="btn btn-ghost" type="button" id="pairs-align-rank" hidden>Alinear ranking</button>
-            <button
-              class="btn btn-ghost"
-              type="button"
-              id="pairs-sync-fx"
-              title="Alinea Fixture → Pendientes con las inscripciones (altas, bajas, categoría). Después Publicar parejas o Publicar fixture."
-            >
-              Sincronizar pendientes
-            </button>
+          <div class="admin-section-tools pairs-tools">
+            <div class="pairs-tools-main">
+              <button class="btn btn-ghost" type="button" id="pairs-reload">Actualizar lista</button>
+              <button class="btn btn-ghost" type="button" id="pairs-add">+ Pareja</button>
+              <button class="btn btn-ghost" type="button" id="pairs-export">Exportar con WhatsApp</button>
+              <button class="btn btn-ghost" type="button" id="pairs-align-rank" hidden>Alinear ranking</button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+                id="pairs-sync-fx"
+                title="Alinea Fixture → Pendientes con las inscripciones (altas, bajas, categoría). Después Publicar parejas o Publicar fixture."
+              >
+                Sincronizar pendientes
+              </button>
+              <button class="btn btn-lime pairs-drive-btn" type="button" id="pairs-drive" title="Pega solo las inscripciones de parejas en la planilla de Drive">Pegar en Drive</button>
+            </div>
             <span class="tag" id="pairs-count"></span>
             <span class="tag" id="pairs-rank-tag" hidden></span>
-            <button class="btn btn-lime pairs-drive-btn" type="button" id="pairs-drive" title="Pega solo las inscripciones de parejas en la planilla de Drive">Pegar en Drive</button>
           </div>
           <div class="admin-callout" id="pairs-rank-box" hidden></div>
           <div class="pairs-filters">

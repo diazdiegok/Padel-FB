@@ -1475,6 +1475,14 @@ body.is-admin .chk input[type="checkbox"] {
   font-size: 13px;
 }
 
+.pairs-tools-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
 .pairs-drive-btn {
   margin-left: auto;
 }
