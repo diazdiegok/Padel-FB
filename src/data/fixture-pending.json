@@ -2,6 +2,52 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 18:30 - 00:00 · Martes 18:30 - 00:00 · Miércoles 18:30 - 21:00 · Jueves 18:30 - 00:00",
+    "days": {
+      "Lunes": "18:30 - 00:00",
+      "Martes": "18:30 - 00:00",
+      "Miércoles": "18:30 - 21:00",
+      "Jueves": "18:30 - 00:00"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Marcos Saavedra / Luis Alberto Albornoz",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
+    "avail": "Lunes 20:00 - 00:00 · Martes 20:00 - 00:00 · Jueves 20:00 - 00:00 · Viernes 20:00 - 00:00",
+    "days": {
+      "Lunes": "20:00 - 00:00",
+      "Martes": "20:00 - 00:00",
+      "Jueves": "20:00 - 00:00",
+      "Viernes": "20:00 - 00:00"
+    },
+    "week": "Fecha 6",
+    "day": "",
+    "date": "",
+    "temp": "T5",
+    "cat": "B Masculina",
+    "time": "",
+    "venue": "",
+    "court": "",
+    "home": "Gustavo Zappala / Gonzalo Pérez",
+    "away": "Pendiente / Pendiente",
+    "result": "",
+    "appliedResult": ""
+  },
+  {
+    "pending": true,
+    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 21:00 - 22:30 · Martes 18:00 - 22:30 · Miércoles 21:00 - 23:00 · Jueves 19:00 - 22:00 · Viernes 20:30 - 22:30 · Sábado 14:00 - 19:00",
     "days": {
       "Lunes": "21:00 - 22:30",
@@ -195,30 +241,6 @@
     "venue": "",
     "court": "",
     "home": "Juan Ignacio Oldani / Lo Cascio Jose Carlos",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 13:00 - 22:00 · Martes 13:00 - 22:00 · Miércoles 13:00 - 22:00",
-    "days": {
-      "Lunes": "13:00 - 22:00",
-      "Martes": "13:00 - 22:00",
-      "Miércoles": "13:00 - 22:00"
-    },
-    "recoverFrom": "Fecha 6",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 6",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Andrés Gasparrini / Luca Del Porto Lacorazza",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""

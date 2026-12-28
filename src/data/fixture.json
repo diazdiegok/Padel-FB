@@ -3170,20 +3170,6 @@
     "day": "Martes",
     "date": "",
     "temp": "T5",
-    "cat": "B Masculina",
-    "time": "22:00 - 23:30",
-    "venue": "Americas Padel",
-    "court": "Cancha 2",
-    "home": "Marcos Saavedra / Luis Alberto Albornoz",
-    "away": "Gustavo Zappala / Gonzalo Pérez",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "week": "Fecha 6",
-    "day": "Martes",
-    "date": "",
-    "temp": "T5",
     "cat": "C Masculina",
     "time": "22:00 - 23:30",
     "venue": "Americas Padel",
@@ -3208,6 +3194,7 @@
     "appliedResult": ""
   },
   {
+    "dupReleased": true,
     "week": "Fecha 6",
     "day": "Miércoles",
     "date": "",
