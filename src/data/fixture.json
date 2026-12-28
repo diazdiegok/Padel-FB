@@ -3288,13 +3288,14 @@
     "date": "",
     "temp": "T5",
     "cat": "B Masculina",
-    "time": "21:00 - 22:30",
-    "venue": "La manzana Padel",
+    "time": "22:00 - 23:30",
+    "venue": "Americas Padel",
     "court": "Cancha 1",
     "home": "Valentin Beltzer / Ariel Jaureguiberry",
     "away": "Milton Reatto / Joaquín Lucero",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 7",
