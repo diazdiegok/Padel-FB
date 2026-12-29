@@ -3387,13 +3387,14 @@
     "date": "",
     "temp": "T5",
     "cat": "C Femenino",
-    "time": "20:30 - 22:00",
-    "venue": "Open Padel",
+    "time": "21:00 - 22:30",
+    "venue": "La manzana Padel",
     "court": "Cancha 1",
     "home": "Araceli Ferreyra / Agostina Bonilla",
     "away": "Raquel Habitzreuter / Valeria Basa",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 7",
@@ -3415,11 +3416,11 @@
     "date": "",
     "temp": "T5",
     "cat": "B Femenino",
-    "time": "21:00 - 22:30",
-    "venue": "La manzana Padel",
+    "time": "20:30 - 22:00",
+    "venue": "Open Padel",
     "court": "Cancha 1",
-    "home": "Valentina Gabirondo / Delfina Balla",
-    "away": "Priscila Oroño / Melanie Rivero",
+    "home": "Priscila Oroño / Melanie Rivero",
+    "away": "Valentina Gabirondo / Delfina Balla",
     "result": "",
     "appliedResult": ""
   },
