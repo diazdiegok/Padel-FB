@@ -3429,13 +3429,14 @@
     "date": "",
     "temp": "T5",
     "cat": "A Masculina",
-    "time": "21:30 - 23:00",
-    "venue": "Palermo Padel",
-    "court": "Cancha 1",
+    "time": "22:00 - 23:30",
+    "venue": "Americas Padel",
+    "court": "Cancha 2",
     "home": "Martin Mendez / Diego Godoy",
     "away": "Julián Gea Sánchez / Joaquín Gea Sánchez",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 7",
