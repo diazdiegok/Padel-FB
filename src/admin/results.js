@@ -282,7 +282,28 @@ export function createResults(ctx, api, shell, { onRankingChanged } = {}) {
     const score = pick === "1" ? "W.O. 1" : "W.O. 2";
     match.result = score;
     shell.markDirty("resultados");
-    render();
+    const input = document.querySelector(`[data-res-source="${source}"][data-res-i="${index}"]`);
+    const card = input?.closest(".admin-result-card");
+    if (input) input.value = score;
+    if (card) {
+      paintCard(card, score);
+      let head = card.previousElementSibling;
+      while (head && !head.classList.contains("res-cat-title")) head = head.previousElementSibling;
+      if (head) {
+        const cards = [];
+        let next = head.nextElementSibling;
+        while (next?.classList.contains("admin-result-card")) {
+          cards.push(next);
+          next = next.nextElementSibling;
+        }
+        const done = cards.filter((item) => item.classList.contains("has-score")).length;
+        const span = head.querySelector("span");
+        if (span) span.textContent = `${done} / ${cards.length} resultado${cards.length === 1 ? "" : "s"}`;
+      }
+      card.scrollIntoView({ block: "nearest" });
+    } else {
+      render();
+    }
     toast(pick === "1" ? `W.O. · ${home}` : `W.O. · ${away}`, "ok");
   }
 
