@@ -543,56 +543,6 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 17:00 - 00:00 · Martes 20:30 - 00:00 · Miércoles 17:00 - 00:00 · Jueves 20:30 - 00:00 · Viernes 18:00 - 00:00",
-    "days": {
-      "Lunes": "17:00 - 00:00",
-      "Martes": "20:30 - 00:00",
-      "Miércoles": "17:00 - 00:00",
-      "Jueves": "20:30 - 00:00",
-      "Viernes": "18:00 - 00:00"
-    },
-    "recoverFrom": "Fecha 6",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 6",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Florencia Lell / Erica Aguiar",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Lunes 18:00 - 21:00 · Miércoles 18:00 - 21:00 · Sábado 17:00 - 20:00",
-    "days": {
-      "Lunes": "18:00 - 21:00",
-      "Miércoles": "18:00 - 21:00",
-      "Sábado": "17:00 - 20:00"
-    },
-    "recoverFrom": "Fecha 6",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 6",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Femenino",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Rocio Feltes / Sofia Kamlopky",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Partido marcado como pendiente desde el fixture.",
     "avail": "Lunes 18:30 - 00:00 · Martes 18:30 - 00:00 · Miércoles 18:30 - 21:00 · Jueves 18:30 - 00:00",
     "days": {
       "Lunes": "18:30 - 00:00",
@@ -4009,30 +3959,6 @@
     "venue": "",
     "court": "",
     "home": "Priscila Oroño / Melanie Rivero",
-    "away": "Pendiente / Pendiente",
-    "result": "",
-    "appliedResult": ""
-  },
-  {
-    "pending": true,
-    "reason": "Tiene 0 partidos en Fecha 6. Recupera esa fecha.",
-    "avail": "Lunes 13:00 - 22:00 · Martes 13:00 - 22:00 · Miércoles 13:00 - 22:00",
-    "days": {
-      "Lunes": "13:00 - 22:00",
-      "Martes": "13:00 - 22:00",
-      "Miércoles": "13:00 - 22:00"
-    },
-    "recoverFrom": "Fecha 6",
-    "recoveredIn": "Fecha 7",
-    "week": "Fecha 6",
-    "day": "",
-    "date": "",
-    "temp": "T5",
-    "cat": "C Masculina",
-    "time": "",
-    "venue": "",
-    "court": "",
-    "home": "Andrés Gasparrini / Luca Del Porto Lacorazza",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""
