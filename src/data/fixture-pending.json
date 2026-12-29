@@ -2,12 +2,10 @@
   {
     "pending": true,
     "reason": "Partido marcado como pendiente desde el fixture.",
-    "avail": "Martes 17:00 - 21:00 · Miércoles 17:00 - 21:00 · Viernes 17:00 - 21:00 · Sábado 14:00 - 20:00",
+    "avail": "Martes 16:00 - 21:00 · Jueves 16:00 - 21:00",
     "days": {
-      "Martes": "17:00 - 21:00",
-      "Miércoles": "17:00 - 21:00",
-      "Viernes": "17:00 - 21:00",
-      "Sábado": "14:00 - 20:00"
+      "Martes": "16:00 - 21:00",
+      "Jueves": "16:00 - 21:00"
     },
     "week": "Fecha 7",
     "day": "",
@@ -17,7 +15,7 @@
     "time": "",
     "venue": "",
     "court": "",
-    "home": "Mariano Markowsky / Niki García",
+    "home": "Mariano Carrere / Tomas Castillo",
     "away": "Pendiente / Pendiente",
     "result": "",
     "appliedResult": ""

@@ -3562,9 +3562,10 @@
     "venue": "Open Padel",
     "court": "Cancha 1",
     "home": "Luciano Loizate / Carlos Dinamo",
-    "away": "Mariano Carrere / Tomas Castillo",
+    "away": "Mariano Markowsky / Niki García",
     "result": "",
-    "appliedResult": ""
+    "appliedResult": "",
+    "flexAvail": true
   },
   {
     "week": "Fecha 7",
