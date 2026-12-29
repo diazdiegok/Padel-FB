@@ -8825,7 +8825,7 @@
     "pts": 13,
     "pj": 5,
     "dif": 5,
-    "pos": 3,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -8888,7 +8888,7 @@
     "pts": 13,
     "pj": 6,
     "dif": 5,
-    "pos": 4,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -8924,7 +8924,7 @@
     "pts": 18,
     "pj": 7,
     "dif": 9,
-    "pos": 1,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -8948,10 +8948,10 @@
   {
     "name": "Brenda Cauvet / Valeria Santamaria",
     "cat": "C Femenino",
-    "pts": 15,
-    "pj": 5,
-    "dif": 10,
-    "pos": 2,
+    "pts": 18,
+    "pj": 6,
+    "dif": 12,
+    "pos": 1,
     "temp": "T5"
   },
   {
@@ -9014,7 +9014,7 @@
     "pts": 13,
     "pj": 6,
     "dif": 3,
-    "pos": 2,
+    "pos": 4,
     "temp": "T5"
   },
   {
@@ -9030,8 +9030,8 @@
     "name": "Rocio Feltes / Sofia Kamlopky",
     "cat": "C Femenino",
     "pts": 12,
-    "pj": 6,
-    "dif": 4,
+    "pj": 7,
+    "dif": 2,
     "pos": 7,
     "temp": "T5"
   },
@@ -9137,10 +9137,10 @@
   {
     "name": "Morena Jaureguiberry / Mariela Jaureguiberry",
     "cat": "C Femenino",
-    "pts": 12,
-    "pj": 4,
-    "dif": 8,
-    "pos": 5,
+    "pts": 15,
+    "pj": 5,
+    "dif": 9,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9245,19 +9245,19 @@
   {
     "name": "Jorgelina Garbarino / Laura Ramírez Kunzi",
     "cat": "C Femenino",
-    "pts": 4,
-    "pj": 3,
-    "dif": -2,
-    "pos": 24,
+    "pts": 5,
+    "pj": 4,
+    "dif": -3,
+    "pos": 23,
     "temp": "T5"
   },
   {
     "name": "Ernesto Enz / Facundo Casals",
     "cat": "B Masculina",
-    "pts": 12,
-    "pj": 5,
-    "dif": 5,
-    "pos": 5,
+    "pts": 15,
+    "pj": 6,
+    "dif": 7,
+    "pos": 3,
     "temp": "T5"
   },
   {
@@ -9272,10 +9272,10 @@
   {
     "name": "Guillermo Andrini / Dario Diaz",
     "cat": "B Masculina",
-    "pts": 12,
-    "pj": 5,
-    "dif": 6,
-    "pos": 4,
+    "pts": 15,
+    "pj": 6,
+    "dif": 8,
+    "pos": 2,
     "temp": "T5"
   },
   {
@@ -9327,8 +9327,8 @@
     "name": "Daian Maldonado / Gonzalo Barbero",
     "cat": "B Masculina",
     "pts": 18,
-    "pj": 6,
-    "dif": 11,
+    "pj": 7,
+    "dif": 9,
     "pos": 1,
     "temp": "T5"
   },
@@ -9345,8 +9345,8 @@
     "name": "Miguel Darío Screpis / Facundo Roberto Capatto",
     "cat": "B Masculina",
     "pts": 9,
-    "pj": 5,
-    "dif": 0,
+    "pj": 6,
+    "dif": -2,
     "pos": 10,
     "temp": "T5"
   },
@@ -9608,7 +9608,7 @@
     "pts": 12,
     "pj": 4,
     "dif": 6,
-    "pos": 3,
+    "pos": 5,
     "temp": "T5"
   },
   {
@@ -9644,7 +9644,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 23,
+    "pos": 24,
     "temp": "T5"
   },
   {
