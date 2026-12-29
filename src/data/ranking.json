@@ -9038,10 +9038,10 @@
   {
     "name": "Melina Soledad / Karen Hillairet",
     "cat": "C Femenino",
-    "pts": 3,
-    "pj": 4,
-    "dif": -5,
-    "pos": 25,
+    "pts": 6,
+    "pj": 5,
+    "dif": -3,
+    "pos": 21,
     "temp": "T5"
   },
   {
@@ -9095,7 +9095,7 @@
     "pts": 6,
     "pj": 6,
     "dif": -5,
-    "pos": 21,
+    "pos": 22,
     "temp": "T5"
   },
   {
@@ -9248,7 +9248,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -2,
-    "pos": 23,
+    "pos": 24,
     "temp": "T5"
   },
   {
@@ -9401,7 +9401,7 @@
     "pts": 4,
     "pj": 4,
     "dif": -3,
-    "pos": 24,
+    "pos": 25,
     "temp": "T5"
   },
   {
@@ -9644,7 +9644,7 @@
     "pts": 4,
     "pj": 3,
     "dif": -1,
-    "pos": 22,
+    "pos": 23,
     "temp": "T5"
   },
   {
