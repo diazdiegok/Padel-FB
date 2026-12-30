@@ -3364,8 +3364,8 @@
     "court": "Cancha 2",
     "home": "Juan Leban / German Truffer",
     "away": "Gustavo Zappala / Gonzalo Pérez",
-    "result": "",
-    "appliedResult": ""
+    "result": "4/6 6/4 5/7",
+    "appliedResult": "4/6 6/4 5/7"
   },
   {
     "week": "Fecha 7",
@@ -3378,8 +3378,8 @@
     "court": "Cancha 2",
     "home": "Daiana Bastidas / Jesica Michelin",
     "away": "Romina Parra / Clarisa Bluotto",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/4 7/6",
+    "appliedResult": "6/4 7/6"
   },
   {
     "week": "Fecha 7",
@@ -3407,8 +3407,8 @@
     "court": "Cancha 2",
     "home": "Milagros Solaro / Ana Paula Croce",
     "away": "Micaela González / Daiana Romero",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/4 1/6 7/6",
+    "appliedResult": "6/4 1/6 7/6"
   },
   {
     "week": "Fecha 7",
@@ -3421,8 +3421,8 @@
     "court": "Cancha 1",
     "home": "Priscila Oroño / Melanie Rivero",
     "away": "Valentina Gabirondo / Delfina Balla",
-    "result": "",
-    "appliedResult": ""
+    "result": "W.O. 2",
+    "appliedResult": "W.O. 2"
   },
   {
     "week": "Fecha 7",
@@ -3435,8 +3435,8 @@
     "court": "Cancha 2",
     "home": "Martin Mendez / Diego Godoy",
     "away": "Julián Gea Sánchez / Joaquín Gea Sánchez",
-    "result": "",
-    "appliedResult": "",
+    "result": "4/6 7/6 6/3",
+    "appliedResult": "4/6 7/6 6/3",
     "flexAvail": true
   },
   {
@@ -3450,8 +3450,8 @@
     "court": "Cancha 3",
     "home": "Sebastian Bregant / Luis Valla",
     "away": "Diego Ramirez / Martin Rondan",
-    "result": "",
-    "appliedResult": ""
+    "result": "6/1 5/7 6/4",
+    "appliedResult": "6/1 5/7 6/4"
   },
   {
     "dupReleased": true,
